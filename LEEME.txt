@@ -1,0 +1,40 @@
+CALCULADORA PLL · carpeta para publicar como app instalable (PWA)
+==================================================================
+
+QUÉ HAY EN ESTA CARPETA
+- index.html ............ la calculadora (todo el código y las tarifas)
+- manifest.webmanifest .. nombre, colores e iconos de la app
+- sw.js ................. permite usarla sin conexión
+- icons/ ................ iconos hechos con tu logotipo (calculadora, nómina, «PLL» y franja de cuadros), sin modificarlo
+- .nojekyll ............. archivo vacío; evita que GitHub Pages "procese" la carpeta
+- LEEME.txt ............. este archivo
+
+CÓMO PUBLICARLA GRATIS CON GITHUB DESKTOP (la primera vez)
+1. GitHub Desktop → File → New repository. Nombre: calculadora-pll. Elige una carpeta local.
+2. Copia a esa carpeta TODO el contenido de esta carpeta (index.html, sw.js, manifest, icons, .nojekyll...).
+3. En GitHub Desktop: escribe un resumen ("Primera versión") → Commit to main → Publish repository.
+   Desmarca "Keep this code private": con la cuenta gratuita, GitHub Pages solo funciona con repositorios públicos.
+4. En github.com → tu repositorio → Settings → Pages → Source: "Deploy from a branch" → Branch: main, carpeta / (root) → Save.
+5. En 1 o 2 minutos aparecerá la dirección: https://TUUSUARIO.github.io/calculadora-pll/
+   Esa es la dirección que abren los compañeros para instalarla.
+
+CÓMO ACTUALIZARLA (cuando haya mejoras)
+1. Sustituye index.html en la carpeta del repositorio por la versión nueva.
+2. GitHub Desktop → Commit → Push origin. En 1 o 2 minutos está publicada.
+3. Los compañeros reciben la versión nueva solos la próxima vez que abran la app con conexión
+   (verán el aviso "Hay una versión nueva" con el botón Recargar).
+4. Solo si cambias los iconos o sw.js, cambia el número de VERSION al principio de sw.js (por ejemplo pll-v04-2).
+
+CÓMO INSTALARLA (cada compañero)
+- Android (Chrome): abrir la dirección → menú ⋮ → Instalar aplicación.
+- iPhone/iPad (Safari): abrir la dirección → Compartir → Añadir a pantalla de inicio.
+- Windows (Chrome o Edge): abrir la dirección → icono de instalar en la barra de direcciones.
+IMPORTANTE: los datos se guardan por dirección web. Quien ya tenga datos en el archivo antiguo debe generar su
+"código de copia de seguridad" (pestaña Datos → Cómo se guardan tus datos) y restaurarlo DENTRO de la app instalada.
+
+CONTRASEÑA
+GitHub Pages no permite poner contraseña a una web. La carpeta ya incluye <meta name="robots" content="noindex">
+para que Google no la indexe: solo la ve quien reciba la dirección.
+
+AVISO
+Herramienta no oficial y cálculo orientativo. No contiene datos personales: cada persona guarda los suyos solo en su dispositivo.

@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora PLL</title>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Herramienta no oficial de cálculo orientativo para la Policía Local de Leganés: nómina, horas extras, festivos de Navidad, juicios, días libres y jubilación anticipada.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calculadora PLL">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{var _t=localStorage.getItem("tema");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);var _f=localStorage.getItem("tamLetra");if(_f==="1"||_f==="2")document.documentElement.classList.add("fs"+_f)}catch(e){}</script>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--inp:#f8fafc;--ac:#1e3a8a;--acx:#fff;--gold:#2563eb;--red:#e11d48;--blu:#2563eb;--blt:#1d4ed8;--grn:#059669;--grt:#047857;--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.07);--gap:clamp(8px,1.6vw,12px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1020;--card:#121a30;--tx:#e8edf8;--mut:#94a3b8;--bd:#25314d;--inp:#0d1528;--ac:#2563eb;--acx:#fff;--gold:#60a5fa;--red:#fb7185;--blu:#3b82f6;--blt:#93c5fd;--grn:#10b981;--grt:#34d399;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1020;--card:#121a30;--tx:#e8edf8;--mut:#94a3b8;--bd:#25314d;--inp:#0d1528;--ac:#2563eb;--acx:#fff;--gold:#60a5fa;--red:#fb7185;--blu:#3b82f6;--blt:#93c5fd;--grn:#10b981;--grt:#34d399;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 380px at 50% -120px,rgba(37,99,235,.12),transparent),var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35;overflow-x:hidden}
+.w{max-width:860px;margin:0 auto;padding:clamp(10px,2.4vw,26px) clamp(10px,2.4vw,26px) 28px}
+.hd{display:flex;align-items:center;gap:clamp(10px,2vw,16px);background:linear-gradient(120deg,#0b1f4d 0%,#1d4ed8 62%,#0891b2 100%);color:#fff;border-radius:12px;padding:clamp(14px,2.6vw,22px) clamp(14px,3vw,28px);margin-bottom:var(--gap);box-shadow:0 10px 30px rgba(29,78,216,.28)}
+.hd .ic{flex:none;width:clamp(42px,7vw,58px);height:clamp(42px,7vw,58px);border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.hd .ic svg{width:60%;height:60%}
+.ver{font-size:.5em;font-weight:700;opacity:.7;letter-spacing:.02em;margin-left:4px;white-space:nowrap}
+.hd h1{margin:0;font-size:clamp(1.12rem,4.6vw,1.8rem);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:clamp(12px,2vw,20px);margin-bottom:var(--gap);box-shadow:var(--sh)}
+.card:last-child{margin-bottom:0}
+.card h2{margin:0 0 14px;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;border-left:4px solid var(--gold);padding-left:10px;line-height:1.2}
+.g1{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.grp{border-top:1px solid var(--bd);padding-top:14px;margin-bottom:14px}
+.g1>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.g1>.pv{display:block;margin:0}
+.g1 label{margin:0;font-size:.74rem}
+.g1 .st{width:158px;flex:none}
+.g1>div>input[type=number]{width:104px;flex:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+label{display:block;font-size:.68rem;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em;font-weight:600}
+label small{text-transform:none;letter-spacing:0;font-size:.72rem;font-weight:500}
+input[type=number],input[type=date]{width:100%;padding:10px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--inp);color:var(--tx);font-size:1rem;font-family:inherit}
+input[type=date]{width:156px;flex:none}
+input:focus{outline:3px solid rgba(37,99,235,.28);border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px;margin:0}
+.seg{display:flex;gap:10px;margin-bottom:14px}
+.seg button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border:2px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font-weight:700;cursor:pointer;touch-action:manipulation;font-family:inherit;transition:all .15s}
+.seg button.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-color:#60a5fa;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+.seg svg{width:40px;height:27px;flex:none}
+.seg span{font-size:.8rem;line-height:1.1;text-align:center}
+@media(min-width:900px){.seg button{flex-direction:row;justify-content:flex-start;gap:14px;padding:10px 16px}.seg svg{width:46px;height:31px}.seg span{font-size:1rem;text-align:left}}
+.st{display:flex;gap:6px;align-items:center}
+.st button{width:46px;height:46px;border:2px solid var(--bd);border-radius:7px;background:var(--inp);color:var(--tx);font-size:1.5rem;font-weight:700;cursor:pointer;flex:none;touch-action:manipulation;padding:0;font-family:inherit}
+.st button:active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.st input{text-align:center;font-weight:800;font-size:1.2rem;min-width:0;padding:10px 2px}
+.pv{font-size:.85rem;color:var(--mut);margin:-2px 0 12px}
+.pv b{color:var(--tx)}
+.irp{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.irp input[type=number]{width:100px;flex:none}
+details{margin-top:8px;border-top:1px solid var(--bd);padding-top:10px}
+summary{cursor:pointer;font-size:.84rem;color:var(--blt);font-weight:600;padding:4px 0}
+details .g2{margin:10px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:clamp(.88rem,.5rem + 1vw,.98rem);font-variant-numeric:tabular-nums}
+td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--bd);vertical-align:top}
+td:first-child{text-align:left}
+td:not(:first-child){white-space:nowrap}
+tr.sec td{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;padding-top:12px}
+tr.sec.dev td{background:rgba(37,99,235,.12);color:var(--blt);border-bottom:0;padding:8px}
+tr.sec.red td{background:rgba(225,29,72,.10);color:var(--red);border-bottom:0;padding:8px}
+tr.sec.dev td:first-child,tr.sec.red td:first-child{border-radius:6px 0 0 6px}
+tr.sec.dev td:last-child,tr.sec.red td:last-child{border-radius:0 6px 6px 0}
+tr.dev td:last-child{color:var(--blt);font-weight:600}
+tr.bru td{font-weight:800;background:rgba(37,99,235,.10);color:var(--blt)}
+tr.bru td:first-child,tr.totd td:first-child{border-radius:6px 0 0 6px}
+tr.bru td:last-child,tr.totd td:last-child{border-radius:0 6px 6px 0}
+tr.ded td:last-child{color:var(--red);font-weight:600}
+tr.totd td{font-weight:800;background:rgba(225,29,72,.07)}
+.det{display:none}#tm.open .det{display:table-row}
+tr.det td:first-child{padding-left:18px}
+tr.net td{font-weight:800;font-size:1.14rem;background:linear-gradient(135deg,var(--grn),#10b981);color:#fff;border-bottom:0;padding:12px 10px}
+tr.net td:first-child{border-radius:7px 0 0 7px}tr.net td:last-child{border-radius:0 7px 7px 0}
+td.cb{color:var(--blt)}td.cn{color:var(--grt)}
+tr.sec td.cb{color:var(--blt)}tr.sec td.cn{color:var(--grt)}
+tr.net td.cb{background:var(--blu);color:#fff;border-radius:0}tr.net td.cn{background:var(--grn);color:#fff;border-radius:0 7px 7px 0}
+tr.net.an td:first-child{background:var(--ac);color:var(--acx)}
+.note{font-size:.75rem;color:var(--mut);margin:10px 0 0;line-height:1.4}
+.tgb{background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:4px 12px;font-size:.74rem;cursor:pointer;text-transform:none;letter-spacing:0;font-family:inherit;touch-action:manipulation;font-weight:600}
+.fnb{display:flex;flex-wrap:wrap;gap:6px}
+.fnb span{background:var(--inp);border:1px solid var(--bd);border-radius:6px;padding:4px 12px;font-size:.84rem;color:var(--tx);white-space:nowrap}
+#fn small{display:block;margin-top:6px;font-size:.72rem;line-height:1.35;color:var(--mut)}
+.hd .ht{min-width:0;flex:1}
+.tg{flex:none;width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit}
+.tg:hover{background:rgba(255,255,255,.3)}
+.tg:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hd p{margin:4px 0 0;font-size:clamp(.74rem,2.6vw,.92rem);color:#c7d6f5;line-height:1.3}
+
+.ckg{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--bd);padding-top:14px;margin-bottom:14px}
+.ck{display:flex;align-items:center;gap:12px;margin:0;padding:10px 12px;border:1px solid var(--bd);border-radius:7px;background:var(--inp);color:var(--tx);font-size:.92rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer;touch-action:manipulation}
+.ck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--gold)}
+.ck:has(input:checked){border-color:var(--gold);background:rgba(37,99,235,.12)}
+.fut{background:var(--inp);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;font-size:.88rem;line-height:1.45;color:var(--tx)}
+.fut p{margin:0 0 7px}.fut p:last-child{margin:0}
+.fut small{display:block;color:var(--mut);font-size:.72rem;margin-top:6px;line-height:1.35}
+.hx{margin-top:0}
+.hx .sub{font-size:.78rem;color:var(--mut);margin:-6px 0 14px}
+.hxg{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+@media(min-width:900px){.hxg{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}}
+.hx .fld{margin-bottom:12px}
+.hxsp{display:none}
+@media(min-width:900px){.hxsp{display:block}.hxsp+.hxr{margin-top:0}}
+.hx input[type=datetime-local],.hx select{width:100%;padding:10px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--inp);color:var(--tx);font-size:1rem;font-family:inherit}
+.hx input[type=number]{width:100%}
+.hxr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:7px;font-weight:700;font-size:.92rem;margin-top:10px;background:var(--inp);border:1px solid var(--bd);color:var(--tx)}
+.hxr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hxr.br{background:rgba(37,99,235,.12);border-color:transparent;color:var(--blt)}
+.hxr.ne{background:linear-gradient(135deg,var(--grn),#10b981);border-color:transparent;color:#fff}
+.hxr.tl{background:rgba(16,185,129,.16);border-color:transparent;color:var(--tx)}
+.hxr.tl small{display:block;font-weight:500;font-size:.8rem;margin-top:2px}
+.hxd{display:none;margin-top:10px;border-radius:7px;overflow:hidden;border:1px solid var(--bd)}
+.hxd .hxr{margin:0;border-radius:0;border:0;border-bottom:1px solid var(--bd);font-weight:600}
+.hxd .hxr:last-child{border-bottom:0}
+.hxd .hxr.di{background:rgba(37,99,235,.10)}
+.hxd .hxr.no{background:rgba(100,116,139,.22)}
+.hxb{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:7px;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation;background:#64748b}
+.hxb:hover{filter:brightness(1.08)}
+.hxb.pri{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+.hxb.red{background:#be4a57}
+.hxbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hxbs .hxb{margin-top:10px}
+#hx-his{white-space:pre-wrap;font-size:.78rem;color:var(--mut);line-height:1.5;margin:0;font-family:inherit}
+#hx-hisw{display:none;margin-top:10px;background:var(--inp);border:1px solid var(--bd);border-radius:7px;padding:12px}
+#hx-msg{font-size:.8rem;color:var(--blt);margin:10px 0 0;min-height:1em}
+
+.pn{display:none;width:100%}
+.pn.on{display:block}
+.fsd{border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:10px;background:var(--inp)}
+.fsd h3{margin:0 0 8px;font-size:.92rem}
+.fsd h3 span{color:var(--mut);font-weight:500}
+.fst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fst button{border:2px solid var(--bd);border-radius:7px;background:var(--card);color:var(--tx);padding:9px 4px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.8rem;font-weight:600;touch-action:manipulation;line-height:1.2}
+.fst button b{font-size:.95rem}
+.fst button small{font-size:.7rem;font-weight:500;opacity:.8}
+.fst button.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-color:#60a5fa}
+.fst button:disabled{opacity:.4;cursor:not-allowed}
+.fsn{font-size:.8rem;color:var(--mut);margin:0 0 4px}
+
+.ckr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ckr .ck{padding:10px;gap:8px;font-size:.86rem;line-height:1.2}
+.ckr .ck input{width:20px;height:20px}
+.g2.al{margin-bottom:0}
+.g2.al>div{display:flex;flex-direction:column;justify-content:flex-end}
+.g2.al label{margin-bottom:4px}
+
+/* compacto y uniforme */
+.card{padding:clamp(10px,1.8vw,16px);margin-bottom:var(--gap)}
+.card h2{margin:0 0 10px;font-size:.82rem;padding-left:8px;border-left-width:3px}
+.hd{padding:clamp(10px,2vw,14px) clamp(12px,2.4vw,18px);margin-bottom:var(--gap);box-shadow:0 6px 18px rgba(29,78,216,.22)}
+.hd .ic{width:clamp(34px,6vw,42px);height:clamp(34px,6vw,42px)}
+.hd h1{font-size:clamp(1.05rem,4.2vw,1.4rem)}
+.hd p{font-size:clamp(.7rem,2.4vw,.82rem);margin-top:2px}
+.w{padding:clamp(8px,2vw,18px) clamp(8px,2vw,18px) 20px}
+.grp{padding-top:10px;margin-bottom:10px}
+.g1{gap:8px;margin-bottom:10px}
+input[type=number],input[type=date]{padding:8px 10px}
+.st button{width:40px;height:40px;font-size:1.3rem}
+.seg{margin-bottom:10px;gap:8px}
+.seg button{padding:8px 4px}
+.seg svg{width:34px;height:23px}
+td{padding:5px 8px}
+tr.sec td{padding-top:8px}
+.pv{margin:-2px 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 var(--gap)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;min-height:54px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font-weight:700;font-size:.74rem;line-height:1.15;text-align:center;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.tabs button .e{font-size:1.15rem;line-height:1}
+.tabs button.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-color:#2563eb;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.tabs .ll{display:none}
+@media(min-width:640px){.tabs button{flex-direction:row;gap:8px;font-size:.88rem;min-height:44px;padding:8px 10px}.tabs .ls{display:none}.tabs .ll{display:inline}}
+.hx .sub{margin:-4px 0 10px}
+.hx .fld{margin-bottom:8px}
+.dt{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 10px}
+.ic-in{position:relative}
+.ic-in svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none}
+.ic-in.in-e svg{color:var(--grt)}.ic-in.in-s svg{color:var(--red)}
+.hx input[type=datetime-local]{padding:8px 8px 8px 34px;font-size:.92rem;border-radius:6px}
+.hx select{border-radius:6px}
+.hxr{padding:8px 12px;margin-top:6px;font-size:.88rem;border-radius:6px}
+.hxb{height:42px;padding:0 12px;margin-top:8px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.88rem}
+.hxb.gh{background:var(--inp);color:var(--tx);border:1px solid var(--bd)}
+.hxb.red{color:#fff}
+.hxbs{gap:8px}.hxbs .hxb{margin-top:8px}
+.hx2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.hx2 .hxr{margin-top:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+.hx2 .hxr span:first-child{font-size:.7rem;font-weight:600;opacity:.9}
+.hx2 .hxr span:last-child{font-size:1.15rem;text-align:left}
+.fsd{padding:10px;margin-bottom:8px}
+.fsd h3{margin:0 0 6px}
+.fst{gap:6px}
+.fst button{padding:7px 3px;gap:1px;border-width:1px;border-radius:6px}
+.fst button b{font-size:.82rem;font-weight:700}
+.fst button small{font-size:.68rem;font-weight:500;opacity:.8}
+#hx-msg,#fs-msg{margin-top:6px}
+
+.tabs button .l2{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.tabs button .l2 small{font-size:.8em;font-weight:600;opacity:.85}
+@media(min-width:640px){.tabs button .l2{align-items:flex-start}}
+.hx3{grid-template-columns:repeat(3,1fr);gap:6px}
+.hx3 .hxr{padding:8px 6px;align-items:center;text-align:center}
+.hx3 .hxr span:first-child{font-size:.66rem;line-height:1.2}
+.hx3 .hxr span:last-child{font-size:1rem;text-align:center}
+.hd{position:relative;overflow:hidden}
+.hd>*{position:relative;z-index:1}
+.hd .wm{flex:none;height:clamp(34px,5.2vw,48px);aspect-ratio:520/171;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAACrCAYAAAAD62QKAABnxElEQVR42u2dd5hkZZX/P6eqq3vyDDAMQ84ZEwiiEs0JEypGXDHrurImRFExrq7urrriz0UxoiAmwIAgKFmCCpJzGGAYGCYwsbsrnN8f73mpt+7ce+tWdXV+z/Pcp6qrq254wznfk4VIkSJFihQpEqraB8xMfFwCdgf2BPYH/ikiP7bvi4hoHLlIkSJFihRpagIDsdfTNJtq9vp1Dyb876Yq9cWlESlSpEiRIgFwNJBmEVCgDlSBe7xlQURqccgiRYoUKVKkqW9BeDDDejBsr79V1QWqWprq1gNwvpVIkSJFihQpEmyR8bkHA/8UkdVA/3SIPYgAIVKkSJEiRXJUT/msgXPH3wz8XlXLOFfDlKcIECJFihQpUqRWS0FIPs7gbyLyV6AiIvUIECJFihQpUqTpS4qzHqwArlHVEulWhkiRIkWKFCnSlEMBqmLH+kRwYlVVG6r6J0tr7JsOwYmeYppjpEiRIkWa9iQiqqoNXHyB2uHjD5aISE1VZ0z01EYDMCX3SDENM1KkSJEiRRqpYN1cVYdSUhwfVtXdVbXfXAwT4V5LZs2o2H09cSS+NyIjQLQgRIoUKVKk6Q4OBFgP3AacD/wTeBQYAh4TkTtVtSQijYlgHbAgyUbGdxYBBwK7i8jXR1IOOgKESJEiRYo0rckE6JCqvgRYLiLDSY19IoADu8+6qh4BPB/YD9gaGAi+OgdYAMxW1cUi8vGJcP+RIkWKFCnSlLAomBm/PBHcCt5VoKqHqOoSVV0Z9IbIo8fsd+VoQYgUKVKkSJF6Y1GYEJUSzXJQM5DwGmD75FcS9yop72PHyUiRIkWKNO00/ZZjhOcKg/4G7HVnVT3UvlMah2cs2+tLLOVyo70WoWFV/VC3VgSJSyxSpEiRIk1E4Z8lp3rhT1fVmcBM4EnAM4G9gecC2ya0cwEuBV4ADAcWhrEYg5KINFR1L+CvuNiCBsWKHPp7XyIiO6pqRUQ6KhEdXQyRIkWKFGk8hL9kKKsqIo1ACGvGOWYA/cBse8WE50N5AEJV+y0I8dPAx9vcat3k5EoRGbI6CINjNU7Bc7zGwMFw8KydjHeFLtwMESBEihQpUqTR0vzTrNRqgk/bnGcWrrviXMCbx0sGAvYDjgB2BJ6Ni9z3NAeXspgpd+0e97Jz1QNZmLxf/3dtnMaxBBwJfL5bcABsCbxFRL6vquVO+khEgBApUqRIkbrR/iUFBChQbxfkp6oDwCLT/ucCM4J/V4ADgD0MBOzW7pZodldcLyLr2+T+i1VN1ABwSMZ5fefGvwYWhbEEWf3AdwygVDo1QNgzzATeCHzfnicChEiRIkWKNCLNNQQA3p9dNw20nfY/F2cS396sAKHAmg88Hef335ZWn38aVVOul7zHigm+swo8W90AyuwMq0EIEAS4A/jNWDZq8uBGVd8H7GrX7SZm0D/DYrv/jmI3IkCIFClSpPHTwL2Qq45F4FugmZaCayeF03CeIDR/9mITXFuYoA3Psz2wO7ADcBAwq81t1VKuVwrGp6jmXAY+FQrYtO+ISFVVn40LSmwHEAAeFpF7xzL+wEomHwh8zcanW1ntgxm3Bl4kIn/oxM0QAUKkSJEi9Z7Bl1K08CcEYsCg66N8H+UEn69bA5961rXN978bsNC0+4XBv+caANgF2N+sBO002KEMweXHp9wDWVQHbhORRwsKzOeY0NQ2mrkCvgfDWGUulEVkWFX/j+7jDpLPsDnwHlU938Y6AoRIkSJFGgdgULZ0srxI+s2AnXBm9i2B00Xk7pHUzU9YCSpZ1gBL79sOZ+bfIyEHSvbZXgYMFneh/YegqExrGeDRoIZd510Fxs8HKO5mz52nnXsAs8pSDcdkDYlIXVVPAvbt1bK014V27sK1HCJAiBQpUqTegAOx6PyGqu5kQmgbE7bzg69uFmjn+9hnPxlJkZ/gHiq4LIFh+3t/4LXAPBMU80yb3MoE0MwCwreaIfxLPdL+Ryr8qsA/ROTKYvJXVFWLZCUIsAG4YCysPTZf/Wad+bxdr9PiRj47pBEAVF83YSdVfZWI/EZV+4q0go4AIVKkSJF6YDkICtp8yTT0rQ0MzG4j4JaKyD2dpqClWC76AmDweQMm+9L0tadRkQDAgQk89MN2f8d7N0CWBcEA2LCqLqB9YKQXqkuAM8xVM9ruoIq5Fr7XxrLRCI7ks/q5SgMWW+PSQr11JFoQIkWKFGkMyGv/uwKvSvwvrTVvqIXPHmGJYF8hb1hVTwaeh6sNkHX98NqVSTzmVROI7xGRawq4F8rW0+BgXPxEEUG5TkRWqeqAiAyNIjjwwZOn2tzVg3kLn6lkcjvrvpcBtwB/A/6c+N9G4Ppg7CJAiBQpUqQxpJodw7jcfu+HzzMV/z3Iy+9WsOwL/Bh4svF1NQFTKnD9yUje/H4+cGrB35Rtbg7BxX0UyQ7o74Xrp80clnBuqZcCb6fVtZA2b3eb8L8IeCBh2VgFPI6r/JgJAorGuUSAEClSpEgjJ6+hb04zSryIGbcO/K+XFZ0KFgs6+xLwNpoBhV7ATFX+7jMP1gEn4gIPO+mPMK/AePu5u87AW2MUn6fPXAv/ZdetGvC5EVeg6XaaNSRquLiI1SKyoR14TFunnQTBRoAQKVKkSCPTAH3g2+bAq3M0vzQaBn7bTfaCxTxcYhqxL4JTmoLWgiQ48KWR3ywi15kVpRMBXitwDQ9Afp8AgKNBXtM/0q5bt2sPtQskzMhIUFsfI46ZiAAhUqRIkUZGXrvbDng5zbS7gnJeGp2YsQNAchuwZyAUStNkrPuAV4vIb70VpcCYlazZ0jbA0xJWgix6FPhV0Yj/rh/IgKGIPJw131m/KwKMwt93CkIjQIgUKVKk3tBMXFGbIYpH/t/XobWijDOpX2vgwGu7MgXHUxPAwI/XW0Tkcp85UvBcZQNuhwMHFwQIDQNvY2KRyRLkeUI9Dzx0CwoiQIgUKVKk3tOcLn7znaJM3HLk68APgKcmBOdkBgBpz54sA70G+CXwfhEZ7BAchOO0Jy54tEiFwvpYDkbaGkh0xmz5l1kQ2jXE8i2xyzbOFeBJwKMi8vd24xgBQqRI04gCn6WORe3/aTCe3kUwGzg20FaL0g8KXsfnyB+HS6PUSQAQQgCQVWsh7xlWA8uBR4DjTaD1mTDtNiagiND3LqPzcwBMry0HaUAgdCFoxl6eh+t1MSv47QJcDYzDgWfhCnYl01nPUdXX4rInMuNfIkCIFGkchEoKQ0i2zNURMMGs67YU4vHMlmZ73kjd0yLgJTRbBBelDQVBnajqDsC/4wovdVNlbzQAgGZYAkoFAMAwzs+/zg5PNeA24FwR+U04DiOIBfCugi0Kfn8t8CPf/XEU9r+3kGhed0yrjLkFruDWLPud2ho4FBegujeuMVbms9MMzPQuqWcALxaRc+0a1QgQIkUafcEfakdZ/sFqEa3EGFoJ5wsdMZOylLhdjWE85KvupYGHSB3TTFz55E7iD5YV/J5PgzsF2G8MwYGmHKGWXSbfj18zwf+gAYFGIKDWApcBfwHuFpG1OQLSg9hGl/vSF0jaD1dEKs/K80QGg4j8YzQCFA2Mh0B9Bq6y4+ZmEfB8Yw6uV8ezgAPIL4tdTbGCSADUSglgthh4CnBu3hxGgBApUnGNv5TYfC0oPWAkvhZ63jm3Ni1gHq5oy1w7p9eqlorI/Z6RGKMcEVBQ1ZfharzXgCtU9QpjLH8RkceDinyROqcK7TsDJoXQDwqksfUBVVV9nmmKdXrnVtBAw0wr21uhfSDfwwYAVuLiBDytxuXvPwRcLiIP5u0vi6+QhNbb6NF69OfdH9f7okiWyUAnTY065CMzTYNfaO8PxFVP3DsHXDaMN2gGAKh0Mfeb2/qqR4AQKdKmGzbU8ks5zNC3520n9Mu4oKDFOL/fYvs7yax2xlW8801zdkx8ZwVwi6qeDawHbhWRS+0a/aHm3+Gz/jb46OnAB+39z1X1q+bj7er805Us3bCMax8sFE81VOD0At/z2u9xuDLO1Q6FgdLawCcEAb6YUl6lxfuBx4A7cRX6vH9+GBcfcA1wQ1aKXrD++tNAtQknHeU15zs4bhZo0DPa/GapxZb0EiT4OJKDgD+mzGNaa+zQAtDfo/so21y8EjhTRK7OsiBGgBBpqmr8Yb95MjT+UDuptznnrrgua3NNqC+gmXuuOHPgYpyfcEdcpHDRqPY6TR9hCedzPNQOgGWq+i3g9yJyfTd14Y3ZrbX7C7XGBnAMcICqvt4Hgo1m3vcUpAXA+ykef+DXzX0FAGfV1t7OpNc6UFq796VZAfLuqYrz9//TLFfhunoIV81vmYjcUeBe+1IAgNpeG0/Q2TAg10/7lFCx+z4zeIZeKSN1Vd0FOMnmZF1gpfHHWDTG8iWndwKeZimzqc2oIkCINBk1/jwffwPnr6wXEPpb4Mx8C3D+uF0ymOl8E/g7m9CfXfCWqxkMJtktL8kYGoF2hQGPLwBvUNWfiMhXVHWGiAx2MHbb0Ex3IvGcg2bxOF1V3w78XV1oc4xJaANEzZ88x7T7IrX9/fwPFbAElE3jfBPOJD1ka6WW4OHtYgH+iot3uA3nCvC0Ble7/3YRuaELABACk8ZoNjMa4RzVrcrlM1LWfhptxAIUexEoHCgsFeBdZm0apru02F6RLwW+yJSH1L0eAUKkiaT1l8kP7hsqeK6SNa95Cq7F6eY069R7E+kArvLdPLMK7EJx87DX+IVNfYIEz9BtpzyvTfQFgKGGa937ZVWdLSKfLuIOCPKc30m2iXKGMcW9gJeIyJVjVRxmitDGDO2dDABbwgXnbSwAJLyFQsg2i98L3AVciHMHeC1YcO6qm3HNe1a2WSvJmINGaKGYiACg4F6q4+pGvIBiFScbIvKQbx/dC43d3ER7A/9igLx/nMfFd4R8nqp+X0QeTKuJEAFCpPEEBH0BE6wVCNhahAsyWmjCbG+cyTwMDuu3z7YCtjHtvyhlZRe00/jHgsn5IjkCfEpVHxeR/yoQWOj9r/9Cvml1hmmob1TVy0Tk/OhqaCO9m6mhz6TZC6Ht0rfXr+aBO5uzqgmpnYB7cBHny3HxAH7O1xooWC4iSwtYAcqJewkBwFQMUPVrfltTBIoUSFrfK3CQcC382PhSjfEvi122NfRM4FBVPTNtDUeAEGmsgYG3EtRChqSqA6p6FC4NaWuaUf2hkNzcjhm4gKOi0dy+C1qScUjifWWCD185YOgfUdXfAXe2q4YWNBJqx0gV50bZXVUvYHrU9h/peh4Ajgvmp8haVNPqySpSY5+pAYWTDBzel6fFmzAqp1yvYeds63abwspIWqpmFp3TaX+MNtedBbzXrBhFAMpYUd14adl4RCnNzBAp0lhs0pLjUY5Jqep8Vf1PnF+whvPH+eC/Tha4ZmgMSQBQmSJD6Qu3bAl8TkSOMSE1lMGgGqq6oKBg8PXqFxvDqHbTZXCa0UzgRTRdB0XmTwqCCQ8UbkkB2ZIAHL66YCNOScv6r9ta3oFiPSsUODVhIRqBkUkaqrod8D6ca2FgAg2RX4MvUNXzgJVJZSMChEhjslH9olPVE4B3GzPdMeMnWf7c5Aafrn5y7+bY1ywDqzKsCCUL0HonLtaiHfnYh5er6ukicpsJoxismC9Q+guOkc+/vwqrHFiwB0MpuBYxeLRjAb0TcFRBntEAru8Vz1PV+cAXzYpQY2KVxu6z53098F0RuSxpRYgmxEhjQRVV/baqPgZ8DmfG3jHYkMkULW8qTR5hHIBM4/H0z74XrnmNZoB9v7/fSdM90Q4g1HEZGzvFZVuInpaYk3bCB+D7IrKmAynXsCP2z+h+nzwDZ95vBxBKPS5xPgdXc2QituMWmnU1NktbxxEgROq5tSB4X1HVD+AKrLwHl9/fT6svMMwBljiChTd2zZhdEQE1o4PzeuY40IHgm65rvQS8owuAcGlyr+Ttp7Qjjn7HmrJQLP7g8h6ZLkL+NlBAqekkRsKvpaqBniouePUS4ARcEbazOgRR+9h918L1FV0MU0QY5yy+MdM6vL/aGOcCXIpV3qKM1INhz2MiQVBo0XM9kVUSh7aQ4HldF2u68H4s0M63QjO+pt6JZWIa0bwO1v73e8SXZ+D6Ziw1K4K2uW7a+tlAa3nlKvAP4GpcbYtLRWRjxj28GXhtgXXpLSpvUtVfishdIZiKAGFyCn1vdtSiTKeL/umd3nfZ/N2LgOOBE+Nsjus68vPhLTdFhVgZl5+/tlNhNg2pQfHg1wbOenYLzqJWdB7n4wpzhYGJs4EXA88FdrfDa7+Hxp4aLQWSFlG8DbcCP+uRkvQfuB4LrzCAUCe9CqYYEFgR7LX7gL8BZ4nI1V1aMKqq+igu8Lvdfh8yMLMNrp5GtCCMo/CXNoK/3oHQX2DMwuf+p513pYgsDYIES6PQRrjPTFM74QKwtmJitKOdzhaEkqo2gDdR3MVQN57wZ+COCBDa0jYdfNcLiJ/SWs0wE8yr6uG45loHtwEiDWPypwbXmu7kteDtgcMoVgbbZzt1XRbawMEeuD4n/0N2SqOaRWAd8F4ROStrLWTt+QKW4S8A36R4A7E5yT0fAULvBX+eqb9OsTa/c3HpU1uyadpfGHjzMmBPE8ibZZzuBlX9KnCziFxnjKdnrX2DVqr7AhebtlqLa2vMwEGW+6BkzGp+IETaVpCz1z+LyLLYArot/VuH1gbF9dOoZgH1IPp9M+AjuH4cQ7anklU7w8qda0TkJ3HONuGTM+0YLACU1zKCNNEg/fRKO8/NAUBIdpAcxsUmfEJEzgraWvt97YtXjUSZOxX4X9p3GfUxGu9T1atEZKW3hEQmXlzwl3IEf62g4O/DRfBvYYtjdsp5D8CV/V0EHIQrDFREUGSh3icDP8HVHvgEcLqILO0FIwksBwcCF+CqFjYiOBg1agSvHoRVM9Zt3YBmf4fnV1wlOb/mo7DJ1uyO7kJozWzzHT/me9ne9VadchsL0kCiO2kEz45mB+Oa910x685Ql+vBu/ROMp5dxzW76ktq5bZnB3CdMC80cFAfBRdwGRcDsU2B7zWA5+NK0q+c1haEQPCXcrR+NT+en9h6zvnmmED37XvThPps2/SH4XyGRRt1DOUwm3Jw//05TL9q3/0K8HzzS98zEpAQgIMjgF/jAoHqERx0zczCdryaITj6Ut7/JgEeoFn7/S3ADgmNigKaRNWsD3FmsjZfswBO0fntwzVGahd/4LMUdrS5K1p57/5eVP+bYvPTD7ywIEAA+Ek3QtoDM1U9GOcS8pVbH6HZPZVAjgiucdb7ReRu46WNURiDjar677jOlA3ad/XsJxHQOaWYeaD1kCP8FVfmt23VMVWdYQJ/B9uwm6UstAFD+jsbUtup4O2GLX6Tgj98hpFW3vLnUFwwzPOAL+HSDtepaqPTLAffbtj6mv88Wg46Ev6NlPn2jVPauQBWAKtxnfnuwLXi9b7LcC2VbC+8wjTWdiZGgvlbYueFWJUvbw9s3cH41HC+7R8B93sBlnVqA2cDFEt785U1vxLnrCmwbXy3xWWZtHOveVfdrV6OdMgT+6zr5vdpxl41cPEFOyYAes3+9wUR+VuRhmsjpN9RrG6MVw5erKr/8PfUN0kmPE3jT3vg4UAjbtfqdxec/34hzRr/Ic00YLA1zuRfVFvwGnuWsC4xPg1/vHlzEFca9jAROcfMW9UO5qJi4GB/4HRcnIRngNNV+CvpZZ8xZtFXQPivwVVwu8k0zSTTWAfcjjP/PSwi9wV7Ixmw5OMP5gT3145B1EyD+CXwT/OnRoCQLXz+hc4yGBT4k4hsyBJAQeT9bFwEfNGCYBuBc2JZ7E1ogYGEapu5Ktl+q6TspSL8cFhVTzTlUAL5swznMvb818cd/AnnWhhgBAGRRcELLiPigDZAyTdqejdwGrBEVaVvImw4Wv38I9H4KxZJvxBnxt81RfCX7bOdTOvfvCBQagSTKTmCX5hY9bbTrBPzgLer6jXAo0UzG3zZXVV9Ci6uYXcmVvORXlMjEPxpTKM/2HB55rt7cd34HgFuANYHQnvYwMFq4FYRub/gvukzIDCcAqarZv3yBVqKMDxv3XjIGN7AJG3vO+p7yMb4WDprFubnJS+2w3++Gy6+QQvypooHHnF6WmgD7dtwe6F5vu3DTmRX2dbDC3AZA2E3xLqIrFXVhQEAn2H7/2PAox7Ij6ZiLSJrVPWTwHmkp1qGsqFKIi1yzAFCoud4oRajqlpS1e1N49/PtPotaAb8+I2xyDTaufagswreVlaXsyRwmQrV5Xwaz4uBw0XkTBM27cCXH4s5uDoH++DiIwYm6TjUE4JRE4zaj1Wpjeb2IK6K2R8MCCQF8gac2f5R4HERWVsAMJcz1lgYo1DPaMXs4w+OppkfX6RBjQe5fb7JU5QvGZzUWWc6iT/ot3Wwzn7bTihsgwsWa6f5ero9goPkNtIScAjtK7R6gPBVERns0ApTDqwHpYSG3gjm0isQS4GPisj1Y+BaCOk6ijUI88/wVGDJuGQxJAGBCf69cb6anXHm/HkB6u4zgT/HQMEiiufXN9oI/hAATJecfc/8+4E5ibiNdpuhpqpPM+1monUmCxmyf80y+5cKguOlwK9wvsl1wGOJtbXatI4NHWr+kqPB6wiL3Pj4g2NsHxVJb/Sa6v3AVQWF2HSUOr475lyKu+V84O75uMA0OrDo1AsChFOja6FFa/bpvW9PAP6scVYD951cp9/Awcm4Pg9J7VwDpVVtHi8A/qSqM0RkcCyArL1dC/wn8GHyY8W8YvJhVb1IRNb3jeHE9dum+i9c4Q9MwMy3YzbtU4D8hhumGezRCASfTwcKTXOxzn+6gFRgUZG2vobGG6q6N/DfBtjGqzNZsma5ZizydsDnCpw//3acT3BNoP3XbV2tNSQ9WHCN97W75wytv6dza3M6uwNh5AXR74ErzcoXSy2nj21dVV9ne6ATgPBrEVmVlTkUgI+KCZyiwF1xwY+RWmkzXBxHkZosvjQyHezzhqq+CucumGn8QlKsGAvt81uBj9u9jJXlwMfMDKrqT3F9GqptxqFulpfZwNgABFv8NVvwR5oJw6d71IJjdcCcQy2vEmhYpcQDYd/rTxFYoUm2RGxOFQIEwbULnmd+KskHo1JX1W1xzYFG07WgbQRbO7C32o7rgDMMACQ3RQ0XCFgz7X+44Bou5d3vGAj/tswAGFLVWYEAkw7GfLVZiQaiRprJQMFlAHXKOze0mQ9fIGlb4DUBXyugKMq6SWyRSRuTXvWP6WsjEL02fSOdxR80bK6OM3CQVjV2yD7bD+difK6IPGIAcczcd0Hq62246o7fKMC/PbB5dKwsCN48/Qpc6cs1pp31BRMZLhYf+R0etQAkSAIchIw/pEoAQiJtSnNpjavQDARaN5/rpwItfbSZcBYjvcM0/jtxde1vSfy/aht2UETWd8CocptdGcOa6EWDylal77W41NuiACE55hEc5I/T1sE4tevQ5/fKcMGx3RYX31M0+HfVaPdZGUXhpb1eb8E5i9T/8JazH+HiiNpmMAQp3p/DZYNlxYkswbn4tsDVO3h4PHtkGF84C3grsD/ZpfD9eL1fVf9tzACCCelX2oCto1ltqhRsHg8MkmUnPdOvBgDCd6kbSjxoOQASjcQmLeKPjZROO+CKPA3RbNlMB0KonQYrwN22sW7A5fffnPK9GjBUtMBTkeAtYwpjLhTDe+uRxuTX9gtwMTtFzKu+4dDDuHax/rNInVu3sjTUv5slq8hvheKZJwD/HGtwMJJ1G8QIbImr3PdKnEtlfvC1/xKRz3ebtmnpg+9M7Im8+fyz70KbN5ZBivergH+3uc26v7U4K+VOIvK4Pct4gQO1jItHcAHmf6DZYTItI0+B44CPjnWQ4uwUE1AYXemFfijIQ0CQhqhnEgv0dMvoltM0fWqOiaoUaKTtXAseyCU32npcadFzcf64u+z6ITP0QXraDbNK0yQmsqk8J+ajTHoGRT/wBuCvFgmdxUA7AWx+r10mIufbXMfyyilzYlbQ19LseyIF9kIZOFdE7rS1mrnP7O0eHc7hVj1+Tmm3VjNqOJRszYbK2ta4fjFPMxCwm30X8qPqP6eq78MVObqsi4qvc4CXU6z+RyFA7AW8jc/Rdo0s64HirHkNrHLmePMhswKXROQyVX0ermvlLikywb+fAYx+HQSb3CGr17+/XXwwIdiLmNJiDEHvyFtWbhGR9W0axyguXe7buLS+jbTWBhBcCt8/cFHwtwIXi8jD4ylkJ7iw8bUoBhIbcmdc7Y4jcebLhRmn+CKuqJK3zD0R52MBVFt0ARZ9CeBKrH+QyX/quAJJszsc26VeIUrTIgOteiHwxkBZKkJ7+6j4ohp3hu8/dKVl/W6mrdmQX88zvn6ordld6Y1FcTHwfVU9QkQeKuJGCZ6/gXOf5nWU9ZkFq3AW7XbWnYqq1oGTcB1Ss/z4nifekriniaCQNGwcr7ZCd98CjjLrjaQoGO8dC827z9rOvtAWT1p6XDlA3ErMOBjp5soyhSarUa4Pxj9v863GtQ39B3CeiCzvhSYyDbVQzyy2Ay6j6SdtJ2BCxvOIiJxkGz2MrekzDefNpq1pQUDt56kat06hcdo5MR/tftNJ7Moi4LkG+jqJ8/ka8K+BKTnz/kSknuX7tz0704T+bFrdHQfhgif3p1k+uB3/6cai5b/vC0b9FDiCzqL/5xX4Tlj+emkBJXdYVV8EnEgzTTwLHKwCPjoR+V0AstaJyFssM+1bxot8L4aKjf+xYwEQfG3xHWjGBvSTHjgYprCFaSPdAIZOgIZ2wFDHU/CHr42MjVWmWGGcJcCyNmZPb6b3vqtQA5as+2uniUxzIaM0+3tsSAHLea3DBVfnwFvTwjXg6x8cZhpBkSI7Ph34EeC3AUiPlContNIBT6kbn7sNV+qWHBAuKbyvE978flW9DfiliCwr8CALcG6SecF1ZgHPxlkLn0N+T5l2tWV6ZbFRYHtVfbaIXOEbxOUIP7U98OECcsNbUc+2pkZZVlQfpD2AC/DzwrOScr6SKVNvZwxTGbsECt7lcKuBUqzF+AEGVNcCf+ob5R1VMuS1maFBr8FmuQv6aW1qownNt1Mtuuhi9e1zx7Pwj6YcSStLKJizxmMYF3C2Hmc23hD8bwMuWGojcIaI3JqiiWZZA7yVQSdjxPQEMvH1AS+lWWGvqKbo5/3GIC4kjUFupLMgujIuJfTCGH+Qq0FWVfVltG+dGwrRMi7j5lZfS6QN+N+uSwHbAP4XOMYK94gx+BKbVpPdEWfNPagNCKimgVOKVeTrFZhu4Pzkx+LqlhSRATNwgY/tAEISzEgG3yvZnv0I8HqcBXxGijXCd+t8t4j8ZhLxo1CpXC0iF4bPP9oWhLJVZDsGeGbAkPxNaQ4KLY/ATNUpkg217gbZXSCL3kcyW0LbAIByQRC01hboMpy/fzDQPhoGAK4DrgaWisgDBRhfvcBCUmKq6EiFjHcvLMY1RNEuGO0gcKJt6nqCkdWt/sHWXVjO1tr5BsaiwtskpLK5Sd9Ma5XXdjxAcW2Ya3m9LYLGWscH/KBTbbuKK3BzYTC37e4xDCaWhAI3EZqveV48p0Peu32b5/cWmrU0Y280fWqkpqqH4GIPqilKpE9HfRD4mIj8oougyvEECU/wdlWVwEUF0Bh1gGDIeztDXcM2MQ3SU3k8EpNxXJCdAAFSTIN+wJOpl0XG+nFcnv8ye78x+J9v8bsGuE1E7iii+aRcN6zlH7XFsaeSgYRumlxVReTaFHOojz94Oc48XBR8eI0wN5Ml0hPVKXehuHXS87Fa3tgGwHEhLu2v3qWG7k3ftYSCVcuwBEwUEFBE2etkXS4s8H0PEH6Da6K2yfz4PWbWg08FfFQSgH0GLjbroyLy58kEDjLAQj25iEdNY8JFVc+kmYoTdseTHLPSePRF0BT0rgngoGxqJgzT0fxv0xj/Q7hgmJW4Ij9hEZ81xqQfMAvAkgJm/6xGQmH9h8Z4RaQHfnKNQKSFtmXTsqyFLQgZbZh9h8EDcBkMReMPSrhU0zNMAE7befIum6T7LJEdUlRgeQH0sAkPaJ9K5+dseAT8rxz81t/jwBSYnk72yhsLzJEHYedbFdkWwO0DrC3u4LO4uiIhoK/ZOWYAvwM+ZGmsfeNdTbXXNJoWBJ83/DycT2iYZs/tkMl1ExjYCBjcSKwNmiL8qwmkXS6wYR8FVgA30WzsE97XWvv8YWBluywAM/UkAUCLe2K8im4EGyjURNKipYeIBXda0LmB5U/SfTDszyy4SDY9veupQXZr6rQ9VMaVmb3ABOCUBghBuexNYqBygLTnY8+nNW+cNgKohCtI8/e8sQ2Cefegt4HSUykTrFFwfkvAuwo8v1dQ1yfiq5LWtYNw/Qs8OFBceuMMk53/B5xghZAq48mTJyVAMI1kbzP7rA0EcCmYBEmAhU5Ss9otglDwpy2ySgHhX8flnN9hVoC7bZH4/63EBaesAe4RkTUFFnLYVCpZKKgXHf16qVWluXxqZhXIqzq2La640iMi8o+JlA88HoLJnn0+LkCxm4qedeBLCaHi56iqqlsA+9JZQK8HmzqVtJ9Ey2xJWbdpzZLmAluLyB2JteqzQ95m1pkic+f38VIR2WB1Cmo591vBBeIJsdZL2hot5Aoxl8Bubc7l534FsMrWftJ64GMPvmXyqmwgwTd1uhQ4BdeAq2Z7Z0qmCfeN0gYVnL9UVXUrmulUEgjFtEDAIil6ITCokx31n2b6T9vIN+Bafd5gRyNYTEM40//DZiVYXaBWd1/KJk9q/7451XgwTopmIdj3hjPOtaeBv6cAewUI28/rDjhz+j249KlpGyEfrJlqsB46pZKIPJqh4VZV9TDgxRRz0YXWt/s70dImGAhIC2b24LqR8bv9cMF8T6bV9bnY+MCxNE39BHt5y4Jz53ldCRj2XRrb/GYW8JIpqPmPFBiUE2u0He/dmmYTwEZCLvhuv/64CPhncu37suuqeoatkY00i0OtBk7GpUber6qlIllgESCk8kRpqOo+uFKbfnIHMqwE5cTmaJfyV0T7X29Wi+uAK3F+/xUJIbXOPlsjIo8VZExJjbqlMNF4LpbAhJqahdHpvdmG+4oxx4EEQ9vcjnZV+04agVCcUlYEXInWboXAAxm52j7+YFdccZuiwY9iVq8/TdT5yVvPgcaWZg04AJfb/VQT/B64zsJZM7chvbX8ypT5GbZ76C84d16w3QVckNRQM6iCyz3vNkBxqgKEkikYZ2bNdcJC916avUXSLDFrcG7g3wNnBT0SkgGKb8ClNGLrZBUuw+RGEbkusPrUprpVdLQAgk9vPAhn9hw200xYmatItb88WgpcC9yHa4ZyU2JxbaTZQnplwRKkaRH/LSBgAgCArBTORruOg6r6XLOC/L1AY5IZwOUU87vWM+ZxnYicZptwuscjzAA+l9BKizJKwTWwaWRZKFS1RvH4gxBELx1vC0LWus5yB9hvnoqr6vdys1ZpwDu2tKPSZlzDgOklwCfsfz7tq89MyC/FdVgsAhB8/MGlwN9Utb9IO/EIBjZZu3WTT/cC1xccx7fZnN+N6/nyVwNqPi14I7A2LAOfAg7KuD4Fw8B/Ar8GNorIbeFanaouhbECCCSQc9Jvl1enoI4LnFqO8/3/wUAAKQBgHTBcJFI/0EayAAATwVSUV6I4r+ugqg6YxeZwnNl/V9OUQnfMIuDHBqgqNGMpsjbtLrS6XEgwSUlYgJI0M/K+ljHbiu5Lif8wZc59/MF84EA692FvZlr2pYyRCyi5vvPWtbknj8aVjj6AZoEaoVkOeGabNdzIWLfe5Ox50+MicnNCEPleF683y0MnGv5gUIgmUjrfDecizd1MYIXJlTX29hCb03W4+ILhvHWYoTQ2cK7T9cDDoUwIlKppYw3tGwUGUDKf6D7AxwLtCRNIq3Hm/ktwDS3uoOlj8hM0bK9DRYV2WmW5cCLbadcTRopkd/jbBmc23Q04GHhSYv68GTSvu+V6XBElCozFU2iNKeiGvhx54RO04wh/n8bsSkEhl9dRvESv16hm4KrqfZMxCo5L0djm2L0fhKvhsCBYdxUDAe2C1Bopz+dfy20ElS8y9MsU4eVpIOd/ZFy7E2VjurnfWgJHTcs/E2exvCExLmts3QwXWFv3F5ALuaXg7fPbEr/3v5l2VtC+UWAAfhDvwnX3GjTBFFb8a9CB/yYPhQf9AkZ98nrRgChR2jJkhNsZkzwKeLpp++UEAOijMx+lBpuwgvO9/SyvqltAn2LkKaSf7XR8pqS65Ob8EynMscgYCnB+hsDx59rK1kZWh7k08ozzUFU9VkR+7JlhNwA2hSmXgjW+ABfI+k6zcC1KPEN/AYCiOcJmpODmPuDLofUgUa1yVsHzeIC2FGf5LALEMR55Ja7a7ERsVtdNS/EwgBycRfhie86zcfEeTzSz6oUbJuTPI5EL/jzTFRSMKkAIJmgYV36yq4ntVgD3WvgnFluRDIYZtKZYqWn1h+HMwLva+817vHGzCk/5NKEacK2Z64qM50tHem8x7qC5fqzLYqfkMxK+2MaS1o2A9JHec4H/UNXVwB+LMmqLUZmRWGfb4zr+HWJWrlldrmlJEZSjITT9Ob9v7oBwvfr6B68xwV1knL274m8icn7R2hLWcv1k4AKKFbkaCwCQtMRkWbWGgmesmQXgL8CvgDs6LZLWThaMFLyO5XkiQOghAx0j4S8ZgkwLCP8ZJuj7gw3sGdleOH/9QbhyqTuM1dB1IGTOF5GvFbEeWAWxkVa0/E3cXk9o03PprvaBp1vT1rS58rbEBep1AxRKgQXiHOBXqnq8fV4j3WWxk63zVxjQHa01PdpatNdubxORL6fUgfDxB881MN+J4B4MQUY73mS85xZcefU5o2hFyGrFnHetqt3XYHBfG4A/GxD4vYisnyyyINIkBAg9EP55TKWR1f88OEfZtKF5OHNoeL4+XNDK84Gn4WIA5hYQyuPJ/EKG4Asy/TGjTG8aszppBODAj/HJERy4uuyqeuYIwMFwjnCv25o8is5bBJMQhg1cQODRwTxubGMFaEyANd4teQB8TJsulp1owH6O1xT9QWCdfEhVXwf8MRjXcpf7L6sbbBYYqAGPYUHfwbq7E5cpdmZW4zer+prq54/iNQKEsRD+ntmUMjZYjfYFNGbgopDnG0IPN95CY7K74CKl9y2wAbP8wcLEqobmYz5+JiLfKmA98BaR43qgBd4zzcGBT5HzOfmdko+Y/zrNjnNpgniWzZlPJe6WfDvisKrpzJy1XmLyVv3zY3umiNxkgdVJHtJQ1X5cpkdRwFHCFVX7WSB4O+FzVwLfAj4QaO+lFJ6SVSMmjG9KozXAIwYG/O9W4NIB/wDckBMkndr0bbpF9UeAMD7af1qqS1jYR8mujNaHM5EutM08K7FZtsHlMB9or/Pa3NYgremP/rr9NKtBdjJu4xV05J/hAeDDVthjuP2UaIlme9Vu6aHpzDR8XXarNvk3incATAocAb5l50qmZfn3c3oISkspgqhvik2PBwd/EJE3pNUD8aVzVfUoA3dFumP6+bhVRP7SSelqi1EREVmnqh/GBfC9Edg9cd+NgP9kraUqcLvtwbDOw+24onGXiMiSLItXot1v2Pm1ZjykHmOLIkDoFaMM0W9aQ5/hAtr/fFyP++0NBCQ36tNxKX974DIB2jHdIVr9wT5YyxfmCKs69iW0g26Y0UjSBEcCDvzzfN40hnKe2S9ob/oSuu8A54vEfFBENk5TcDAgIkOqugeuyEptBPuslPZbEyZ1VV0IvCn4bq9pquXw+7m4WkRemlN8x/dfOMSUj6LxBwrUgx4mhVMdPUgwxehkVf01Lk18Hi5IMuR9w7gCQo/iCjz5fe2bwv1WRO7LWaP9bFq1to5zx+ZVK6yGvCKKzwgQurEI+JKk9QBB51X32wVXs38rO0qBxr6tWQB2B/ajfQnZWoCaG7RWVysFDDes800OCNAAuVfoPEVttBh3uzHwz/lpEfl+wU5jJUtuOGkEAMH7dS8ImMq0sSSo6kwR2aiqz8SZivfp0pLi1+c9pPuzw+DYFxJL9BYhX4L6BuA1bSrzlUxgb6B4dUqvCKxIyYgoDBJwraX7ReQG4M0GNo7CuUE3x1k4b8cVkbtXRFYWAAEEPLHRaUphoDy8GbhYRB708TVxWUWA0OkCHwoW1tam1e+Ci34OfaRl+9+euCIyW7cRpi3nTnzum6OUCz5TPUNby9r4/d0Mxzgw7TAP/mMi8tWCNQ/8/DUMsEF3rpGyaTGzcCVNpwU48P05DBy8HFd4aMcRCG5ft+ITwGMpQMvPi5/rKiOLP5jqNGjjczXwThF5sI2SU7UCTrtQzALolYvluBbAuUpRgX04bKb+Plyl2HNwWSapFquUe6n3qrxz4C57HvAT4C+q+loRWREtCREgFLYcBJ0bP2mbYy4u4n8bAwLtyu76QKu0Mpxe+x9IbITRNt+Ph5Dv1mpQMyZ4GXCKiPzcNJGiZag9OCglhFBR8sLw/2g2vZkOwKBiwGCu+Y9PwGXCjCSf3QcLXm+gLauAkTI+LqxJM0U0MzHOAT4iIne1EWy+/sERuPTRvPiDJ4q+2d+3i8jFvWid7ftQWJaAV4AkcV0tCv67XN8lXDOwPXCuygZwJC6m6Qs00zkjRYBQiObSjMBN0/7DAii+EcsATXN/J5p6EcbozYOlFGvBVGCqdWNOAzaX/45rRXpfh01iPFP8CMWjttOYZRn4YUZQ3VQBBd59I8acfTGddwPPC+alMsJ9GQJiTQFzJVw7WogAIY28S20WcArwGdN625nGffzBvgb0hm1dp7WQ9t1pPR/dyn7bUfxBG6CgjENr+IAvDKvqkbjCVzVcVdwTgXNF5KpoRYgAoegiBle/v4rLp51BM/hvIBDSYVqMb9ncbSW4br/Xa4Y6lj5gzzDUAFUZOA34tYj8wYRIpUMTY8kEzpE06yZ0O0YbpgAISFquwrU+bEIDVT0W10fgQJrtekdqdfKBdL9k0yZlT+w3VZ1Fs8NgiUgktPl+XArfp4HvmaArotl7a+gaU2pqwT5L0m24XjIX4IIGH7ffDk+BPeAzOQ7DWcWqtu7n4nqs3FmkNHekaQ4QAvfCAlw7Wy/w1RZVXyCUNQEUvHAtkkbU6IAZKiOvBNgJjTaDDvPT+wLt9P8Bp+P6lK/1BUs6aUUa1JxXuou1SFJlMiz8lBTbFsBnWlEj5XfPxMUGLMQV0JrfY5DoM0FOFZE1ORpaXsv0qUxZNQD83vBr+JPAOSJys7f8FKhqWAKGVXUnXHbIgK3nq4Af0dpICGCZgYIVCYQxqTVqn01hMWQfAXbGxRbNNWvMJ32nytG0EgZZcC3B5NFiMcksCEYzTKOp2iatBxYEDw76aC3m4f20msMMhgPGW1QQd5sX3i2T75VFIqsUaqjJ3o1z49wP3O/LnI4gqrhkKXNvBxb34HkmjAUhr8R2XoEXVd3Cahg8B+eHnh38eyGtzYa8QO8VGPXzvT7HeiA43/qVwLvIqY45yYFAGvjJcw+eicseWQ7cFbZbLiJU/HdUdRmuWFif8ajHReTRNmutzNTpP+JdjnsDL8YV6pqPazn+ER8X04tnzdqjIhKBwFQACAGC3CXBMMN+634B+P+F9QFCoezfK63piv5cnQj9ToVcbQLMR5o228CZ9E4zsLRRRB5LoGwdQcqRbyjzNpy/ttuaD34OP6yqH+vEijFqg5lTYtsCat+Mc4vta0Lfu1b6TXuckyH4w8JHvbRSeXD9OeDvOYLNg7olU5g3ZYG7h3Epfj/DdQcM52SViGwI90Y3QkZEBnGugzSNdpOPrZfLlEj5M6BTV9Vn4RouVQ0c/Bp4v4gM9jLuIGuPqurmuJiep5viuTOuJsQXROT/CqZuR5oIFgRLtflUMNFhEY4KzeYvvhBRPQABXriENQxCoeMDfkKTb5nexxF0MxbtuikWpTW4yP/LcL7na01D9ABhXUq1t8KaUQcWoJGQn+MPAl8yLa6jWghpHTW7NWFa5PfLgacCL8F10UzO90yKV8hrB+R6QX4ur7ZiS+2sQhM5ODGrK2NRsH61aawX42IJwtbl1azo/V616k2uxenU+tesVDNxQZqKa7z2Jg8O/FyMxMVg47u/AYADaRalCnn/AJu6PVfn7MtIo4TSRwoQZuMCE0OtvxEI9yyB7jMZ+gOwUM+xFrSr/z6SqnXthELR8WrQGvHsGeRS4FLgLuB3tHbo8xppI6cWetdtUHPmzRdA2R+XBrYdvSkNXQO2Tlg6pI0GkXuftFa5xNbMNrjAytfgCsnMTsxVJ0BSR2t/FKThwHpwclB+N8364eN+SsAXcFHlYQ2MsQIAnY7XEK3ukBW2Fy41YCyJvdDoVIhHlj5iniAp+6fWLTiyPjjPBv7XQHoIrov28/B7479E5CPRejDJLAg0a/cLrcF0adfwiy60HtQTjD8pOCVgSHnaW1/wu6wgxbzAriI1AAYNAAwlzrHEhP+lwG9E5OFeo/rRmH9VrQLvo1mmWnq0rpar6juAc4HVeRvaBN1MO5LXPwpXavYAAwETGiyPQNj22dr6mwn/zIj78P+qehlwvIGDkbSUpuBekTZ7cMisX9Vg764wAPr/ROT+Cb4nphMYaOm7kWh7v0n/G6vOOJPWqrKzcJ1uLxOR2xMA9vnA2eR3BG1HPmW4bvx1olvOIkBIQZyfTjCSEtk1CJJgoZ4AAKmLk+IxCCGQqOcwtrxmJ4/bEd7XMK7r2QXAHSJyXSfazQRlaH4j7xRsxl751BX4nr3/pqp+M2WewZXRfjquZPAhE1zLHy1w4AuEvV1EfltEQ/LNc0TkPFU9BueTn9PGYtcOBCSBQB5gXk2zIJb/3VW4roAXZgX1Ra1/zAHAJq2XveUwxW1ZwrkVZicUtXk4d8AhwOG4eIAkfRz4igcdqnqo8cqwYVTeGkwDoz74t4ErG/+dDuu7RJoIWpOqrrNFtSEAHaUcUOAFcWhtqAX3lJbZIAngkdfzPI+GcP7xtSlWgGsMpV5UAACkRVMrk6QXujFqr7n/xYR0r+s5+EyBouesZ6xR6eV6nWDkzaen4LJTpBNzrmeYqno0cCquXj+J/ZQHsvKUhI24hkCrg726DvgnrlDOn3LuKznnGqPSx3Rvk+GeeiKuxSokerfcTJy77qW4uJ2ZBfdpHZf10BdcYx7wR1xsgXdVhP1xOuHZDwOnicinOikbH2niWBA2s0XmzaTeKlALgEIpYE4h4/IZCjVa6xzUU4RE+P+8BbUWF/S3HFgVaK1V++xaE4g35TEsa22ahnQbU4TZ+UIo/4prhNXO2tMNlQIm0sgBqcLkKWvdS/JFeO4Evt/N+Bs4GBCRX1mBng/ZfC7s4DTLjRGvSADpc4HzReSegnsk3B+xkc84WQ2CdM1dcQHOj/j5sj3/JFxcwJdp1vFIAvtqhoImCSWvH/h6wur1FJxbcD3O9dUu42e98erH7NWvpSXAt0Xk2qJl4yNNIAuCIdWTgM8as5MMzT4sjpRWMCkEE31tgEsV1+v8LjbtdPcgruf5vcA/RGRtGw2nnGHqmvI5uKo6w6KSzwZewch6B0TqDhz0GUM8VkR+N5Lgq4Rm+Frg9YFmOAeXpbLB9kw12Hu3meXsijadATcBAhEE9FTj72PTgkC1Ts8TBK++C1f++zQR+Vaw3/cHzqNZ+bOe4NNpxYnSeGTVhP/1IvK04B62MB68feJ3q3G1Wx4wq5mnpcCNuLTSG5Jr0HcIjuBgklkQgsX4zsAKUGFTk3Co/ZcDcNAIBFLIgIZx7UwftMUTLowVhipvEJHLC9zjQMbirk9nBmebrmbjUx4l60GkfJBbMab5LgMHIzKfWl2EslmGfgH8IpjvWbgqeCvbBIsm94vfJ9HnO5pamnMFVPNAX8E9XbL0xC/g0o3vBq4xwFBW1QNwwaKLcAGxA2QHcnurXxgo7mWG7xNyM/DqlPu8mKa7uQY8YgDgWhG5o4uxieBgsgGEgKFsRbr5OBmYEvqiJFiEv6JZc369vb8JVwltTRsLQF+WBcAYW1xYGfNupsaXAM+g+8qTkboHBw8C/yYiv/HaXQ8Eje8AGKaE1q140AbrDNif2Jdxv4yMB/anaP7VDs8xE2fF2ybgk7eLyDmddIY0kHiYgYMhXD2Na2x9rVfVjwLbBtp/g9Z6NJ58j5wsl8ANuGyt74rIvYnA05UicmyHysqeuEJ729JsFlfGua7XAJdaY6hytFpNAoAQ5M8fS7NATjkBBryVoBFoqGEQnDdnvVtEVhfcfBEA9IY8GHgRsCVj22xqOpMPSLwCV8/+kl6Bg4Sg8O2/MVDgLXkarQE9BQcjDpqzOI7TDSCEe3C9qh4tIue3u05gzV2Ec/eux6UW1gJr4ZG42ID1NCvTlnPkwG040/9dNDO6yrh4lWtE5Po0K0dGYOTWwB7ATrgMiLAo2yJcT5PdyI6b+QkuQ6aP9EDmSBPMgiCmwX/UzrGWpg/NuxRKgbXAxxmEAYsC3AJUA9NmCAAiMxs98kKjP9AgIkAYPfJBuP048+/3TfPq7zU4SAEL07Gh05iBA1X9JK6Hia8YezPwTayfQYFTVYBX00x3xfbjTOC7qvo2EbkoLz4lmOMtcNlIg8ZfV/l20ar6LmCvxJq8AbgH19NjHc34g5W4eIF7RGR5DrBpcdMaTzkKeFnA+yvAjnZsQ37F1jC43ffq6Yu8afIBBG/OWmgLYYhmueQyrX4robX/AgGA+AAulUpjPvSYMTZfGc23DI7uhVEcbpqR3gCvEJFzbR76IgAe03Xvc+pLwPBI+I1pzUOq+nNcu++QrhSRb5ibpwhA6A+Up2Qs1vbA/6rqa4Db80zspmS9z3jrgGn6f/L3C3wFV63SZ5utwmWuPCYiywo+9zG4tNfLzUWZDGScDXyX1mZmWWCZAAiE5ykHiqQPWo+yYbIABFsUDTNZVQLNyAt9H50dZik0aE1P9ODhprDjWqSxsR5YkZ1FNCON4/j3Hhj4oN1+nIn0NHMpiJ+DOEyjAgJSAa9p373oPugbZZ0FvDYQer4RXZ+Z1B8p2NToFYEQDCth9htI2Bt4B64QUT2NHxvYmYfLWvCVB68DLgo0/etxTa7ynm0bXEzSgcCTaKav+546e+E6Zl6RI08W2X0n48/8c/k5avRKWY00sSwIvhXoCbj0Ke9XrQZoUGmtkBhGyfvCOQ9FwTQ+AMFet6EZEBSpd8DAp/JWcFk4b8RSbk2rrMeCQSMS0FmlnsPaJGmC9Omm7R8JvEBEVnV7bVV9mYGDeqDl+oI/TwNeZ1YEL+Tz6KTgPMk4rQrOOvsu4DwR+VOOq6EUfB9c/YNBi3GphtYP4Ag7nmp8wNM8XKGtzXJ48104t3CaNWMjcD7wXDbNjEoWTEu6DW7BuWduxsVGHUxr7ZtIkwQg+IWzV2AhqKWYjEo0U3d8RKzXrPqBr5oZLJZbHR+qEQN+egUKwrVfxplu3wDcKSJLPWOOVoOOhTEploC0Oiv+N8/GlQN+BS741gspxZUQ3oxmh9huqGKFqb7CplbRMNX7oASvzKPd7HWDaf3PTpy7YseZqvpKEbkszGwIeOfMxLj02xgOqepxuIZe3to738BAnm8/rHo4jIsd+AnwPXNPaoolY0hVP4ILbkyj5biaG5fj4h6WBtdab2OwARcDcbA9d9XGhV5YgCKNIkAwk1nVSnTOCoR/NYVpegtCEh37Sb7QuxciQBgXgfYArnIZRB9fLywy4KohfhZY6zXUoOxtBGOdDGp6NHxJVZ9h2vv+wD6JeZhpgiyPr11iwqhTwOJLWl+SuG5Si4dm+eIi+2pRIPwGTfs+h2Z3Ts83Nwd+oKovEpG7EhUTS8B7bAy8NfdKP4aquksARJK8IKsJXmjxnWlC+ksisjHNdeKvJSI3qepinHV5NrAskAM1YDAvMNesLh8MLCm3Aj/NsgxFmlgWBJ+6+E5cxCwByivnfH/IJnfAjo2GFCONPeNtWAT246p6/zQECCNp+FQPft/AmUX/C/i1rfWNyaju6QR+R9qgzIRDHZeO9xrgUHtfTvCs/g7nOezu+g4R2dDJ3ATg4CfAYcG/khahpbgGRadk/D9tPy5PXOtiXAfEV9KM5/JK2K7Ae1T1BIuD8M8wYDzZWx7uAc4ITuutKdXE2CVBQSOhpT+OK03/NeAyLG2ynYvMSjs/kjOeXu7sBTwL16n1AFy8hQd6fh8tFZGlsQ/D5AEIAC+w94MFz1EKUGQZ+DbODBtpfGmqmuw0R9vPAwMb2NQa9iiuJ8H1wNkism4kWvBUAwAJ7TG1ORAuSC7tf8n8/ffQWclvzQF6kljjfcAbReSuLubGf3cn04h/Cfwd+LH/X9r52glSa2r0YeA4XLv1n4vI61X1f4CX0Br87eMLPmzr8VJau6NuTjMbYpmI3GfXeIZZJcJCdetoxso0cL1pLjXryvXhefPmLWc+5wSgbhvgObiW0E/HFdYrIjN8F8e/T0MlZtIChIal08wIEGkf2Xn0PjClQmsAzS8sgKYUA7bGherG7C/CmWvn0RpBPVkAgGYAgLxW3utxPlUfaT2EK0l7C3CqiNwynRdGAAKSbZkbeUJVVWfjzMp9gYCZgUtlPgW4MxQsQbG1F+AC2/y5O+kHEmZFZfWA8Sb6b5tmTofWA7H9UhKRQ9t8dwBX0noAWGOBqZLWbtnudXmg0Q+ZkEZELrXunGfaufyaHjAQcImqPkNErrHfDuTc1lPN8rDRNPNTgeNFZGOnANvHPmS5f2w+n2TzufVI+JPJjb+JyEmWiVEl0sQFCEEnsBNx1bA22GINayD0ZVgPysGGrkc0OL5kWSgDInKGqj4f+JcJCBCymH6YMiUZzGWNaf5Jc+nPTVu6O8sS4PvZpzHMqewu8CmCgYskTQgswAW4zQi00Vk4s/uhpvWmCaszgvlSb6ZW1Rfi2gIP095t0G49SMZvluBy879k2m1H4CAZFGljsMCeWwNt96m4zIAX4UoGn6Gqb7X7Gk6zuqjqBpr9a5aJyLfN4lKy/hz/Bvw/460DgRWgAfxWVffBBfS9PbgPcC4GEuChagDh6jxwYMJ4C5pBjN5NvDXwHFW9zyxpjyUBpFkrrqLp0kkCOSk4t/45fuHBVIxTm/gWBO8He7Etap+NoIEmlmTeYRSxZwI/xbW3jWaj8aWa+QJPNaa2NWNfUVFTmEm4NvMYyhLTwGrBGnwIVx3uWhE5L4/xB37QcB02pptFKwiiDAPetseVva0E+3hn4E04n3FWemyY0eT3/FJcU6qkcNwuBRxkrQcvGLPWwzAu6Ha18Si/Hm4AThSRlSZ46x2AA68Rb4OrAtgAdjCL2/NyxqBu93AIcLiIXJjWT8EsLuEz+eqmJdubZZwr4VW4yoR+nLxbYBHwMRE5wbIU/Dg9ZpYHTzPt1Y/x91S1BvzNQE64D+bgXAEvwbUMz6JXq+pbRGRFkHa6rYGDWsbefaJEfoaVJ/z+o8DPRORrI+lwGmmMAEJgZhtIoEGPZsONnUSL9QDBVoDTRWRVbLwx7laEugVfXWVpW1+lGXCaJ5y7AQGNFO0vbHGbprUPGgBYRjPbApyp9AbgNyJyQxtNSLLuI6YcNoWgvX86LpjtIOBoXKGcrPmsJuYyZPKep2zARbEfLyK3p7gTP4Fz9/TRrKESVtFL0npbB0twPvRwPVwJnCsid+ZYAuqdjAsuTXAe8DPg8JQxGM6xZIiBrGer6kXh8wTA45hAeIMLcFVVJWjZvALnnjnYAFsYtNgAPqaqt+BcCE+AZBG5wK61GBd/EPL6BvAjs6jNz1MgUqwAJVMEX4xrsHSlWTvqqvpdG5O+ALSH66Ocs9dXGyi4z87xTav50B+rjU4OC0LZ3AtvwEWe+jTGEPnNTPwdBsGUQm0kVk6cMCBh2FwN37C05n/DdVXzDLBc0KKgORpCf5tzLMMFRq0MtNWaaSM34frNr80BAaW0+4haR2ENeQD4V1xfla2Cr1RTBEQ52Mt5NGTa6bXAfaYNh2b6fYD3Zvz2Plwe/brgN4O43PnbReTKDp5xT9P0b1HVtd56UYQvWozUBw0cbAx4mx+D/gTwJFjnT1i1AmEfCssGcGxCaF8QvMf47YCI/FFV3wl8B2f6bwQgqgb8MPwdruWzB2P7A8+kmcHh73EY50JIq4Xiny9LNvjfN5rDrIsMiJRyAN6wWfhuMXDiaQXwV+BGEbkp3NsRHEwigKCqDVxTkQU22RVafUdppZRDd0PFFsLNaYU2Io0bSBgKQMK1wDEGFPozBEUa9ecwBoB/4vyiDyWEyDJbD+e1YfRJv3YjgoARgQMfA9BvGurbacYTeW2vqBXJC8h6oDjMMoD3WhF50KyF4RpagIsFuTkAhVVcZtNVInJZzr37exsANnhLkKoenrB6bIaLnt8DeJmIXOfdDG3Gps+A8+64Kpihab9Oa0Mh7D7KKdYEAXZW1bnAxmSAJq21FNYDp/gy9om9OVNEzlbVJwOfTJy/j2a9BP/ZI8FYb4lzGwzS2iTJu4bbFY1Kzq3YuebbNX3swfeD8/iA3yUBwFvvPxeRK3LG3o9zLe7tyQUQGrYQZgdgoJFArvWEiS0EBkP2vR8Yw4jZCxMPJFRMO7tSVW/FpSe9DFc6tgjdgyumcmsCUCwxYXF7llnfGGYlDQTg3AFTKv856KQJzi8+1u4OUdX5wGcMHPj2wH1tBEWWD7mSEJLnAe+zvb6JD1lErlTVd4jIPVlCOkXotlxfRNao6iJVfY8Jv7fSWjY4pLeq6j3A2rwgRa/pq+quppk/maY7pZwBgOu4mKqNuJoNnq82cBUdzxWRX4WR+MZLw2JB680Nk+Z2HVLVGbgiXK+2a4QB4QMBr92Icx+Ec5OX8ttubispVsR+XCvoB4K1fBEuHXG5vV6fFQgZALzkGMbuvZMRINiirarq03DuBaHVnxsuuDRrQj34bJUtqDKxbOZEAwlVv3lF5Ds292fiotNn5AgOMUvA/bjmW+s6sAQ8oaFMpyIoJqCGEntsTOJxAuvBbOB4EyqzE4KiXkBQhHSNWQQetvVwuog8lgYOfMGbJDiwteF5Sj0HTPo2y/+Bayr03IRVKuRHXpF5H3C6CS/JEZqeb70ZF4w5HGjqy3Hpez441p9jqWnHW+DcBF5RGjZNe0+fIRI0utueZiVagPkZ2TMeTNQMbH0AF7i4gNasI78PHwXODnz3KwLlrBpYQULyAjtrbq+y+X3Q1kofcFk4fyLyP0WtfqZsxoJHU8iCUDZ3wDtwkcw+UrmRshHDxVAOFm+/baK7zL0QwcHEFFx1XDBqxf0pt5i5sBMB1J+lfU53xhDE3mwD/IeNy49F5M9pke6jBA58IZsv48zFHqx4S0Ca/1lx8QQ3ARfTmo42aMDwpqQ2nmYmNuH+76adewF3u4h8qd0Y2DmHLCDuHfbxIJv2RQgtUt68Pt8HAWZZLSz9dx9cVUKv4Xvt/QfADSKyJuP3M3Alkl8eCGHFuUEadl3f6O7dJuQ9rzzHvpMFEmom9C9T1dfishQ2C4CBB1brRWSdqvabFeZS4BfAW9rw/BtxbsCracYHKK4l9G0icnfWWrIxrSQUxwgCphFTm2GvP1JHVVUdUtV1qrpRVder6qC932jvh1R1WFUb9qqq+klV7TMtNdLkmPuyqlYKHuUsBhepFSCo6tHapHtV9bnWZ6A8RtffTtPpEVU9Q1XfqqovU9WX2usRqrqnqm7e5vwlWwulnGufrqq1xHWvC3lN1rnt9TT7zTpV3aDtqW6vl6rqVgmgljz3Hqp6g31/0HjdBZbNkHxGf/T5lFmbx1rwW1XVP6jqtpZaO2Dfuz64v0FV3bJI4Hbw+x8G1xkKzrXGrlMJnmmxqr5GVf/bxu4dNqf+eI4997w21+4L93rczZG8gCip6tNU9UZbhMO2KD0YGAwAQtWOWmIDqKq+w85ZiSMbaRqDgwWqepHtk3W2N/47FABjcC+bq+o3VPXlqvpsVT1EVQ9W1f1UdWEH5zlUVY9X1ctV9QeWVkcGQCjZoYGiMayqj1nKH4naFMnfiqoemAIAblLVb6rqW4JnOTn4f6ik7Ju8PztvSVU3U9XvBTyrZsfr/NzYdyUHvByc4HnDdo432f9n2znuCMbg7jTQkrWG7D62UtVlwTPepaqnqOoBfqyS51TVGWY5asfv+xJHKWadTV9q52LoM5PeMbjCGcO0dv/yJjJIT/fx7UUfolkcKboXIk1n2hw4EmeG9plAY62RPY4rINS2YZq5jI7Bmc73DvZ/CZebPwsXKb8BF2OUmbtuZvTVON+8z3pZCvwqryBOUKvhDlwcVCXgOauAlWGHQFXd2d76DAQfG7UnLmum0Xp6aajqFrjUw8GAh50CnGtjMJyTIuk/vxGXjvhOmtk/FWC2ryUTjF3D+O/zi1Z3NHP+sIg8oqoH27iDqyOwIhkY6CtH4moVDAagoZRy/xrr0kTqFCB48guxjvPJ+e6MYQOmcKN48tUWfwJcPhZ+1kiRJjj5+iDef5wXNDcqZIJgQwIIPBNXRe+FuCI//j77aJYWzqMbfcpsmoZtQvgNxkvCZ1bvYy9w34/TmkPfol2bQNwVl6ZLIAg9EPu2ql5hAlYC0LIdcEUguAdwcQcfMR6WW4HRrlsWkfWqejau6VQYhzDHvjOEy0RYaNc6MiuTo821xDdjShvn5Pdp9l554u+4DSONiAKz2Q6qellgMqub7299yjEYmOdCU9uJgTYSKdJ03lfHJEzsqqrfsP8NjMW+VtVPq+oqVV2hqivt/frAX5/nz08eqqoXmgl7IOOa3kf/j5RzfmukvMGe6QBV/Zmqrk2JcdBgrHcONGlUdY6q/jXBr/7gXaGdxNX4GCtVPc7OMxTEdjzbvnOefbZXp+dPAqLAbSPRDRBprBmZ3yDvSwT7bDTfaRIUrE8Ezfjvr1LVo0JGESnSNN1Tc1X1uhTf+NfHECDMbwMCGgkA0Gjz3SuCWCVpAxAeDn7n6Qd5PMiAxwxVnWmvh6vqqap6q43fcODrzyMfNL1T4hpvTQCI6wLhXR7BOM9U1ROM//1OVXfwcxwVpUhTgZn12+vnEuh6MAACQ4kgxaEU5vfTiHKn7RqSEf6+pKoLVXWLyZwhEWirC21P1AIAfb+qHjlWANoEbAjgGwUsB2pWw+XBsczSFdtqwUE2zLLgmh4kLFfVl9jYbGUR/Yer6scCzb4XNBRaEOy+dkoAlr+q6i4jBQeRIk0VyooaFis3uhlwgP/YjqSW4wshVXGxCL6bGTjf3zJf8z3mxk5pMNDSkU1E6j1o0foWmrXmT1TVrzG5g6lCzdHn7l8hIn8xi11tDOboeD9Fwat/vw5XVXGQZozRKlxzrLPSSmL7Pgv+NekDD+oLnIzzvYfXxj77/SiPe1i8qO4tKcC9wVz8UURe5hWZGLAXKVKO9cA2ynEJbSPUOAaDlMZajhbyQTtnTG+cuuulnPF5X5fnEztuTKyvfxsrTXs0rAiq+qlgP3kL2+lhjvwY7OtqYn8uN7P6Lyxffsec3w+0u8+kNSGwRN6d4l4IYxtqiblu597Ico3UAr5UTfClk4NaAheZVeQ6Vf10eK+RIkXKsSCYJqBWuGTYDt8QxDdxSWMUDVzZ3XtNG/onrgIZo60dRRo3wVexMs2743rC++j87XGdIT/bzXlt/e1Oa1nudwLftM8m23qaBXw40KBLps0+kFfhr5dkVsEkmPuuiHwiBHW27xvJdEVvATQhu5hmMyBvDblbRB7I6LWS13ynE/dRWtfQkC+l0fW4RnH/GVgx+3Cpnt8ILB2xF0CkSHkAwZdINV/dG3Fm0RBZD+Ia8zwMhG141+Ia9VwpIpekMfw43BNDk6WZg+47pzW6PJcHB08FzgJ2T/nOhSJyRdFc7+B3WySEQAlnAp+s5GvzewFXNsH1PdO6q2Mw9zuyacfVxYl9WvPgyyoP7mZAIBTGR+J6FeyfEMpXqupbgAdUlcS66nSNedelP/y1s/pC1Gh2DH08eL7lwIesBHEpeM7DA6tBI6ZfR4pUzILgN/yeOH/kqcH3hnEd+y4TkVtzGFFfoPnVIjgYNzDgW/eG/uaa77kwwnP3GTg4EPglsAMutz5k3GXgSxaEJ0WuGeTMn8imTaImc5DrjoGg8xr3PSJyt6rOCAv99AD8lYPxqgaC+iMJTVyAI1T1OFo7/6nN59OBw2nWQUkT4rXAQvAs4O0i8kmzMoQxRwvtu2GsSthF0N9PuzbEdZxl8gZaO8neaHzp+rRxSRZwsvurR6tBpEgdAIQgOOd8EfljDjNK28RPdIOLiHxMQUApwXih2T61kfKb3YCDgEW4drT3dNKC25upLWXsxyZMhmktpuMZ/r4m8CsFQYnY+V+XAghmTOKp+lRCAEowf9rhnPvfJ+fc77uscX5VwiIDrgHbaW0umQwuDtdc2G64Tmtl1dBycCbwAfvbn2+AbPfC7WYRuNeApz//ncAlInJnzn5IxjsNZ7lLIkWK1JkFwW8gbQMCYseusQUBkrAGhIyukfG7bYHnALsaM1ZcVbz97ajgXEP30FkL7rIx9hNwpW99xcw0bV8MkNzTQUnZuqrOTAANxfWhhzGuPNiD+esDXpMQsGuBCww8NdpYA6SocFPVJwOHGfgTA4DX2r8XpfzEtwImZf6SIKDt1KWAk3pgvXgA+EpwvhW4bqHX2HtP63Bthu8SkVUZzxnbCUeKNF4Awfcuj5ttzIFAOaFVaaD91FN+sx3OFLwXzozthUk/sAdwYIrwBhdL8jvgoqxzZ9zjDBEZVNWXA2+gmd7aYkEKBPlM4Bsi8lITlLU2z99Q1SMS1gjBBb9+yr4zqaxTluaXBDwPAL82QafmCw+BQKYrSFX3s/neC9jOzlnCuQKejOub4unq8Jwp2nUnAICMefZWhnm4XhNPAEQPCG0Nf1VV7wS2st/fBdybVjY4Aa7KyWtHvhQp0jhbEOLwjAko8AFXkmUNsFas+wEvNqEfaui7GDDI68JXpbXJzgZj5n8UkfuK9siw7w1ao5ivmmCpBUKvYudPrqvtE/ecRT6y/4sGEMI1uEpE7sxrBjQB59b3B3gOrb0X6jYmbxeRL+f8fh/gaOBJiTHaGxdcmNV+uQ5sxPnqr0gI126AQCOxftLmeQDnFjg1DcSZwtEnImdnAMPwXD6QU8OgyUiRIk0QgBBp9IWHMcwqzeItTwaeaxaBRQFDXmAAYIc2p62mCNykT3bQwMFPcZ3qBigQQW9Apm415c8IhH5IDwB/Bs6mNeNgSaDB5gIE07a3z7Ew6CSc5/8JrELedD8X+IyqPgmXzbCtgT/fWGg2Lntg97zTp4xp2bT5OXbd1UF8yWz7flIYawIEeKqQHiPwAHA+cAGukJJ/rvtF5A4DRmlNg6pmEZAUIBCDBSNFigBhygl5MQbXSQpfySwGVVV9AS6AbYaBgsWkuwTIELISHO2KUQ3Zdc4G3isia4sEJ3p3k62X40xb/AAuYGyFXXsY51dfLiJrs7TpNteoWvXOUuL5qsAZ5q+fTCWXfSvhPVLmTG0u3mhWgoEO5jwEG8k5HzTrywnAb2ntnPgD4G2J8/UFoCVJfwX+aKBvMLiXNcAjIrI+bW3nracYvBwpUqQpBwTSjrTvFNTEUdWdVfUCa+aSVhVupJXlsmrR/0FV5wZApdNxWKyqi7sYw5kBEEj7v2/oc3LQeMc/78PWqKc8mdaMvW5rzc2yqv+Fc1pLmfdGF3N8ejCepeCeZqvq8YnfPKKqv1LVt6nq7qq6p73ubj0wym3WQzk4SpFbRIoUKZJjkM9Q1XebmbjI933Z2Y9bm92QsddTBEav6deqOsu3ih2lMXmWqn5WVS81wf6wNem53AOkNJAQjM0/g/K7fiyWhiBikqwN3y79pALNkHox576E8netEmIeGFtsjZEWq+rmQQBl5rOkHLHxWqRIU5ymtIshZGJFXQCJpkNlXEDYC4GXAfvSTBcMq7pVVbWOK+X6uYzzVqzU7WeAz9Dqh81zKSTvuwhjrifefwX4T1ye/MY0H3FBy4c3Vy8GXgK8CDiUZkChH5NKyn3OV9VjReTHbbIZSinPem3GWBSe/yJrwMc49ChA1197Z9qXEpYRzLef62Hg7bjYkkba83o3j4gsKzJe/hzdVtqMFClSpAkHCvK0G2tYMzc45tnrv5iG/XCgyXej2X0syWztmiVrYRv2pk+amotet2HNstaq6uOqusY075+r6ivzXCHdCFhVPcSuOdRFA51G4DI41843kAI+UNXDVPXRhFa9UVUPShNg7dw+BeZ/vr2+VFV/b+b2g0ILQA8sCO/LmeOi8z1kboo1dqxQ1fNV9YOquqBTi1Cv1kekSJGmNk0p5pAMkFLVhYHGvwVwCHCUWQRGIgCqtJa0DWmjiMwKSgb7drdPwZUk3plmLX5pMwcbcYF/YSrhUuAcXODYtZYFMSpAy1L0nglcyabR751Q3Z73EhE5IqXsbb+N6Q+AtwaatACPi8gCszqEmmympm+AYw4uCNDPUQV4qc39yzPu82bg1RaJXxqp5hysgSWkZ30kLUVrceXN/XMN4WpVXIDrcbIysqxIkSKNFU0JF4OvOmcV+Gbh0gGfBfwH6dXjNBA20gVoquQw+aEUDXyGAZPd7F/lhPB8DBcZ7s3FDVyBm4uAX2SlgCU0xyeEZS9M5AYO9isADpINdUh5Rj+mO6jqk0TkRlUtB2W9PRjZNXh+/1wVVT1ARP6e8vyzcbUAZtHsJbClgYDn0awWmXXPBIJ4JvBRAwd9vYi2N3AguH4Gf8Cll84yELDe5lts/q8Cfi0if21nlQjnO9YriRQpUrQgtNF07f3BuJbAxwVfqQWC2BdkyfL5FhkPzRGKfabZloJUxrqq7m/WgxKuIqDXjleaYDhbRG7IEQpJa0eD3vnK067ZZ5aX68zi4a0daW12ywXHzH//O8D7gYqIDPl6ECbI/4LrEdEIBL4vLPRsu5YHd4uBVwMvINGRMDFOyftN9i8YxsWAXAW8BVd2mtHwuxsA2hu4Kat6YBDr0QJmIxCIFClStCB0oekaYz0KODdg+t4FEJqmyykgICwUU0kKYTatPtdHvnviyhQtdQnwceC2HCCQPG8jEA5jljseuES+jCvSowE4KGU8+1LgblyFRk/PCcZTDKiVga1Ns/Zj47tCvgsXBBoCtfD1qpzbriZASInWXgJ5v+vHFf45QUTu6pX1IMXCVRGRu22csOZVklyDgVUlUqRIkSJAGAHjrZhwOQn4fAAMklkBWYIibG9bY9O+82RoyA8A95k1IIwivxv4dgK4lHBlgs/KegYmSPdLM/vXVPXVwIcTmnwJeAiXUbDRxmjQwM+lInJR4lx/AY5IzIEA21sdhUcT1pEX4Sr91VPGXNi0o2DYzKjS4aP6joIzgQeBN4nIZaNVxtnWwnCQIaOjFTsSKVKkSGMCELzPcyKmOZmmV1XVTxo4GCK7j3xaTXn//L45UvJ3j5vwuN7eeyCxFFdh7h8i8ngB4RAGTfYDTwP2wQXR/UpElk6ESHILqKur6pHAr2jGHfj7v8607AtzLCBhKuTJuEDKUgAQGrhmQu+1/1cyABspYGCgi8fy811PnHvAwMFDwLEGDmaIyOAoW7tiumCkSJEmP0AIo7h9vf6JwuB8RLuqvgf4Ak1TcdUEW9JMm9d3/i7gcgMDnqrATcA9InJ9HnjKGrcgC2BXXNdDxZnsD8G1XwbXSGcpzSZF40n9VmHxh/b8lUDADgHHicg/LeBSE0K9kWIFuSQF+Pi20DsE7cT9b5LdDDtaEjZ+afOeZgW6HRcTcrGI/GUswEGkSJEiTXqA4Jm6CbntgTVeU+5F6levMIIdX8SZu/1n/RnP9Tius93fce6B8PObROSaHDASWiUU67po47MP8Exc4Jm3tnwoEEo1XKfFzydOOwycBNzsWxyPM+CaJSIbVPUUXPtgCca4DLzZwMFAUUFqIO53ONdBst7/YlXdAlidGNsi41BPsQhU7DzJeV9v834NzYZR4FIGrw4sUREcRIoUKVIRC4Jpdy8zIbZKVR8FPm9BXOXxDKTyfmJVPZ1N290ux0XCX2LCARM6D9K+73wybiEMEhwKhJ5aQN2LcBH++9I0lZ8fgKy6fX8/AwTDptFWcalu91kUf994xh+Y0N+gqp8A/sUvAZqxAK8UkXMs3mOo6HktluEEXHqnt0iUbVwPw9Ub+K6lpQ7huj+WaDYFCrMmkq2G0+JCLsQ1FnqMZmCln/d7Mua7HpsHRYoUKVIxYeHz9hdaZbmQLlPVXXwt9nG8R1917zhVfa2qHmXHi1T16dYNMPP5rJJeJXgtF40B8BUAreJistLdRlXd0lta7HVHVb0n0VugrqqrVfX54fOMcExKqtoXPFd45LmRKvb6vkT1w3qiKmT/CO7tf4KKiA2rIqmq+lX7/0y7771V9d4C1RmvUNVP2Jy/wl4PV9Vt2wHLYHzKcbdHihQpUnfC9/nG0DfYsd6Y84t7JdRG+zlMGPTZUR5pgxkPJAyE3GTNcYYTpXL7EwDhgESXPS8cTzHB2FGp26B7ngcDFS/kiwC/jDHaX1UfTGmQ9Ae7XmUEY+YB2f8G4GO9jcMvrMy1BJ0H91TV56rqWap6naqeaaWjD1HVQ1X1maq6XRugVAmOcmwsFClSpEjdUVK79Ix0hh3r7dX7fOd4XjzOACAzu8KCA9MC1kY8VuYSOBrnVqjhzN3enP2n8DYS4+v/9vd7szVNqqSlu5lAS9YC8E1z6infPxBntn8ekNSkfyYiX05xZZTNVfMhYBuaVf0EV3L4WEvP6zodL0jv+yguKPAbwFPs3/sCi0RkjYGHkojcDtyuqn/DKg6KyJo8MBt+ZOMTMwUiRYoUqZcAIfCbl4ED7GOfp141wTGcEFrjAQ7EAgTLJhiPwVXTmwesE5H9RjlOYnaK0C8DHzeB67MX5gIfyABitQKCVVOefS/gaODFtAYTzjPwlqbtf0hVLwGuCjIsBgzsfNHGz8cbCK6WwwtF5LGwSuUI52sQl9Xw3ABkDgEr7HnrCeD3OJZaGoClMHCSWFAoUqRIkcZYK1fVfa2rXT3oMb/RXl+Wob2N1T36GIBfquoq62wX0mnhs/QSlNgxEMQf+LHxnQq3SIzjzmZSrwb35337d6vq03Ku9ypVPU1Vb7XOfY+p6krr3lhv46OvB4e/t7/48QvcICck4g1UVS+2Ikb00izfpSsldhqMFClSpAkCEMKWu2qxB7WJAhASgveOtPbHvRZswbXDYL5G4Kv3/vr7VXVB4j53T8QfJKmqqneq6lUm/IeCo95BK+W8dsH+PFfZPc221+cbCNQAxJw4kniDTgV/FP6RIkWKNLGpr5V/q9A0oXufdAMXh3AdrsAMjE8MQh/OxfFumj0CoGl+Ho3mOiWsLK6qbgO8kmYKYB/N/gJfEJHV0NLB7yg7TSnneXaj2eGxU2onYMOGUt4cv1FVN8eVUV4ErLJxe4GI/GO0JzA2HIoUKVKkyWc98OmN26jq1V4jNw100P7+19HS0Aveo3cv/Dxh4vf0vRFqtSWLaygnLSSqupdF9YeZCOH7nRLWgy0sMyBPu+8VNQJ3Qi2w+oT0FW8JUdWPqepySyl8znjOaaRIkSJFmvgWBB8AtiWu3e4wrRH6Aqw2QRKWxx1LAOPTCGdmfO2zBc4RHph1oJ5mFbHUu11wlRJ/GFhVkmb4DSkWlQoum6BG7xpi+UqDGsyXDyJNE/AbcGWc7wFOsc+2AO4FniQiy+w5yzHgL1KkSJEiZQEEL+Bmsmmd/QouonyJReePy31ahsAbgWcHwvEJEpEHzIeuCWDjgUCNDNeIFdnZjtaGQIfhKkn66odlWiv4+TTHLwEPexCT+H83lNZUyjeUSov9WItrOrQ8+M19uIZSPwvTBA0U/MJbE4BaBAeRIkWKFCkTIJjgHwDeEgjVUEj9EEuTY3yaCpVNSD8HV155E81cVY8QkYtzLAizzSKwiGaqXQXXR+F5BgjShHWV9K6DNWANcJqBlxKtcRF9uLLBfRnWAA3AQPicZdLjFlYBt+BKCXswshJXVvrPIvJAmtXErC5Vm2PfD6ER2w1HihQpUqRcgBDkum8DHEszrz80Z99uQrBfRIbH6uYCt0AtADRZTX3Os+6OD5tQ39q0f28FeZaBgF0yLpfsAulbQKcJ+EGztnwOWB7UZpBAq/8F8Fqcqb8vBfBkAYGluEJFSwPAsQq4CvitiGzMGKuwG2LYYXE4sCAo4981MlKkSJEiTRYLglHdNOsqze574JroPBJo1KMFBErB4cm3mG6o6sHAEbQWzAl97wNm6diIi6GYn3G5Oq3mfwkEdl+Gph8K3g24TI8/At/FFfwhsMSIiKwDXqeqZwCvz7iPJbhOg3cH47oWuBK4QkTWZ1gEBlKepzGWwC1SpEiRIk0DgGBCrQw8n2ZKXIVmKt/ZwF964V4IghwlAQR8V720MsJbi8jDwEtxrZPruLbOPrWxFAjvYdPsZ9p7TVgEvNY+UPCWwzgGH7g5G/g18E4RWZlsgW3j6SsCvkFVb6JZqdDf7wqcu+A6EVmbMVZpQKDeSUfFSJEiRYoUaaQWhHnAZwKhOGzCrA+4TURWdeJeCCwC5YSWX8tqr6uqe5qFYC9c3YUazk1wJ3CiCf2GfT4QWDQ0ABwDgTbeP8Kx8f0c/Pn7cab+rwNftx4Cqa2avbvBrAlfbDNWaa6BRgQCkSJFihRpIgCEMrC9Cah+mk2aANaahUFzLAKlhJCrZjVMUtUXAE+2wwvH2cAOBg6SAYHH2+siNnVBeK28ap9XyC5MlCqfaQYKNhLWhgqtWQNfAX4nIpfbc5SzwE5gSZCMVslPBClG10CkSJEiRZrIAGEXE1g+AC6sNfC4iNStPbG3MKiTgTJMSjqfqs5X1UOAQ4AnGRDw3SB3xdVbyBLkQyasB4BLgf9T1XnAgsDCQfDepzxqoPlLyvlDIOB/18em6YuergZ+Btxm43KFbxJFa/0E8kACzQZXkSJFihQp0uQBCJYPfyLNEsJ1muZ8gE+q6j9E5MYUILAIFxtwBC5d0Jvj5xoI2CLlmnUDAd5SMGi/mUEzc0CAB4FPiMigqtZxuf1p7XzThHuaRaCUAhpqwIXAZbh2zY3gHpeJyNLE88aiQpEiRYoUadpYEAaAl9PsuTAcCPAhXN+DP6nqIybM5wSWh1m4ugSzMs6fLPrjtff+QLDPTrEGCHCWiPxVVWeLyHpVvT0AEA2yexFkNZI6D5flcCNN10cVWG1WktQMjaDsciOCg0iRIkWKNF1IzHz/uAndQZrZC96/Xw+EeBZ5s34t8Zm3KHirQJn8JkP++xcDL6aZkujv54PAl3N+vwb4uVkFLqfV7bA+LXUwAAJJ64LG5kKRIkWKFGk6A4TPACfTNPXXA43eC/2GWQnKgcCtpmjyA6bl+3S+jSbcO8koOA94lVkyWjoABt0m5wMH42oJ3JawWAzmafppjYkiEIgUKVKkSJFa6f8D6s+/xwb8F6EAAAAASUVORK5CYII=) center/contain no-repeat;opacity:.42;pointer-events:none;margin:0 2px 0 4px}
+@media(max-width:560px){.hd>.wm{position:absolute;right:62px;top:50%;transform:translateY(-50%);height:56%;opacity:.16;margin:0}}
+.st input{height:40px;box-sizing:border-box;line-height:1;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
+.st input::-webkit-inner-spin-button,.st input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.seg button{padding:12px 4px}
+@media(min-width:900px){.seg button{padding:12px 16px}}
+
+.sem{display:none;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}
+.sem button{height:36px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:var(--tx);font-weight:700;font-size:.78rem;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.sem button.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-color:#2563eb}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.seg button{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;min-width:0}
+.seg span{font-size:.78rem;text-align:center;line-height:1.15}
+.seg svg{width:38px;height:25px}
+
+/* ajustes de móvil */
+.hx .irp input[type=number]{width:100px;flex:none}
+.hx .irp input[type=range]{width:auto;flex:1;min-width:0}
+#hx-msg:empty,#fs-msg:empty{display:none}
+.fst button span small{display:block}
+@media(max-width:480px){
+#ta{font-size:.82rem}
+#ta td{padding:5px 6px}
+#ta tr.net td{font-size:.95rem;padding:10px 6px}
+}
+
+/* cabecera en móvil: subtítulo en dos líneas y logo detrás del texto */
+.hd>.wm{z-index:0}
+@media(max-width:640px){
+.hd p span{display:block}
+.hd p .sep{display:none}
+.hd p .s2{font-size:.92em;opacity:.9;margin-top:1px}
+}
+
+/* pestañas: cinco */
+.tabs{grid-template-columns:repeat(5,1fr);gap:5px}
+.tabs button{padding:8px 2px}
+@media(max-width:639px){.tabs button{font-size:.68rem}.tabs button .l2 small{font-size:.72em}}
+/* juicios */
+.jl{display:block;margin:10px 0 6px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.jl:first-of-type{margin-top:0}
+.sg{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:6px}
+.sg button{min-height:40px;padding:6px 4px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:var(--tx);font-weight:700;font-size:.8rem;line-height:1.15;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.sg button.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-color:#2563eb}
+.jt{overflow-x:auto;margin-top:8px}
+.jt h3{margin:10px 0 4px;font-size:.78rem}
+.jt table{font-size:.74rem}
+.jt td{padding:4px 5px}
+.jt td.h{font-weight:700;color:var(--mut)}
+.jt td.sel{background:rgba(37,99,235,.2);font-weight:800}
+#p-juicios .note{margin:10px 0 0}
+@media(max-width:350px){.jt table{font-size:.62rem}.jt td{padding:4px 2px}}
+@media(max-width:350px){#ta{font-size:.72rem}#ta td{padding:4px 4px}#ta tr.net td{font-size:.82rem;padding:8px 4px}}
+
+/* seis pestañas */
+.tabs{grid-template-columns:repeat(6,1fr);gap:5px}
+@media(max-width:639px){.tabs{grid-template-columns:repeat(3,1fr)}.tabs button{font-size:.74rem;min-height:56px}}
+@media(min-width:640px){.tabs button{flex-direction:column;gap:3px;font-size:.8rem;min-height:58px;padding:8px 4px}.tabs button .l2{align-items:center}}
+/* tipo de servicio, grupos y días libres */
+.sg button small{display:block;font-size:.66rem;font-weight:500;opacity:.85;margin-top:1px}
+#ju-sede{--c:2}
+@media(min-width:640px){#ju-sede{--c:4}}
+#hx-modo{margin-bottom:0}
+.gnote{font-size:.74rem;color:var(--mut);margin:6px 0 10px;line-height:1.35}
+.jt td.up{color:var(--grt);font-weight:800}
+.jt td.h.sel{color:var(--blt)}
+.hx3 .hxr span:last-child small{display:block;font-size:.62rem;font-weight:500;opacity:.85;margin-top:1px}
+#dl .jt{margin-top:10px}
+
+/* barra de pestañas fija arriba; en móvil, los seis botones en una línea */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;padding:6px 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -10px -100vmax)}
+.tabs::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+@media(max-width:639px){
+.tabs{grid-template-columns:repeat(6,1fr);gap:3px}
+.tabs button{padding:6px 1px;font-size:.6rem;min-height:50px;gap:1px;overflow:hidden}
+.tabs button .e{font-size:1.05rem}
+.tabs button .l2 small{display:none}
+}
+@media(min-width:400px) and (max-width:639px){.tabs button{font-size:.64rem}}
+
+/* ayuda de guardado */
+.sv summary{font-weight:700}
+.svb{margin-top:10px;font-size:.84rem;line-height:1.4}
+.svb p{margin:0 0 8px}
+.svb h3{margin:12px 0 4px;font-size:.86rem}
+.svb ul{margin:4px 0 6px;padding-left:18px}
+.svb li{margin:4px 0}
+#sv-code{display:block;width:100%;box-sizing:border-box;min-height:72px;resize:vertical;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:var(--tx);font:inherit;font-size:.74rem;padding:8px;word-break:break-all;margin-top:6px}
+</style>
+<style>
+/* pestañas: la elegida crece y las demás se encogen */
+.tabs{display:flex;gap:3px;align-items:stretch}
+.tabs button{flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .25s ease,font-size .25s ease,min-height .25s ease}
+.tabs button.on{flex-grow:2.6}
+@media(max-width:639px){
+.tabs button{font-size:.56rem;min-height:50px;padding:6px 1px}
+.tabs button .e{font-size:.95rem;transition:font-size .25s ease}
+.tabs button.on{font-size:.76rem;min-height:58px;padding:6px 3px}
+.tabs button.on .e{font-size:1.4rem}
+.tabs button.on .ls{display:none}
+.tabs button.on .ll{display:inline}
+.tabs button.on .l2 small{display:block}
+}
+@media(min-width:640px){
+.tabs{gap:5px}
+.tabs button{font-size:.76rem;min-height:52px;padding:8px 4px}
+.tabs button.on{font-size:1rem;min-height:64px;flex-grow:2.2}
+.tabs button .e{transition:font-size .25s ease}
+.tabs button.on .e{font-size:1.5rem}
+}
+@media(prefers-reduced-motion:reduce){.tabs button,.tabs button .e{transition:none}}
+/* botón de modo día/noche más discreto */
+.tg{width:34px;height:34px;font-size:1.05rem;border-radius:7px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);opacity:.7}
+.tg:hover,.tg:focus-visible{opacity:1;background:rgba(255,255,255,.2)}
+@media(max-width:560px){.hd>.wm{right:50px}}
+/* jubilación */
+#jb input[type=date]{width:156px}
+#jb input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold);flex:none}
+.jb-row{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end;margin-bottom:8px}
+.jb-row input[type=date]{width:100%}
+.jb-x{height:44px;border:1px solid var(--bd);border-radius:7px;background:var(--inp);color:var(--red);font-size:1rem;cursor:pointer;font-family:inherit}
+.jb-b{display:block;width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--bd);border-radius:7px;background:var(--inp);color:var(--blt);font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit;touch-action:manipulation}
+#jb-out table{margin-top:10px}
+#jb-out td:first-child{font-weight:600}
+#jb-out .jb-w{color:var(--red);font-weight:700}
+</style>
+<style>
+/* Paleta por tipo de dato (día y noche):
+   bruto azul · neto verde · tiempo libre ámbar · vacaciones celeste · asuntos propios violeta
+   fecha de jubilación turquesa · edad rosa · pendiente rojo suave · antigüedad sin color */
+:root{--k-br:#1d4ed8;--k-ne:#047857;--k-tl:#b45309;--k-vac:#0369a1;--k-ap:#6d28d9;--k-fe:#0f766e;--k-ed:#be123c;--k-pe:#be123c;
+--f-br:rgba(37,99,235,.13);--f-ne:rgba(16,185,129,.16);--f-tl:rgba(245,158,11,.18);--f-vac:rgba(14,165,233,.16);--f-ap:rgba(139,92,246,.15);--f-fe:rgba(20,184,166,.17);--f-ed:rgba(244,63,94,.12);--f-pe:rgba(244,63,94,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-br:#93c5fd;--k-ne:#34d399;--k-tl:#fbbf24;--k-vac:#7dd3fc;--k-ap:#c4b5fd;--k-fe:#5eead4;--k-ed:#fda4af;--k-pe:#fda4af;--f-br:rgba(59,130,246,.2);--f-ne:rgba(16,185,129,.2);--f-tl:rgba(245,158,11,.2);--f-vac:rgba(14,165,233,.2);--f-ap:rgba(139,92,246,.22);--f-fe:rgba(20,184,166,.2);--f-ed:rgba(244,63,94,.18);--f-pe:rgba(244,63,94,.18)}}
+:root[data-theme="dark"]{--k-br:#93c5fd;--k-ne:#34d399;--k-tl:#fbbf24;--k-vac:#7dd3fc;--k-ap:#c4b5fd;--k-fe:#5eead4;--k-ed:#fda4af;--k-pe:#fda4af;--f-br:rgba(59,130,246,.2);--f-ne:rgba(16,185,129,.2);--f-tl:rgba(245,158,11,.2);--f-vac:rgba(14,165,233,.2);--f-ap:rgba(139,92,246,.22);--f-fe:rgba(20,184,166,.2);--f-ed:rgba(244,63,94,.18);--f-pe:rgba(244,63,94,.18)}
+.hxr.br,.hxr.ne,.hxr.tl,.hxr.c-vac,.hxr.c-ap,.hxr.c-fe,.hxr.c-ed,.hxr.pe{box-shadow:none}
+.hxr.br{background:var(--f-br);color:var(--k-br);border:1px solid color-mix(in srgb,var(--k-br) 30%,transparent)}
+.hxr.ne{background:var(--f-ne);color:var(--k-ne);border:1px solid color-mix(in srgb,var(--k-ne) 30%,transparent)}
+.hxr.tl{background:var(--f-tl);color:var(--k-tl);border:1px solid color-mix(in srgb,var(--k-tl) 30%,transparent)}
+.hxr.c-vac{background:var(--f-vac);color:var(--k-vac);border:1px solid color-mix(in srgb,var(--k-vac) 30%,transparent)}
+.hxr.c-ap{background:var(--f-ap);color:var(--k-ap);border:1px solid color-mix(in srgb,var(--k-ap) 30%,transparent)}
+.hxr.c-fe{background:var(--f-fe);color:var(--k-fe);border:1px solid color-mix(in srgb,var(--k-fe) 30%,transparent)}
+.hxr.c-ed{background:var(--f-ed);color:var(--k-ed);border:1px solid color-mix(in srgb,var(--k-ed) 30%,transparent)}
+.hxr.pe{background:var(--f-pe);color:var(--k-pe);border:1px solid color-mix(in srgb,var(--k-pe) 30%,transparent)}
+.hxr.c-ant{background:var(--inp);color:var(--tx);border:1px solid var(--bd)}
+.hxr.c-ant span:first-child{color:var(--mut);opacity:1}
+.hx3 .hxr span:last-child{font-size:1.1rem}
+.hx3 .hxr span:last-child small{font-size:.62rem}
+.kb{color:var(--k-br);font-weight:800}.kn{color:var(--k-ne);font-weight:800}.kt{color:var(--k-tl);font-weight:800}
+/* textos libres */
+#hx input[type=text],#ju input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:var(--tx);font-size:.95rem;font-family:inherit}
+.tx-f{margin:10px 0 0}
+.tx-f label{display:block;margin:0 0 4px}
+/* servicios añadidos a la nómina */
+.ni{margin-top:10px;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.ni .nh{padding:6px 10px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--f-br);color:var(--k-br)}
+.ni .nr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid var(--bd);font-size:.84rem}
+.ni .nr>span:first-child{min-width:0;overflow-wrap:anywhere}
+.ni .nr b{white-space:nowrap}
+.ni .nt{font-weight:800}
+.ni .nr>span:last-child{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+.ni .nx,.rg-x{min-width:32px;height:32px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:var(--red);cursor:pointer;font-family:inherit;font-size:.85rem;touch-action:manipulation}
+.rg-x.sure{background:var(--red);color:#fff;border-color:var(--red);padding:0 8px;font-weight:700}
+/* registros guardados */
+.rg-y{margin:12px 0 4px}
+.rg-y h4{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.rg-it{border:1px solid var(--bd);border-left:4px solid var(--k-br);border-radius:8px;background:var(--card);padding:8px 10px;margin-top:8px;font-size:.84rem}
+.rg-it.t{border-left-color:var(--k-tl)}
+.rg-it.ok{opacity:.62}
+.rg-top{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.rg-ds{color:var(--mut);font-size:.78rem;margin-top:2px;overflow-wrap:anywhere}
+.rg-ds b{color:var(--tx)}
+.rg-nm{margin-top:4px;font-weight:700}
+.rg-ac{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.rg-ck{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;cursor:pointer}
+.rg-ck input{width:20px;height:20px;accent-color:var(--grn);margin:0}
+#ju-reg,#hx-reg{margin-top:6px}
+/* trienio y productividad */
+.fsec{border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:0 0 8px;background:var(--card)}
+.fsec .fh{padding:7px 12px;font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.fsec .fb{padding:9px 12px}
+.fsec.tri .fh{background:var(--f-br);color:var(--k-br)}
+.fsec.prd .fh{background:var(--f-tl);color:var(--k-tl)}
+.fsec ul{margin:4px 0 0;padding-left:18px}
+.fsec li{margin:2px 0}
+.hxr .ic{font-style:normal;font-size:1.45em;line-height:1;vertical-align:-.1em;margin-right:1px}
+#pv .fsec{margin:0}
+#pv .fsec .fb{font-size:.88rem;line-height:1.45}
+#pv .fsec p{margin:0 0 7px}
+#pv .jt{margin-top:6px}
+#pv .jt table{font-size:.82rem}
+#pv .jt td{padding:5px 8px}
+/* barra de pestañas abajo en el móvil */
+@media(max-width:639px){
+.tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:70;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(15,23,42,.14);clip-path:none}
+.tabs::after{display:none}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+html.kb .tabs{display:none}
+html.kb body{padding-bottom:0}
+}
+/* tamaño de letra */
+html.fs1{font-size:120%}
+html.fs2{font-size:140%}
+@media(max-width:639px){
+html.fs1 .tabs button:not(.on)>span:not(.e),html.fs2 .tabs button:not(.on)>span:not(.e){display:none}
+html.fs1 .tabs button.on,html.fs2 .tabs button.on{flex-grow:3}
+}
+.tg{font-size:17px}
+.tgs{font-size:15px;font-weight:800;letter-spacing:-.03em;margin-right:-4px}
+@media(max-width:560px){.hd>.wm{right:92px}}
+#tam-t{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-16px);opacity:0;pointer-events:none;z-index:90;background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
+#tam-t.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#tam-t{transition:none}}
+html.fs1 #ta td,html.fs1 #ta th{font-size:.82rem}
+html.fs2 #ta td,html.fs2 #ta th{font-size:.74rem}
+html.fs1 input[type=date],html.fs1 #jb input[type=date]{width:190px}
+html.fs2 input[type=date],html.fs2 #jb input[type=date]{width:218px}
+html.fs1 .jb-row input[type=date],html.fs2 .jb-row input[type=date]{width:100%}
+html.fs1 #hx .dt,html.fs2 #hx .dt{grid-template-columns:1fr}
+/* iconos propios */
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-ok{color:var(--k-ne)}.i-no{color:var(--k-pe)}.i-warn{color:var(--k-tl)}
+.tabs button .e .i{width:1.3em;height:1.3em;stroke-width:1.7;vertical-align:-.25em}
+.card h2 .i{width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.17em;color:var(--blt)}
+.hxr .ic .i{vertical-align:-.12em}
+.hxb .i{width:1.25em;height:1.25em;vertical-align:-.25em}
+.tg .i{width:1.2em;height:1.2em;vertical-align:0}
+.rg-top .i,.fst .i{vertical-align:-.22em}
+/* avisos flotantes */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);width:max-content;max-width:min(92vw,440px);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 32px rgba(0,0,0,.32);z-index:95;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;font-size:.9rem;line-height:1.25}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast .ti{flex:none;display:flex}
+#toast .ti .i{width:1.6em;height:1.6em;stroke-width:1.8}
+#toast.ok .ti .i{color:#34d399}#toast.warn .ti .i{color:#fbbf24}#toast.info .ti .i{color:#93c5fd}
+#toast .tt{min-width:0;flex:1}
+#toast b{display:block;font-weight:800}
+#toast small{display:block;opacity:.85;font-size:.78rem;margin-top:2px;overflow-wrap:anywhere}
+#toast button{flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:8px 11px;font-weight:700;font-size:.78rem;font-family:inherit;cursor:pointer;touch-action:manipulation}
+@media(max-width:639px){#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}html.kb #toast{bottom:16px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+/* cabecera compacta en el móvil */
+@media(max-width:639px){
+.hd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:8px;right:8px;margin:0;z-index:80;transition:padding .2s ease}
+.w{padding-top:calc(var(--hdh,84px) + 14px)}
+.hd p{max-height:4em;overflow:hidden;transition:max-height .2s ease,opacity .2s ease,margin .2s ease}
+.hd.cmp{padding:5px 10px}
+.hd.cmp p{max-height:0;opacity:0;margin:0}
+.hd.cmp h1{font-size:1rem}
+.hd.cmp .tg{width:30px;height:30px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 6px);background:var(--bg);z-index:79}
+}
+@media(prefers-reduced-motion:reduce){.hd,.hd p{transition:none}}
+/* deslizar entre pestañas */
+@keyframes swl{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes swr{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.main[data-sw="l"] .pn.on{animation:swl .22s ease}
+.main[data-sw="r"] .pn.on{animation:swr .22s ease}
+@media(prefers-reduced-motion:reduce){.main[data-sw] .pn.on{animation:none}}
+/* contraste, desbordes y detalles (revisión) */
+:root{--red:#be123c;--k-br:#1e40af;--k-ne:#065f46;--k-tl:#92400e;--k-vac:#075985;--k-ap:#5b21b6;--k-fe:#115e59;--k-ed:#9f1239;--k-pe:#9f1239}
+tr.net td{background:linear-gradient(135deg,#065f46,#047857)}
+tr.net td.cb{background:#1d4ed8}
+tr.net td.cn{background:#047857}
+.jt td.sel{background:rgba(37,99,235,.14)}
+.hx3 .hxr span:last-child small{font-size:.7rem}
+.hd.cmp .tg{width:34px;height:34px}
+#hx-nota.jb-w{color:var(--red);font-weight:700}
+#jb .jb-row input[type=date],html.fs1 #jb .jb-row input[type=date],html.fs2 #jb .jb-row input[type=date]{width:100%}
+html.fs1 #ta td,html.fs1 #ta th{font-size:.76rem}
+html.fs2 #ta td,html.fs2 #ta th{font-size:.68rem}
+html.fs1 input[type=date],html.fs1 #jb input[type=date]{width:min(190px,56vw)}
+html.fs2 input[type=date],html.fs2 #jb input[type=date]{width:min(218px,58vw)}
+.sg{grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
+.sg>button{min-width:0;overflow-wrap:anywhere}
+.hx3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hxr{min-width:0}
+.ck{min-width:0;overflow-wrap:anywhere}
+@media(max-width:340px){.g1>div{flex-wrap:wrap;row-gap:6px}}
+@media(max-width:380px){html.fs1 .g1>div,html.fs2 .g1>div{flex-wrap:wrap;row-gap:6px}}
+.jt td.h.sel{color:var(--k-br)}
+#hx input[type=datetime-local]{min-width:0;width:100%;box-sizing:border-box}
+.dt>div{min-width:0}
+.g1>div>label{min-width:0;overflow-wrap:anywhere}
+@media(max-width:340px){#ta td,#ta th{font-size:.7rem;padding-left:3px;padding-right:3px}html.fs1 #ta td,html.fs1 #ta th{font-size:.66rem}html.fs2 #ta td,html.fs2 #ta th{font-size:.6rem}}
+.jt td.sel{color:var(--k-br)}
+/* preguntas frecuentes */
+#faq input[type=search]{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font-size:.95rem;font-family:inherit;margin:4px 0 6px}
+.fqh{margin:18px 0 2px;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--k-br)}
+.fq{margin:0;border-top:1px solid var(--bd);padding-top:0}
+.fq>summary{color:var(--tx);font-weight:700;font-size:.92rem;line-height:1.35;padding:11px 0}
+.fq p{margin:0 0 12px;font-size:.88rem;line-height:1.55;color:var(--tx);font-weight:400}
+.lnk{background:none;border:0;padding:0;color:var(--blt);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;touch-action:manipulation}
+#faq{scroll-margin-top:16px}
+@media(max-width:639px){#faq{scroll-margin-top:calc(var(--hdh,84px) + 20px)}}
+/* insignias de las categorías más grandes */
+.seg svg{width:64px;height:42px}
+.seg button{gap:7px;padding:12px 2px}
+@media(min-width:900px){.seg svg{width:72px;height:48px}}
+@media(max-width:340px){html:not(.fs1):not(.fs2) .tabs button:not(.on){font-size:.5rem}html:not(.fs1):not(.fs2) .tabs button .e .i{width:1.15em;height:1.15em}}
+.fq a{color:var(--blt);font-weight:700}
+.fql{margin:0 0 10px;padding-left:20px;font-size:.88rem;line-height:1.55}
+.fql li{margin:3px 0}
+#pwa-btn{margin:2px 0 12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-money" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M6 9.5v.01M18 14.5v.01"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v3.5a4 4 0 0 0 1.6 3.2L12 12l-3.4 2.3A4 4 0 0 0 7 17.5V21M17 3v3.5a4 4 0 0 1-1.6 3.2L12 12l3.4 2.3A4 4 0 0 1 17 17.5V21"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11l3.5 3.5v11.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M7.5 3.5V8h7V3.5M7 20.5v-6h10v6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M9.5 2.5h5M12 14l3-3"/><circle cx="12" cy="14" r="7.5"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5v1.5A3 3 0 0 0 7.5 10.5M17 6h2.5v1.5a3 3 0 0 1-3 3M12 14v4M8.5 20.5h7M10 18h4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></symbol><symbol id="i-beach" viewBox="0 0 24 24"><path d="M3 12.5a9 9 0 0 1 18 0Z"/><path d="M12 12.5V21M9.5 21h5M8 12.5c0-3 1.6-6.5 4-9M16 12.5c0-3-1.6-6.5-4-9"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.2 2.8 17.3a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.2M12 17v.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.7v5.6c0 4.5 3.1 8.2 7.5 10 4.4-1.8 7.5-5.5 7.5-10V5.7L12 2.8Z"/><path d="m12 8.2 1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4L12 8.2Z"/></symbol><symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 7.5 9.5H10L5.5 15.5h13L14 9.5h2.5L12 3Z"/><path d="M12 15.5V21"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7.5h16M4 7.5l-2.5 6a3 3 0 0 0 5 0ZM20 7.5l-2.5 6a3 3 0 0 0 5 0Z"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 3.5 10.8 10M15.5 3.5 13.2 10M12 12.2v4.6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol><symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.5C10.5 6 7.5 6.3 6.2 8.6c-1.5 2.7.1 7.6 2.2 9.5 1 .9 2 .6 3.6.1 1.6.5 2.6.8 3.6-.1 2.1-1.9 3.7-6.8 2.2-9.5C16.5 6.3 13.5 6 12 7.5Z"/><path d="M12 7.5c0-2 1-3.5 3-4"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 19h19"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5v-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M8.5 11h7M8.5 15h5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5M4 3.5v5h5M4 13a8 8 0 0 0 14.3 4.5l1.7-2M20 20.5v-5h-5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4.5 1L4.5 14.5 16.5 3.5Z"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 3v5M5.2 9.7l1.4 1.4M18.8 9.7l-1.4 1.4M2.5 17h19M7 17a5 5 0 0 1 10 0M9 21.5h6"/></symbol><symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M4 16s1.2-1 2.7-1 2.6 1.5 4.1 1.5 2.6-1.5 4.1-1.5S17.6 16 20 16M2.5 20.5h19M8 8v3M12 8v3M16 8v3M8 4.5v.01M12 4.5v.01M16 4.5v.01"/></symbol><symbol id="i-rewind" viewBox="0 0 24 24"><path d="m11.5 7-8 5 8 5V7ZM20.5 7l-8 5 8 5V7Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></symbol></defs></svg>
+<div class="w">
+<header class="hd"><div class="ht"><h1>Calculadora PLL <span class="ver">V.04</span></h1><p><span class="s1">Policía Local de Leganés</span><span class="sep"> · </span><span class="s2">Herramienta no oficial, cálculo orientativo</span></p></div><span class="wm" aria-hidden="true"></span><button type="button" class="tg tgs" id="tam" aria-label="Cambiar tamaño de letra" title="Tamaño de letra">Aa</button><button type="button" class="tg" id="tema" aria-label="Cambiar entre modo día y modo noche"></button></header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
+<button type="button" id="t-datos" class="on" role="tab"><span class="e">👮</span><span><span class="ls">Datos</span><span class="ll">Tus datos</span></span></button>
+<button type="button" id="t-cobro" role="tab"><span class="e">💶</span><span class="l2"><b>Nómina</b><small>Mensual/Anual</small></span></button>
+<button type="button" id="t-extras" role="tab"><span class="e">⏱️</span><span><span class="ls">Horas</span><span class="ll">Horas Extras</span></span></button>
+<button type="button" id="t-festivos" role="tab"><span class="e">🎄</span><span><span class="ls">Navidad</span><span class="ll">Festivos Navidad</span></span></button>
+<button type="button" id="t-juicios" role="tab"><span class="e">⚖️</span><span>Juicios</span></button>
+<button type="button" id="t-dias" role="tab"><span class="e">🌴</span><span><span class="ls">Días</span><span class="ll">Días libres</span></span></button>
+<button type="button" id="t-jubilacion" role="tab"><span class="e">🎖️</span><span><span class="ls">Retiro</span><span class="ll">Jubilación</span></span></button>
+</nav>
+<div class="main">
+<section class="pn on" id="p-datos">
+<p class="gnote" id="sv-warn" style="display:none;color:var(--red);font-weight:700;margin:0 0 10px"></p>
+<div class="card"><h2>👮 Tus datos</h2>
+<p class="gnote" style="margin-top:0">¿Primera vez? Mira las <button type="button" class="lnk" id="faq-go">preguntas frecuentes</button> al final de esta pestaña.</p>
+<div class="seg"><button type="button" id="b_pol" class="on"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="1" width="34" height="22" rx="4" fill="#0f1b3d" stroke="#6b7aa5"/></svg><span>Policía</span></button><button type="button" id="b_ofi"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="1" width="34" height="22" rx="4" fill="#0f1b3d" stroke="#6b7aa5"/><path d="M9 16 L18 9 L27 16" fill="none" stroke="#d9deea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Oficial</span></button><button type="button" id="b_sub"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="1" width="34" height="22" rx="4" fill="#0f1b3d" stroke="#6b7aa5"/><path d="M9 18 L18 11 L27 18" fill="none" stroke="#d9deea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11 L18 4 L27 11" fill="none" stroke="#d9deea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Subinspector/a</span></button><button type="button" id="b_ins"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="1" width="34" height="22" rx="4" fill="#0f1b3d" stroke="#6b7aa5"/><path d="M9 9 L18 3 L27 9" fill="none" stroke="#d9deea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15 L18 9 L27 15" fill="none" stroke="#d9deea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21 L18 15 L27 21" fill="none" stroke="#d9deea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inspector/a</span></button><button type="button" id="b_com"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="1" width="34" height="22" rx="4" fill="#0f1b3d" stroke="#6b7aa5"/><path d="M9 16 L18 9 L27 16" fill="none" stroke="#e2b33b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comisario/a</span></button><button type="button" id="b_cpr"><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="1" y="1" width="34" height="22" rx="4" fill="#0f1b3d" stroke="#6b7aa5"/><path d="M9 11 L18 4 L27 11" fill="none" stroke="#e2b33b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18 L18 11 L27 18" fill="none" stroke="#e2b33b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comisario/a Principal</span></button></div>
+<div class="grp g1">
+<div><label>Trienios C1 <small id="t1v"></small></label><div class="st"><button type="button" data-t="n1" data-d="-1">−</button><input id="n1" type="number" min="0" max="15" step="1" value="0" readonly><button type="button" data-t="n1" data-d="1">+</button></div></div>
+<div><label>Trienios C2 <small id="t2v"></small></label><div class="st"><button type="button" data-t="n2" data-d="-1">−</button><input id="n2" type="number" min="0" max="15" step="1" value="0" readonly><button type="button" data-t="n2" data-d="1">+</button></div></div>
+<div id="a2row" style="display:none"><label>Trienios A2 <small id="t3v"></small></label><div class="st"><button type="button" data-t="n3" data-d="-1">−</button><input id="n3" type="number" min="0" max="15" step="1" value="0" readonly><button type="button" data-t="n3" data-d="1">+</button></div></div>
+<div id="a1row" style="display:none"><label>Trienios A1 <small id="t4v"></small></label><div class="st"><button type="button" data-t="n4" data-d="-1">−</button><input id="n4" type="number" min="0" max="15" step="1" value="0" readonly><button type="button" data-t="n4" data-d="1">+</button></div></div>
+</div>
+<div class="grp g1">
+<span class="jl">📅 Antigüedad y trienios</span>
+<div><label for="fa">Fecha de antigüedad</label><input id="fa" type="date"></div>
+<div class="pv" id="fn"></div>
+<div class="pv fut" id="fut"></div>
+</div>
+<div class="grp g1">
+<span class="jl">🏆 Productividad</span>
+<div><label>Años de antigüedad</label><div class="st"><button type="button" data-t="ya" data-d="-1">−</button><input id="ya" type="number" min="0" max="45" step="1" value="0" readonly><button type="button" data-t="ya" data-d="1">+</button></div></div>
+<div class="pv" id="pv"></div>
+</div>
+<div class="grp g1">
+<div><label>Cuota sindical €/mes<br>(CPPM, UPM...)</label><input id="cs" type="number" step="0.01" value="12"></div>
+</div>
+<div class="grp"><label>IRPF (%)</label>
+<div class="irp"><input id="i0" type="number" step="0.01" min="0" max="45" value="20.00"><input id="irs" type="range" min="10" max="40" step="0.25" value="20"></div></div>
+<details><summary>Ajustar importes (sueldo, complementos y trienios)</summary>
+<div class="g2">
+<div><label>Sueldo base</label><input id="sb" type="number" step="0.01"></div>
+<div><label id="cdl">C. destino</label><input id="cd" type="number" step="0.01"></div>
+<div><label>C. específico</label><input id="ce" type="number" step="0.01"></div>
+<div><label>Sueldo base paga extra</label><input id="sbx" type="number" step="0.01"></div>
+<div><label>Trienio C1 mensual</label><input id="v1" type="number" step="0.01"></div>
+<div><label>Trienio C1 paga extra</label><input id="x1" type="number" step="0.01"></div>
+<div><label>Trienio C2 mensual</label><input id="v2" type="number" step="0.01"></div>
+<div><label>Trienio C2 paga extra</label><input id="x2" type="number" step="0.01"></div>
+<div class="a2f" style="display:none"><label>Trienio A2 mensual</label><input id="v3" type="number" step="0.01"></div>
+<div class="a2f" style="display:none"><label>Trienio A2 paga extra</label><input id="x3" type="number" step="0.01"></div>
+<div class="a1f" style="display:none"><label>Trienio A1 mensual</label><input id="v4" type="number" step="0.01"></div>
+<div class="a1f" style="display:none"><label>Trienio A1 paga extra</label><input id="x4" type="number" step="0.01"></div>
+<div><label>Base máxima de cotización</label><input id="bm" type="number" step="0.01" value="5340.90"></div>
+<div><label>Prorrata otros (base SS)</label><input id="po" type="number" step="0.01" value="0"></div>
+</div><p class="note">Importes de 2027 = tablas de 2026 × 1,005 (0,5 % adicional de 2026, retroactivo desde el 1/1/2026) × 1,045 (subida de 2027) = +5,02 % (RDL 37/2026).</p><p class="note">La base máxima de 2027 (5.340,90 €) es provisional hasta que se publique la oficial.</p></details>
+<button type="button" class="hxb pri" id="go-cobro">Ver mi nómina →</button>
+<div style="margin-top:10px;text-align:right"><button type="button" class="tgb" id="rst" style="color:var(--mut)">Restablecer mis datos</button></div>
+<p class="note" style="margin:6px 0 0;text-align:right">«Restablecer» solo borra los datos de nómina. Tus horas extras y juicios guardados no se tocan.</p>
+<div style="margin-top:8px;text-align:right"><button type="button" class="tgb" id="rg-del" style="color:var(--red)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trash"></use></svg> Borrar horas extras y juicios guardados</button></div>
+</div>
+<div class="card" id="svc">
+<details class="sv" id="sv"><summary>💾 Cómo se guardan tus datos (Android, iPhone y Windows)</summary>
+<div class="svb">
+<p class="sv-st" id="sv-st" style="font-weight:700"></p>
+<p>Tus datos (categoría, trienios, antigüedad, IRPF…) se guardan <b>solo en este dispositivo y en este navegador</b>, ligados a la dirección desde la que abres la calculadora. No se envían a ningún sitio. Se pierden si borras los datos de navegación, si usas una pestaña privada o si abres la calculadora desde otra dirección o carpeta.</p>
+<h3>📱 Android</h3>
+<ul>
+<li>Guarda el archivo HTML en el móvil (Descargas o Documentos) y ábrelo <b>siempre desde ahí</b> con Chrome.</li>
+<li>Si lo abres cada vez desde WhatsApp, Chrome puede abrir una copia distinta y no recordará tus datos.</li>
+<li>Si usas un enlace web: ábrelo en Chrome y elige ⋮ → <b>Añadir a pantalla de inicio</b>.</li>
+</ul>
+<h3>🍎 iPhone y iPad</h3>
+<ul>
+<li>Abrir el archivo HTML desde WhatsApp o desde Archivos <b>no es fiable</b>: el visor del iPhone no suele guardar los datos.</li>
+<li>Lo mejor es abrir la calculadora desde un <b>enlace web en Safari</b> y elegir Compartir → <b>Añadir a pantalla de inicio</b>. Así se abre como una app y tus datos se conservan.</li>
+<li>Safari borra los datos de una web que no usas durante 7 días de uso de Safari, salvo si está añadida a la pantalla de inicio.</li>
+<li>Una pestaña privada no guarda nada. Chrome y otros navegadores del iPhone usan el mismo motor que Safari.</li>
+</ul>
+<h3>💻 Windows</h3>
+<ul>
+<li><b>Sí se guardan</b> si descargas el archivo y lo abres con Chrome o Edge. Ábrelo siempre desde la misma carpeta y con el mismo navegador.</li>
+<li>Si lo abres con otro navegador o en una ventana de incógnito o InPrivate, empezará vacío.</li>
+</ul>
+<h3>🌐 Con un enlace web (cualquier dispositivo)</h3>
+<ul><li>Los datos se guardan en el navegador con el que lo abres. Si cambias de navegador o de dispositivo, empieza vacío.</li></ul>
+<h3>🔐 Copia de seguridad (recomendada en iPhone)</h3>
+<p>Genera un código con tus datos, guárdalo en Notas o en un mensaje a ti mismo, y pégalo aquí cuando quieras recuperarlos. Lleva tus datos personales: no lo compartas con nadie.</p>
+<textarea id="sv-code" aria-label="Código de copia de seguridad" rows="3" placeholder="Aquí aparece tu código (empieza por PLL1:). Para restaurar, pégalo aquí." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<button type="button" class="hxb pri" id="sv-gen">📋 Generar y copiar mi código</button>
+<button type="button" class="hxb gh" id="sv-res">♻️ Restaurar desde el código</button>
+<p id="sv-msg" style="font-size:.8rem;color:var(--blt);margin:8px 0 0"></p>
+</div>
+</details>
+</div>
+<div class="card" id="faq">
+<h2><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-info"></use></svg> Preguntas frecuentes</h2>
+<p class="gnote">Cómo funciona la calculadora y cómo se guardan tus datos. Busca una palabra o abre la pregunta que te interese.</p>
+<input id="faq-q" type="search" placeholder="Buscar en las preguntas…" aria-label="Buscar en las preguntas frecuentes" autocomplete="off">
+<h3 class="fqh">Primeros pasos</h3>
+<details class="fq"><summary>¿Para qué sirve esta calculadora?</summary><p>Para que los compañeros de la Policía Local de Leganés calculen, de forma orientativa, su nómina mensual y anual, las horas extras, los festivos de Navidad, los juicios, los días libres y su fecha de jubilación anticipada. No es una herramienta oficial ni sustituye a tu nómina.</p></details>
+<details class="fq"><summary>¿Por dónde empiezo?</summary><p>En «Datos»: elige tu categoría, indica tus trienios (o tu fecha de antigüedad, que los calcula) y tu IRPF. Después abre «Nómina» para ver tu cobro mensual y anual. El resto de pestañas usan esos datos.</p></details>
+<details class="fq"><summary>¿Cómo cambio de pestaña?</summary><p>En el móvil, con la barra de abajo o deslizando el dedo hacia los lados sobre el contenido. En tablet y ordenador, la barra está arriba.</p></details>
+<details class="fq"><summary>¿Cómo instalo la calculadora como app en el móvil o el ordenador?</summary><p>Ábrela desde su dirección web (no desde un archivo que te hayan pasado) y sigue los pasos de tu dispositivo:</p><ul class="fql"><li><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</li><li><b>iPhone y iPad (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</li><li><b>Windows (Chrome o Edge):</b> el icono de instalar en la barra de direcciones, o el menú → «Instalar…».</li></ul><p>Quedará con su icono, a pantalla completa y funcionará sin conexión. Los datos se guardan por dirección web: si ya tenías datos en otra versión, genera antes tu código de copia de seguridad y restáuralo dentro de la app instalada.</p><p id="pwa-ok" style="display:none"><b>Ya estás usando la app instalada.</b></p><button type="button" class="hxb pri" id="pwa-btn" style="display:none">Instalar la aplicación</button></details>
+<details class="fq"><summary>¿Cómo cambio el tamaño de letra o el modo día y noche?</summary><p>Con los botones de la cabecera: «Aa» recorre Normal, Grande y Muy grande, y la luna o el sol cambia entre modo día y modo noche. La calculadora se acuerda de tu elección la próxima vez.</p></details>
+<details class="fq"><summary>¿Por qué se esconde la barra de abajo cuando escribo?</summary><p>Para que no tape el teclado. Vuelve a aparecer en cuanto sales del campo.</p></details>
+<h3 class="fqh">Tus datos, trienios y productividad</h3>
+<details class="fq"><summary>¿Cómo calcula la antigüedad y los trienios?</summary><p>Con tu fecha de antigüedad calcula tus años a 1 de enero de 2027 y sugiere los trienios. A todos los compañeros de Leganés se les aplicó el C1 desde la nómina de abril de 2023: los trienios cumplidos desde esa fecha son C1 y los anteriores son C2. Si no coincide con tu nómina, ajústalos con los botones − y +.</p></details>
+<details class="fq"><summary>¿Qué diferencia hay entre los trienios C1 y C2?</summary><p>Cada trienio se paga con el importe del grupo en que se cumplió. Desde la nómina de abril de 2023, a los compañeros de Leganés se les aplica el C1, y los trienios cumplidos antes de esa fecha siguen en C2. El importe mensual de cada uno aparece junto a su contador en «Tus datos». Puedes cambiar cuántos tienes de cada tipo con los botones − y +.</p></details>
+<details class="fq"><summary>¿Qué es la tarjeta «Próximo trienio»?</summary><p>Te dice cuándo cumples el siguiente trienio, desde cuándo empiezas a cobrarlo (el día 1 del mes siguiente) y cuánto sube tu nómina mensual y cada paga extra.</p></details>
+<details class="fq"><summary>¿Cómo funciona la productividad?</summary><p>Depende de tus años de antigüedad y se cobra por semestre. La tarjeta muestra tu tramo, cuánto cobras por semestre y cuándo pasas al siguiente. «Ver todos los tramos» despliega la tabla completa, con tu fila resaltada.</p></details>
+<h3 class="fqh">Nómina</h3>
+<details class="fq"><summary>¿Cómo se calcula el IRPF?</summary><p>Se aplica el porcentaje que pongas en «IRPF» a todo el bruto, también a las pagas extra. El Ayuntamiento calcula el real según tus circunstancias personales, así que compáralo con una nómina tuya y ajusta el porcentaje si hace falta.</p></details>
+<details class="fq"><summary>¿Puedo poner un IRPF fijo en mi nómina?</summary><p>Sí. Puedes pedir a Recursos Humanos, a través de la intraweb, que te apliquen un porcentaje de IRPF fijo durante todo el año.</p><p>Ese porcentaje es una retención, es decir, un pago a cuenta de tu impuesto, y el Ayuntamiento tiene que revisarlo cuando cambia lo que se prevé que cobres en el año: por ejemplo, si te pagan más horas extras, juicios, servicios extraordinarios o productividad. Por eso Recursos Humanos va ajustando el porcentaje a lo largo de los meses. Como norma general, la retención no puede ser inferior a la que te corresponde según tus ingresos y circunstancias; sí puedes pedir una superior.</p><p>Lo que de verdad pagas de IRPF se calcula en la declaración de la renta del año siguiente: se compara con lo ya retenido y te devuelven la diferencia o tienes que ingresarla. En esta calculadora, pon el porcentaje que veas en tus nóminas.</p></details>
+<details class="fq"><summary>¿Cómo tratan las pagas extra de junio y diciembre?</summary><p>A la paga extra solo se le descuenta el IRPF, porque las cotizaciones ya van repartidas mes a mes en la base de cotización. Marca «Cobro paga extra» en «Nómina» para ver cómo sería la nómina del mes en que la cobras.</p></details>
+<details class="fq"><summary>¿Por qué el total anual tiene una fila «Servicios y otros»?</summary><p>Porque los servicios extraordinarios y otros devengos que sumas se cuentan solo en el mes que estás calculando. No entran en las 12 mensualidades, así que salen en una fila aparte.</p></details>
+<details class="fq"><summary>¿Cómo aparecen en la nómina las horas extras, los festivos y los juicios?</summary><p>Al pulsar «Sumar a la nómina del mes» se añade una línea con su nombre, por ejemplo «Horas extras (Partido del Lega)», «Festivos especiales Navidad (25 dic, tarde)» o «Asistencia a juicio (10/03/2027)». Las ves en «Este mes» y puedes quitar cualquiera con la ✕. Estas líneas no se guardan: si cierras la página, hay que volver a añadirlas. Según el convenio, se cobran en la nómina del mes siguiente.</p></details>
+<h3 class="fqh">Horas extras</h3>
+<details class="fq"><summary>¿Cómo calculo unas horas extras?</summary><p>Elige si estabas librando o trabajando y pon la hora de entrada y la de salida. La calculadora separa las horas diurnas (de 06:00 a 22:00) de las nocturnas (de 22:00 a 06:00) y te da el importe bruto y neto, o el tiempo libre equivalente. Los cambios de hora de marzo y octubre se cuentan por el tiempo real.</p></details>
+<details class="fq"><summary>¿Qué pasa si la salida es anterior a la entrada?</summary><p>Se cuenta como del día siguiente y la calculadora te lo avisa. Si salen más de 16 horas seguidas, te pide que revises las fechas.</p></details>
+<details class="fq"><summary>¿Para qué sirve el campo «Motivo»?</summary><p>Es un texto libre: «Partido del Lega», «Fiestas de San Nicasio», «Dispositivo de control»… Se guarda con el registro y, si lo sumas a la nómina, sale entre paréntesis en la línea de horas extras.</p></details>
+<details class="fq"><summary>¿Cómo guardo mis horas extras y marco las que ya he cobrado?</summary><p>Pulsa «Guardar en dinero» o «Guardar en tiempo libre». Se añaden a «Mostrar horas extras guardadas», con la fecha, las horas, los importes y el motivo. Marca «Cobrado» (o «Disfrutado», si es tiempo libre) en cada registro. Arriba verás los totales de cada año y lo que tienes pendiente de cobrar. Para borrar un registro, pulsa su ✕ dos veces.</p></details>
+<h3 class="fqh">Festivos de Navidad</h3>
+<details class="fq"><summary>¿Cómo funciona «Festivos Navidad»?</summary><p>Pulsa el turno que haces cada día (mañana, tarde o noche) y púlsalo otra vez para quitarlo. Cada turno se cobra en dinero o se compensa en tiempo libre. «Sumar a la nómina del mes» añade una línea por turno con el día y el turno, por ejemplo «Festivos especiales Navidad (31 dic, noche)».</p></details>
+<h3 class="fqh">Juicios</h3>
+<details class="fq"><summary>¿Cómo calculo un juicio?</summary><p>Elige el lugar, el tipo de día y las jornadas con juicio. Si hay más comparecencias el mismo día, indica cuántas (cobran al 50 %). Pon la fecha del juicio y, si quieres, el motivo.</p></details>
+<details class="fq"><summary>¿Cómo guardo mis juicios?</summary><p>Con «Guardar en dinero» o «Guardar en tiempo libre». En «Mis juicios guardados» verás cada uno con su fecha, lugar, motivo e importes, la casilla «Cobrado» y un resumen del año con el total bruto, el neto y lo pendiente de cobrar.</p></details>
+<h3 class="fqh">Días libres</h3>
+<details class="fq"><summary>¿Cómo se calculan mis vacaciones y asuntos propios?</summary><p>Dependen de tu antigüedad en «Tus datos». Las vacaciones son 22 días hábiles al año (art. 50 del TREBEP) más los días adicionales por antigüedad. Los asuntos propios son 6 días al año (art. 48 k del TREBEP) más los días adicionales por antigüedad, los «canosos». La tabla muestra cómo cambian año a año.</p></details>
+<details class="fq"><summary>¿Qué muestra la columna «Canosos»?</summary><p>El total de días de asuntos propios de ese año: los 6 base más los días extra por antigüedad.</p></details>
+<h3 class="fqh">Jubilación anticipada</h3>
+<details class="fq"><summary>¿Cómo calcula la jubilación anticipada?</summary><p>Pon tu fecha de nacimiento, la de toma de posesión como policía y lo que hayas cotizado en otros trabajos. La calculadora busca la fecha más temprana en la que cumples los requisitos (RD 1449/2018): 15 años cotizados, 15 como policía local y seguir de alta. Cada año completo como policía resta 2,4 meses a la edad ordinaria, con un máximo de 5 años (6 si llegas a 37 años como policía).</p></details>
+<details class="fq"><summary>¿Por qué mi edad ordinaria sale 65 o 67?</summary><p>Depende de lo que tengas cotizado el día de la jubilación: con 38 años y 6 meses o más es 65, y con menos es 67. Los años de otros trabajos suman, pero el tiempo de reducción no.</p></details>
+<details class="fq"><summary>¿Cómo saco los años cotizados en otros trabajos?</summary><p>Mira tu informe de vida laboral y resta a los días totales de alta los días que llevas como policía local. El resultado, en años y meses, es lo que va en «Años cotizados en otros trabajos» y «Meses cotizados en otros trabajos».</p></details>
+<details class="fq"><summary>¿Qué es «He tenido interrupciones»?</summary><p>Es para cuando no has estado de alta como policía de forma continua. Añade cada periodo con sus fechas y deja «Hasta» vacío en el que sigues. Los huecos no cuentan.</p></details>
+<details class="fq"><summary>¿Cuándo hay que comunicarlo?</summary><p>Comunica tu voluntad a tu Ayuntamiento antes del 31 de enero (disposición transitoria 2.ª). Confirma con Recursos Humanos para qué año.</p></details>
+<h3 class="fqh">Tus datos y copias de seguridad</h3>
+<details class="fq"><summary>¿Dónde se guardan mis datos? ¿Los ve alguien?</summary><p>Solo en tu dispositivo y en tu navegador. No se envían a ningún sitio y la calculadora funciona sin conexión a internet. Lo que guardas (nómina, horas extras, juicios) se pierde si borras los datos del navegador, usas una pestaña privada o abres la calculadora desde otra dirección o carpeta.</p></details>
+<details class="fq"><summary>¿Cómo paso mis datos a otro móvil o hago una copia?</summary><p>En «Cómo se guardan tus datos», pulsa «Generar y copiar mi código», guárdalo en Notas o en un mensaje a ti mismo y, en el otro dispositivo, pégalo y pulsa «Restaurar desde el código». El código incluye tu nómina, tus horas extras y tus juicios, y lleva datos personales: no lo compartas. Al restaurar, se sustituyen los datos que hubiera.</p></details>
+<details class="fq"><summary>¿Qué diferencia hay entre «Restablecer mis datos» y «Borrar horas extras y juicios guardados»?</summary><p>«Restablecer» solo borra los datos de nómina. El otro botón borra las horas extras, los juicios y el historial antiguo, en dos pasos y sin posibilidad de recuperarlos. Si dudas, haz antes una copia.</p></details>
+<h3 class="fqh">Fiabilidad</h3>
+<details class="fq"><summary>¿Qué tan exactos son los cálculos?</summary><p>Son orientativos y no tienen valor jurídico. Las tarifas son las de 2027 que ves en «Ajustar importes», y la base máxima de cotización es provisional hasta que se publique la oficial. Si algo no coincide con tu nómina, manda lo oficial.</p></details>
+<h3 class="fqh">Sobre la aplicación</h3>
+<details class="fq"><summary>¿Quién ha hecho esta aplicación?</summary><p>Creado por Isaac con Claude y mucha paciencIA.</p><p>Gracias a Luis por su calculadora de horas extras, que sirvió de base para la de esta app.</p><p>Nació para llevar un control y calcular nuestros ingresos, y para ayudar de forma desinteresada al resto de compañeros.</p><p>Se aceptan todo tipo de mejoras, propuestas, críticas y avisos de errores. Si ves algo que no cuadra o que se puede hacer mejor, escribe por Telegram a <a href="https://t.me/muchimomo" target="_blank" rel="noopener">@muchimomo</a>.</p><p>Es una herramienta no oficial y el cálculo es orientativo.</p></details>
+<p class="note" id="faq-none" style="display:none">No hay preguntas con esa palabra. Prueba con otra, por ejemplo «nómina», «guardar» o «jubilación».</p>
+</div>
+</section>
+<section class="pn" id="p-cobro">
+<div class="card"><h2>🗓️ Este mes</h2>
+<div class="ckr">
+<label class="ck"><input type="checkbox" id="ckx"><span>💶 Cobro <b>paga extra</b></span></label>
+<label class="ck"><input type="checkbox" id="ckp"><span>🏆 Cobro <b>productividad</b></span></label>
+</div>
+<div class="sem" id="semrow"><button type="button" id="sm-j" class="on">Paga de junio (dic–may)</button><button type="button" id="sm-d">Paga de diciembre (jun–nov)</button></div>
+<div class="g2 al">
+<div><label for="se">Servicios extraordinarios (€) · a mano</label><input id="se" type="number" step="0.01" min="0" value="0"></div>
+<div><label for="od">Otros devengos (€)</label><input id="od" type="number" step="0.01" min="0" value="0"></div>
+</div>
+<div class="ni" id="ni-box" style="display:none"></div>
+</div>
+<div class="card"><h2>📅 Cobro mensual</h2><table><tbody id="tm"></tbody></table>
+<p class="note" id="capn" style="display:none"></p>
+<p class="note" id="exn" style="display:none"></p></div>
+<div class="card"><h2>📆 Cobro anual</h2><table><tbody id="ta"></tbody></table>
+<p class="note" id="pen" style="display:none"></p>
+<p class="note">Incluye 12 mensualidades, las pagas extra de junio y de diciembre y 2 productividades semestrales. Las 12 mensualidades usan el neto de enero: cuando cobras la productividad, la «prorrata otros» (su parte repartida en 12) sube la base de cotización y las deducciones unos 8 € al mes. Servicios extraordinarios y otros devengos se suman solo al mes que estás calculando (tributan y cotizan como el resto del bruto): no entran en las 12 mensualidades y en el total anual salen en una fila aparte. Cálculo orientativo; no sustituye a tu nómina oficial.</p></div>
+</section>
+<section class="pn" id="p-extras">
+<div class="card hx" id="hx">
+<h2>⏱️ Horas Extras</h2>
+<p class="sub">☀️ Diurnas de 06:00 a 22:00 · 🌙 Nocturnas de 22:00 a 06:00.</p>
+<div class="hxg">
+<div>
+<span class="jl">Tipo de servicio</span>
+<div class="sg" id="hx-modo" style="--c:2"><button type="button" data-v="lib" class="on">Librando<small>modificación de descanso</small></button><button type="button" data-v="trab">Trabajando<small>prolongación de jornada</small></button></div>
+<p class="gnote" id="hx-grp"></p>
+<div class="dt">
+<div class="fld"><label for="hx-e">Hora de entrada</label><div class="ic-in in-e"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input type="datetime-local" id="hx-e"></div></div>
+<div class="fld"><label for="hx-s">Hora de salida</label><div class="ic-in in-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input type="datetime-local" id="hx-s"></div></div>
+</div>
+<p class="note" id="hx-nota" style="display:none;margin:8px 0 0"></p>
+<div class="fld"><label for="hx-mot">Motivo (opcional)</label><input id="hx-mot" type="text" maxlength="80" placeholder="Ej.: Partido del Lega, fiestas de San Nicasio, dispositivo de control…" autocomplete="off"></div>
+<div class="fld"><label>IRPF (%)</label><div class="irp"><input id="hx-i" type="number" step="0.01" min="0" max="45" value="20.00"><input id="hx-r" type="range" min="10" max="40" step="0.25" value="20"></div></div>
+<details><summary>Ajustar tarifas (€/hora bruto)</summary>
+<div class="g2"><div><label>☀️ Hora diurna</label><input id="hx-rd" type="number" step="0.01" min="0" value="32.34"></div><div><label>🌙 Hora Nocturna</label><input id="hx-rn" type="number" step="0.01" min="0" value="40.38"></div></div>
+</details>
+</div>
+<div>
+<div class="hxsp" aria-hidden="true"><label>&nbsp;</label></div>
+<div class="hxr" id="hx-th"><span>🕙 TOTAL HORAS</span><span>0h 0min</span></div>
+<button type="button" class="hxb gh" id="hx-tg">Ampliar datos ▼</button>
+<div class="hxd" id="hx-ex">
+<div class="hxr di" id="hx-hd"><span>☀️ Horas diurnas</span><span>0h 0min</span></div>
+<div class="hxr no" id="hx-hn"><span>🌙 Horas Nocturnas</span><span>0h 0min</span></div>
+<div class="hxr di" id="hx-id"><span>☀️ Importe diurno</span><span>0,00 €</span></div>
+<div class="hxr no" id="hx-in"><span>🌙 Importe Nocturno</span><span>0,00 €</span></div>
+</div>
+<div class="hx2">
+<div class="hxr br" id="hx-br"><span><i class="ic">💶</i> TOTAL BRUTO</span><span>0,00 €</span></div>
+<div class="hxr ne" id="hx-ne"><span><i class="ic">💶</i> TOTAL NETO (-20%)</span><span>0,00 €</span></div>
+</div>
+<div class="hxr tl" id="hx-tl"><span><i class="ic">⏳</i> TIEMPO LIBRE</span><span><span id="hx-tlh">0h 0min</span><small id="hx-tld">(0 días)</small></span></div>
+<button type="button" class="hxb pri" id="hx-nom">➕ Sumar a la nómina del mes</button>
+<div class="hxbs"><button type="button" class="hxb gh" id="hx-gd">💾 Guardar en dinero</button><button type="button" class="hxb gh" id="hx-gt">💾 Guardar en tiempo libre</button></div>
+<p class="note" style="margin:8px 0 0">Según el convenio (art. 30.9), las horas extras se cobran en la nómina del mes siguiente.</p>
+<button type="button" class="hxb gh" id="hx-th2">Mostrar horas extras guardadas ▼</button>
+<div id="hx-hisw"><div id="hx-reg"></div><details id="hx-old"><summary>Historial antiguo (texto)</summary><pre id="hx-his"></pre><button type="button" class="hxb red" id="hx-lim">🗑️ Borrar historial antiguo</button></details></div>
+</div>
+</div>
+<p class="note" id="hx-nt"></p>
+</div>
+</section>
+<section class="pn" id="p-festivos">
+<div class="card" id="fs">
+<h2>🎄 Festivos Navidad</h2>
+<p class="sub" style="font-size:.78rem;color:var(--mut);margin:-6px 0 14px">Cada turno se cobra en dinero (💶) o se compensa en tiempo libre (⏳), a elegir. Pulsa el turno que haces cada día; púlsalo de nuevo para quitarlo.</p>
+<div id="fs-days"></div>
+<p class="fsn" id="fs-n">0 turnos elegidos</p>
+<div class="fld" style="margin:10px 0 0"><label>IRPF (%)</label><div class="irp"><input id="fs-i" type="number" step="0.01" min="0" max="45" value="20.00"><input id="fs-r" type="range" min="10" max="40" step="0.25" value="20"></div></div>
+<div class="hx2 hx3">
+<div class="hxr br" id="fs-br"><span><i class="ic">💶</i> TOTAL BRUTO</span><span>0,00 €</span></div>
+<div class="hxr ne" id="fs-ne"><span><i class="ic">💶</i> TOTAL NETO (-20%)</span><span>0,00 €</span></div>
+<div class="hxr tl" id="fs-tl"><span><i class="ic">⏳</i> EN TIEMPO LIBRE</span><span>0h 0min</span></div>
+</div>
+<button type="button" class="hxb pri" id="fs-nom">➕ Sumar a la nómina del mes</button>
+<button type="button" class="hxb gh" id="fs-clr">Quitar todos los turnos</button>
+<p class="note" style="margin:8px 0 0">Según el convenio (art. 33.6), los festivos especiales de Navidad se cobran en la nómina del mes siguiente.</p>
+</div>
+</section>
+<section class="pn" id="p-juicios">
+<div class="card" id="ju">
+<h2>⚖️ Asistencia a juicio</h2>
+<span class="jl">Lugar</span>
+<div class="sg" id="ju-sede"><button type="button" data-v="0" class="on">Leganés</button><button type="button" data-v="1">Getafe, Móstoles y Área Sur</button><button type="button" data-v="2">Madrid</button><button type="button" data-v="3">Telemático<small>(on line)</small></button></div>
+<span class="jl">Tipo de día</span>
+<div class="sg" id="ju-dia" style="--c:3"><button type="button" data-v="lab" class="on">Día laboral</button><button type="button" data-v="lib">Día de libranza</button><button type="button" data-v="vac">Día vacacional</button></div>
+<div class="g1" style="margin-top:12px"><div><label for="ju-f">Fecha del juicio</label><input id="ju-f" type="date"></div></div>
+<div class="tx-f"><label class="jl" for="ju-mot" style="margin:0 0 4px">Motivo (opcional)</label><input id="ju-mot" type="text" maxlength="80" placeholder="Ej.: juicio rápido, atentado a agente de la autoridad…" autocomplete="off"></div>
+<div class="g1" style="margin-top:12px"><div><label>Jornadas con juicio</label><div class="st"><button type="button" id="ju-m">−</button><input id="ju-n" type="number" min="1" max="30" step="1" value="1" readonly><button type="button" id="ju-p">+</button></div></div>
+<div><label>Más comparecencias el mismo día (al 50 %)</label><div class="st"><button type="button" id="ju-xm">−</button><input id="ju-x" type="number" min="0" max="30" step="1" value="0" readonly><button type="button" id="ju-xp">+</button></div></div></div>
+<p class="gnote" id="ju-grp"></p>
+<div class="hx2 hx3">
+<div class="hxr br" id="ju-br"><span><i class="ic">💶</i> TOTAL BRUTO</span><span>0,00 €</span></div>
+<div class="hxr ne" id="ju-ne"><span><i class="ic">💶</i> TOTAL NETO (-20%)</span><span>0,00 €</span></div>
+<div class="hxr tl" id="ju-tl"><span><i class="ic">⏳</i> EN TIEMPO LIBRE</span><span>0h 0min</span></div>
+</div>
+<p class="note" id="ju-vac" style="display:none"></p>
+<button type="button" class="hxb pri" id="ju-nom">➕ Sumar a la nómina del mes</button>
+<div class="hxbs"><button type="button" class="hxb gh" id="ju-sd">💾 Guardar en dinero</button><button type="button" class="hxb gh" id="ju-st">💾 Guardar en tiempo libre</button></div>
+<details id="ju-regw"><summary id="ju-regs">Mis juicios guardados</summary><div id="ju-reg"></div></details>
+<details><summary>Ver tabla completa</summary><div class="jt" id="ju-tab"></div></details>
+</div>
+</section>
+<section class="pn" id="p-dias">
+<div class="card" id="dl">
+<h2>🌴 Vacaciones y asuntos propios</h2>
+<p class="sub" style="font-size:.78rem;color:var(--mut);margin:-4px 0 10px">Días que te corresponden por antigüedad a 1 de enero de cada año, con la antigüedad de «Tus datos».</p>
+<p class="fsn" id="dl-f">A 1 de enero de 2027</p>
+<div class="hx2 hx3">
+<div class="hxr c-ant" id="dl-a"><span><i class="ic">⏱️</i> ANTIGÜEDAD</span><span>0 años</span></div>
+<div class="hxr c-vac" id="dl-v"><span><i class="ic">🏖️</i> VACACIONES</span><span>22 días</span></div>
+<div class="hxr c-ap" id="dl-p"><span><i class="ic">🎯</i> ASUNTOS PROPIOS</span><span>6 días</span></div>
+</div>
+<p class="note" id="dl-prox" style="margin-top:10px"></p>
+<div class="jt" id="dl-tab"></div>
+<details><summary>Ver escalas</summary><div class="jt" id="dl-esc"></div></details>
+<p class="note">Asuntos propios: 6 días al año (art. 48 k del TREBEP) más los días adicionales por antigüedad («canosos»). Vacaciones: 22 días hábiles al año (art. 50 del TREBEP) más los días adicionales por antigüedad.</p>
+</div>
+</section>
+<section class="pn" id="p-jubilacion">
+<div class="card" id="jb">
+<h2>🎖️ Jubilación anticipada</h2>
+<p class="gnote">Calcula la fecha más temprana en la que podrías jubilarte aplicando el coeficiente reductor de policía local (RD 1449/2018). No se guarda ningún dato: al cerrar la página desaparece todo.</p>
+<div class="g1">
+<div><label for="jb-nac">Fecha de nacimiento</label><input id="jb-nac" type="date"></div>
+<div><label>Años cotizados en otros trabajos<br><small>(fuera de la Policía Local)</small></label><div class="st"><button type="button" data-jb="oa" data-jd="-1">−</button><input id="jb-oa" type="number" min="0" max="50" step="1" value="0" readonly><button type="button" data-jb="oa" data-jd="1">+</button></div></div>
+<div><label>Meses cotizados en otros trabajos</label><div class="st"><button type="button" data-jb="om" data-jd="-1">−</button><input id="jb-om" type="number" min="0" max="11" step="1" value="0" readonly><button type="button" data-jb="om" data-jd="1">+</button></div></div>
+<div><label>Sigo de alta como policía local<br><small>(art. 5 del RD)</small></label><input id="jb-alta" type="checkbox" checked></div>
+</div>
+<span class="jl">Tu carrera como policía local</span>
+<div class="sg" id="jb-modo" style="--c:2"><button type="button" data-v="u" class="on">Carrera ininterrumpida</button><button type="button" data-v="i">He tenido interrupciones</button></div>
+<div id="jb-u" style="margin-top:12px">
+<div class="g1" style="margin-bottom:6px"><div><label for="jb-ing">Fecha de toma de posesión<br><small>(funcionario de carrera)</small></label><input id="jb-ing" type="date"></div></div>
+<button type="button" class="jb-b" id="jb-fa">Usar la antigüedad de «Tus datos»</button>
+<p class="note">La academia solo cuenta si ya estabas de alta y cotizando como policía local. Solo se computan años completos.</p>
+</div>
+<div id="jb-i" style="display:none;margin-top:12px">
+<p class="gnote">Cada periodo va de una fecha a otra. Deja «Hasta» vacío si sigues en ese puesto. Puedes ponerlos desordenados. Si fuiste interino o auxiliar, añádelo como un periodo más para ver el escenario «si me lo reconocen»: el INSS puede no computarlo.</p>
+<div id="jb-list"></div>
+<button type="button" class="jb-b" id="jb-add">＋ Añadir periodo</button>
+</div>
+<div id="jb-out" style="margin-top:14px"></div>
+<details><summary>Letra pequeña</summary>
+<p class="note"><b>Reducción:</b> 0,20 por cada año completo como policía local (2,4 meses), con tope de 5 años; 6 años si acreditas 37 años como policía local (36 años y 6 meses si el hecho causante es de 2023 a 2026). El tope no se prorratea.</p>
+<p class="note"><b>Requisitos:</b> 15 años cotizados y 15 como policía local, y seguir de alta como policía hasta la jubilación.</p>
+<p class="note"><b>Otros trabajos:</b> solo sirven para la carencia y para que la edad ordinaria sea 65 en lugar de 67 (con 38 años y 6 meses cotizados desde 2027). El tiempo de reducción no cuenta para eso.</p>
+<p class="note"><b>Cotización adicional:</b> 10,60 % sobre la base de contingencias comunes (8,84 % la Administración y 1,76 % tú).</p>
+<p class="note"><b>Plazo:</b> comunica tu voluntad a tu Ayuntamiento antes del 31 de enero (disposición transitoria 2.ª). Confirma con Recursos Humanos para qué año.</p>
+<p class="note">Cálculo orientativo sin valor jurídico. Los meses se cuentan de 30 días y no se descuentan faltas ni suspensiones. Confirma tu caso con el INSS o un laboralista.</p>
+</details>
+</div>
+</section>
+</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var f=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
+
+var RG={
+ rd:function(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v.filter(function(x){return x&&typeof x==="object"&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.f||"")&&(x.t==="t"?isFinite(x.tl):(isFinite(x.br)&&isFinite(x.ne)))}):[]}catch(e){return[]}},
+ wr:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+ eur:function(v){return v.toFixed(2).replace(".",",")+" €"},
+ hm:function(m){return Math.floor(m/60)+"h "+(m%60)+"min"},
+ fd:function(i){var q=String(i).split("-");return q[2]+"/"+q[1]+"/"+q[0]},
+ iso:function(d){var p=function(x){return(x<10?"0":"")+x};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())},
+ esc:function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},
+ add:function(k,o){var a=RG.rd(k);o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.ok=false;a.push(o);return RG.wr(k,a)},
+ paint:function(el,k,desc){
+  var a=RG.rd(k).sort(function(x,y){return x.f<y.f?1:(x.f>y.f?-1:(x.id<y.id?1:-1))});
+  if(!el._rg){el._rg=1;
+   el.addEventListener("change",function(e){var c=e.target.closest&&e.target.closest("input[data-rg]");if(!c)return;var l=RG.rd(k);l.forEach(function(x){if(x.id===c.getAttribute("data-rg"))x.ok=c.checked});RG.wr(k,l);RG.paint(el,k,desc)});
+   el.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-rgx]");if(!b)return;
+    if(b._t){clearTimeout(b._t);b._t=null;var id=b.getAttribute("data-rgx");RG.wr(k,RG.rd(k).filter(function(x){return x.id!==id}));RG.paint(el,k,desc);return}
+    b.textContent="¿Borrar?";b.classList.add("sure");b._t=setTimeout(function(){b._t=null;b.textContent="✕";b.classList.remove("sure")},3000)})}
+  if(!a.length){el.innerHTML='<p class="note" style="margin:0">Todavía no hay nada guardado.</p>';return}
+  var Y={};a.forEach(function(x){var y=x.f.slice(0,4),o=Y[y]||(Y[y]={n:0,h:0,b:0,e:0,pb:0,tl:0,pt:0});o.n++;o.h+=x.h||0;if(x.t==="t"){o.tl+=x.tl||0;if(!x.ok)o.pt+=x.tl||0}else{o.b+=x.br;o.e+=x.ne;if(!x.ok)o.pb+=x.br}});
+  var h="";Object.keys(Y).sort().reverse().forEach(function(y){var o=Y[y];
+   h+='<div class="rg-y"><h4>'+y+' · '+o.n+(o.n===1?" registro":" registros")+'</h4><div class="hx2 hx3"><div class="hxr br"><span><i class="ic">💶</i> TOTAL BRUTO</span><span>'+RG.eur(o.b)+'</span></div><div class="hxr ne"><span><i class="ic">💶</i> TOTAL NETO</span><span>'+RG.eur(o.e)+'</span></div><div class="hxr pe"><span><i class="ic">🕓</i> PENDIENTE DE COBRAR (BRUTO)</span><span>'+RG.eur(o.pb)+'</span></div></div>';
+   h+='<p class="note" style="margin:6px 0 0">'+((o.tl||o.pt)?'⏳ Tiempo libre: <b class="kt">'+RG.hm(o.tl)+'</b> guardado y <b class="kt">'+RG.hm(o.pt)+'</b> pendiente de disfrutar. ':'')+(o.h?'⌚ Horas en total: <b>'+RG.hm(o.h)+'</b>.':'')+'</p></div>'});
+  h+='<div class="rg-l">'+a.map(function(x){var t=x.t==="t";
+   return '<div class="rg-it'+(t?' t':'')+(x.ok?' ok':'')+'"><div class="rg-top"><span>'+RG.fd(x.f)+'</span><span>'+(t?'⏳ Tiempo libre':'💶 Dinero')+'</span></div><div class="rg-ds">'+desc(x)+(x.mot?'<br>📝 <b>'+RG.esc(x.mot)+'</b>':'')+'</div><div class="rg-nm">'+(t?'<span class="kt">'+RG.hm(x.tl)+' libres</span>':'<span class="kb">'+RG.eur(x.br)+' bruto</span> · <span class="kn">'+RG.eur(x.ne)+' neto</span>')+'</div><div class="rg-ac"><label class="rg-ck"><input type="checkbox" data-rg="'+x.id+'"'+(x.ok?' checked':'')+'><span>'+(t?'Disfrutado':'Cobrado')+'</span></label><button type="button" class="rg-x" data-rgx="'+x.id+'" aria-label="Borrar registro">✕</button></div></div>'}).join("")+'</div>';
+  el.innerHTML=h}
+};
+
+var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function fal(b){var h=new Date();h=new Date(h.getFullYear(),h.getMonth(),h.getDate());if(b<=h)return"";var m=(b.getFullYear()-h.getFullYear())*12+b.getMonth()-h.getMonth();if(b.getDate()<h.getDate())m--;if(m<=0)return" · en menos de un mes";var a=Math.floor(m/12),r=m%12,t=[];if(a>0)t.push(a+(a===1?" año":" años"));if(r>0)t.push(r+(r===1?" mes":" meses"));return" · faltan "+t.join(" y ")}
+function prodHtml(pp){
+ var tr=function(p){return p[1]>=99?p[0]+" o más":p[0]+"–"+p[1]};
+ var od=$("pv").querySelector("details.tr-d"),op=od&&od.open;
+ var h='<div class="fsec prd"><div class="fh">🏆 Tu tramo de productividad</div><div class="fb"><p>Con <b>'+n("ya")+(n("ya")===1?" año":" años")+'</b> de antigüedad estás en el tramo de <b>'+tr(pp)+' años</b>: <b>'+f.format(pp[2])+'</b> por semestre (<b>'+f.format(2*pp[2])+'</b> al año).</p>';
+ if(pp[1]<99){var nv=prod(pp[1]+1),fa=$("fa").value,tx="";
+  if(fa){var q=fa.split("-"),y0=+q[0],m0=+q[1]-1,d0=+q[2];if(y0){var dp=new Date(y0+pp[1]+1,m0,d0);tx=" Lo alcanzas en <b>"+MESES[dp.getMonth()]+" de "+dp.getFullYear()+"</b>"+fal(dp)+"."}}
+  h+='<p>Siguiente tramo: <b>'+tr(nv)+' años</b>, <b>'+f.format(nv[2])+'</b> por semestre (<b>+'+f.format(nv[2]-pp[2])+'</b>).'+tx+'</p>'}
+ else{h+='<p>Es el último tramo: no hay más subidas.</p>'}
+ h+='<details class="tr-d"'+(op?' open':'')+'><summary>Ver todos los tramos</summary><div class="jt"><table><tbody><tr><td class="h">Años de antigüedad</td><td class="h">Por semestre</td></tr>'+P.map(function(r){var c=r===pp;return '<tr><td class="h'+(c?' sel':'')+'">'+tr(r)+' años'+(c?' ◀':'')+'</td><td'+(c?' class="sel"':'')+'>'+f.format(r[2])+'</td></tr>'}).join("")+'</tbody></table></div></details></div></div>';
+ return h}
+var NI=[],NID=0;
+function niTot(){var t=0;NI.forEach(function(x){t+=x.b});return t}
+function niLines(dv){return NI.map(function(x){return dv(RG.esc(x.l),x.b)}).join("")}
+window.niAdd=function(l,b,sr){NI.push({id:++NID,l:l,b:b,s:sr||""});render()};
+window.niSet=function(sr,arr){NI=NI.filter(function(x){return x.s!==sr});arr.forEach(function(a){NI.push({id:++NID,l:a[0],b:a[1],s:sr})});render()};
+function niPaint(){var el=$("ni-box");if(!NI.length){el.style.display="none";el.innerHTML="";return}el.style.display="";el.innerHTML='<div class="nh">Servicios añadidos este mes</div>'+NI.map(function(x){return '<div class="nr"><span>'+RG.esc(x.l)+'</span><span><b>'+f.format(x.b)+'</b> <button type="button" class="nx" data-nix="'+x.id+'" aria-label="Quitar">✕</button></span></div>'}).join("")+'<div class="nr nt"><span>Total añadido</span><b>'+f.format(niTot())+'</b></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-nix]");if(!b)return;var id=+b.getAttribute("data-nix");NI=NI.filter(function(x){return x.id!==id});render()});
+var UP=1.005*1.045,PO=117.60,SS=4.70,FP=0.10,MEI=0.17,CA=1.76;
+var P=[[0,1,760.68],[2,6,1033.65],[7,11,1140.92],[12,16,1262.85],[17,21,1410.06],[22,26,1557.27],[27,31,1679.20],[32,36,1826.41],[37,41,1973.62],[42,99,2095.55]];
+function prod(y){for(var i=0;i<P.length;i++){if(y<=P[i][1])return P[i]}return P[P.length-1]}
+function r2(v){return Math.round(v*100)/100}
+var T={sbx:r2(778.42*UP),v1:r2(32.96*UP),x1:r2(28.45*UP),v2:r2(22.44*UP),x2:r2(22.20*UP),v3:r2(43.54*UP),x3:r2(31.74*UP),v4:r2(53.39*UP),x4:r2(32.96*UP)};
+var C={pol:{cd:550.01,ce:1731.66,ci:400.89,sb:900.63,sbx:778.42,l:20},ofi:{cd:637.73,ce:1962.46,ci:446.34,sb:900.63,sbx:778.42,l:22},sub:{cd:729.14,ce:2021.59,ci:706.17,sb:1199.52,sbx:874.83,l:24},ins:{cd:873.38,ce:2224.56,ci:789.76,sb:1199.52,sbx:874.83,l:26},com:{cd:1041.22,ce:2668.64,ci:631.59,sb:1387.24,sbx:856.05,l:28},cpr:{cd:1086.89,ce:2759.31,ci:1226.98,sb:1387.24,sbx:856.05,l:29}};function hasA2(){return CAT==="sub"||CAT==="ins"||CAT==="com"||CAT==="cpr"}function hasA1(){return CAT==="com"||CAT==="cpr"}function curN(){return hasA1()?"n4":hasA2()?"n3":"n1"}function curX(){return hasA1()?"x4":hasA2()?"x3":"x1"}var CAT="pol",OPEN=false,EXS="j";
+function n(i){var v=parseFloat($(i).value);return isFinite(v)?v:0}
+function pc(v){return v.toFixed(2).replace(".",",")}
+function semTri(){
+ var rh=function(v){return Math.round((v+1e-9)*100)/100},v=$("fa").value,E=[],tref=0,fa=false;
+ if(v){var q=v.split("-"),y0=+q[0],m0=+q[1]-1,dd0=+q[2];if(y0&&!isNaN(new Date(y0,m0,dd0).getTime())){fa=true;for(var k=1;k<=15;k++){var c=new Date(y0+3*k,m0,dd0);E.push({k:k,c:c,e:new Date(c.getFullYear(),c.getMonth()+1,1)})}E.forEach(function(t){if(t.e<=REF)tref++})}}
+ var cur=curN(),ci=C[CAT].ci,f=1.005/UP,cnt={n1:n("n1"),n2:n("n2"),n3:hasA2()?n("n3"):0,n4:hasA1()?n("n4"):0};
+ function tar(dic){var g=function(x){return dic?rh(x*f):x};return{sbx:g(n("sbx")),cd:g(n("cd")),ce:dic?rh((n("ce")-ci)*f):n("ce"),n1:g(n("x1")),n2:g(n("x2")),n3:g(n("x3")),n4:g(n("x4"))}}
+ var T26=tar(true),T27=tar(false);
+ function sem(s0,dic0){var tot=0,amt={};
+  for(var q=0;q<6;q++){var ms=new Date(s0.getFullYear(),s0.getMonth()+q,1),R=(q===0&&dic0)?T26:T27,t=0;
+   E.forEach(function(e){if(e.e<=ms)t++});var dl=fa?t-tref:0;
+   var tri=cnt.n1*R.n1+cnt.n2*R.n2+cnt.n3*R.n3+cnt.n4*R.n4+dl*R[cur];
+   tot+=rh(R.sbx/6)+rh(R.cd/6)+rh(R.ce/6)+rh(tri/6);
+   E.forEach(function(e){var b=e.k<=tref?1:0,cn=e.e<=ms?1:0;if(cn!==b){var a=amt[e.k]||(amt[e.k]={k:e.k,e:e.e,days:0,D:6,amt:0});a.amt+=(cn-b)*rh(R[cur]/6);if(cn)a.days++}})}
+  var ls=[];for(var k in amt){amt[k].amt=rh(amt[k].amt);ls.push(amt[k])}
+  return{tot:tot,ls:ls}}
+ return{j:sem(new Date(2026,11,1),true),d:sem(new Date(2027,5,1),false)}
+}
+function calc(v){
+ var sb=n("sb"),cd=n("cd"),ce=n("ce"),n1=n("n1"),n2=n("n2"),n3=hasA2()?n("n3"):0,n4=hasA1()?n("n4"):0;
+ var t1=n1*n("v1"),t2=n2*n("v2"),t3=n3*n("v3"),t4=n4*n("v4");
+ var se=v===false?0:Math.max(n("se"),0)+niTot(),od=v===false?0:Math.max(n("od"),0);var bruto=sb+cd+ce+t1+t2+t3+t4+se+od;
+ var exBase=n("sbx")+cd+ce+n1*n("x1")+n2*n("x2")+n3*n("x3")+n4*n("x4"),st=semTri(),exJ=st.j.tot,exD=st.d.tot,extra=exBase;
+ var base=bruto+n("po")+2*extra/12,ir=n("i0");
+ var d={exJ:exJ,exD:exD,st:st,sb:sb,cd:cd,ce:ce,t1:t1,t2:t2,t3:t3,t4:t4,se:se,od:od,n1:n1,n2:n2,n3:n3,n4:n4,bruto:bruto,extra:extra,ir:ir};
+ var cap=n("bm")>0?n("bm"):1e9,bc=Math.min(base,cap);d.base=base;d.cap=cap;d.sol=Math.min(Math.max(base-cap,0),0.1*cap)*0.0023+Math.min(Math.max(base-1.1*cap,0),0.4*cap)*0.0025+Math.max(base-1.5*cap,0)*0.0029;
+ d.irpf=bruto*ir/100;d.ss=bc*SS/100;d.fp=bc*FP/100;d.mei=bc*MEI/100;d.ca=bc*CA/100;d.cs=n("cs");
+ d.neto=bruto-d.irpf-d.ss-d.fp-d.mei-d.ca-d.sol-d.cs;
+ d.extraN=extra*(1-ir/100);
+ var pr=prod(n("ya"));d.pr=pr;d.prodN=pr[2]*(1-ir/100);d.exL=EXS==="d"?"Paga extra de diciembre":"Paga extra de junio";d.exB=$("ckx").checked?(EXS==="d"?exD:exJ):0;d.prB=$("ckp").checked?pr[2]:0;d.add=d.exB+d.prB;d.brutoT=bruto+d.add;d.irpfT=d.irpf+d.add*ir/100;d.netoT=d.neto+d.add*(1-ir/100);
+ d.anualB=12*bruto+exJ+exD+2*pr[2];
+ d.anualN=12*d.neto+(exJ+exD)*(1-ir/100)+2*d.prodN;
+ return d
+}
+
+function futuro(){
+ var el=$("fut"),v=$("fa").value;var hid=false;try{hid=localStorage.getItem("futOculto")==="1"}catch(e){}el.className=hid?"pv":"pv fut";if(hid){el.innerHTML='<button type="button" class="tgb" id="futtg" style="color:var(--blt)">📅 Mostrar próximo trienio ▾</button>';return}var TG='<div style="text-align:right;margin:-4px 0 6px"><button type="button" class="tgb" id="futtg" style="color:var(--mut)">Ocultar ▴</button></div>';
+ if(!v){el.innerHTML=TG+"<small style=\"margin:0\">Introduce tu fecha de antigüedad para ver cuándo cumples tu próximo trienio.</small>";return}
+ var q=v.split("-"),y0=+q[0],m0=+q[1]-1,d0=+q[2];
+ if(!y0||isNaN(new Date(y0,m0,d0).getTime())){el.innerHTML="";return}
+ var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+ var hoy=new Date();hoy=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate());
+ var ref=hoy>REF?hoy:REF;
+ function faltan(b){var m=(b.getFullYear()-hoy.getFullYear())*12+b.getMonth()-hoy.getMonth();if(b.getDate()<hoy.getDate())m--;if(b<=hoy)return"";if(m<=0)return" · en menos de un mes";var a=Math.floor(m/12),r=m%12,t=[];if(a>0)t.push(a+(a===1?" año":" años"));if(r>0)t.push(r+(r===1?" mes":" meses"));return" · faltan "+t.join(" y ")}
+ var k=1;while(new Date(y0+3*k,m0+1,1)<=ref&&k<40){k++}
+ var T1="",T2="";
+ function tr(p){return p[1]>=99?p[0]+" o más":p[0]+"–"+p[1]}
+ if(k>15){T1="<p>Con tu fecha ya alcanzas los 15 trienios que admite la calculadora.</p>"}
+ else{
+  var dt=new Date(y0+3*k,m0,d0),id=curN(),inp=$(id),old=inp.value;
+  var a=calc(false);inp.value=(+old)+1;var b=calc(false);inp.value=old;
+  var db=b.bruto-a.bruto,dn=b.neto-a.neto,dx=b.extra-a.extra;
+  var mi=(dt.getMonth()+1)%12,ai=dt.getMonth()===11?dt.getFullYear()+1:dt.getFullYear();
+  T1="<p>Cumples tu <b>"+k+"º trienio</b> en <b>"+MES[dt.getMonth()]+" de "+dt.getFullYear()+"</b>"+faltan(dt)+".</p><p>Empiezas a cobrarlo el <b>1 de "+MES[mi]+" de "+ai+"</b>, porque se devenga desde el día 1 del mes siguiente.</p><ul><li>Nómina mensual: <b>+"+f.format(db)+"</b> brutos (≈ <b>+"+f.format(dn)+"</b> netos).</li><li>Cada paga extra: <b>+"+f.format(dx)+"</b> brutos.</li></ul>"
+ }
+ var h='<div class="fsec tri"><div class="fh">📅 Próximo trienio</div><div class="fb">'+T1+'</div></div>';
+ h+="<small>Según el art. 22.5 del Acuerdo, los trienios se devengan desde el día 1 del mes siguiente a aquel en que se cumplen. Orientativo: confírmalo con tu nómina.</small>";
+ el.innerHTML=TG+h
+}
+function row(l,v,c,p){return "<tr class=\""+(c||"")+"\"><td>"+l+"</td><td>"+(p&&v>0?"+":"")+f.format(v)+"</td></tr>"}
+function r3(l,a,b,c){return "<tr class=\""+(c||"")+"\"><td>"+l+"</td><td class=\"cb\">"+f.format(a)+"</td><td class=\"cn\">"+f.format(b)+"</td></tr>"}
+function sec(l,c){return "<tr class=\"sec "+(c||"")+"\"><td colspan=\"2\">"+l+"</td></tr>"}
+function render(){
+ var d=calc(),d0=calc(false),pp=d.pr;
+ $("cdl").textContent="C. destino · nivel "+C[CAT].l;$("t3v").textContent="· "+f.format(n("v3"));$("t4v").textContent="· "+f.format(n("v4"));$("a2row").style.display=hasA2()?"flex":"none";$("a1row").style.display=hasA1()?"flex":"none";var a2=document.querySelectorAll(".a2f");for(var k=0;k<a2.length;k++){a2[k].style.display=hasA2()?"":"none"}var a1=document.querySelectorAll(".a1f");for(var k=0;k<a1.length;k++){a1[k].style.display=hasA1()?"":"none"}
+ $("t1v").textContent="· "+f.format(n("v1"));$("t2v").textContent="· "+f.format(n("v2"));
+ $("pv").innerHTML=prodHtml(pp);
+ var dv=function(l,v){return row(l,v,"dev",true)},dd=function(l,v){return row(l,v,"ded det")};
+ var m=sec("Devengos","dev")+dv("Sueldo base",d.sb)+(d.n1>0?dv("Antigüedad C1 ("+d.n1+")",d.t1):"")+(d.n2>0?dv("Antigüedad C2 ("+d.n2+")",d.t2):"")+(d.n3>0?dv("Antigüedad A2 ("+d.n3+")",d.t3):"")+(d.n4>0?dv("Antigüedad A1 ("+d.n4+")",d.t4):"")+dv("C. destino (nivel "+C[CAT].l+")",d.cd)+dv("C. específico",d.ce)+niLines(dv)+(Math.max(n("se"),0)>0?dv("Servicios extraordinarios",Math.max(n("se"),0)):"")+(d.od>0?dv("Otros devengos",d.od):"")+(d.exB>0?dv(d.exL,d.exB):"")+(d.prB>0?dv("Productividad semestral",d.prB):"")+row(d.add>0?"BRUTO DEL MES":"BRUTO MENSUAL",d.brutoT,"bru");
+ m+="<tr class=\"sec red\"><td>Deducciones</td><td><button type=\"button\" class=\"tgb\" id=\"tgd\">"+(OPEN?"Ocultar detalle ▴":"Ver detalle ▾")+"</button></td></tr>"+row("Total deducciones",-(d.brutoT-d.netoT),"ded totd");
+ m+=dd("IRPF ("+pc(d.ir)+" %)",-d.irpfT)+dd("Seg. Social (4,70 %)",-d.ss)+dd("Formación (0,10 %)",-d.fp)+dd("MEI (0,17 %)",-d.mei)+dd("Coste adicional (1,76 %)",-d.ca)+(d.sol>0.004?dd("Cuota de solidaridad",-d.sol):"")+dd("Cuota sindical (CPPM, UPM...)",-d.cs);
+ m+=row(d.add>0?"NETO DEL MES":"NETO MENSUAL",d.netoT,"net");
+ $("tm").innerHTML=m;$("tm").className=OPEN?"open":"";
+ var cn=$("capn");if(d.base>d.cap){cn.style.display="";cn.innerHTML="<b>Tope de cotización:</b> tu base de cotización sería de "+f.format(d.base)+", pero la Seguridad Social solo cobra sobre un máximo de "+f.format(d.cap)+" al mes. Por eso Seg. Social, formación, MEI y coste adicional se calculan sobre "+f.format(d.cap)+" y no sobre toda la base. El exceso ("+f.format(d.base-d.cap)+") solo paga la cuota de solidaridad."}else{cn.style.display="none"}
+ var sr=$("semrow");sr.style.display=$("ckx").checked?"grid":"none";$("sm-j").className=EXS==="j"?"on":"";$("sm-d").className=EXS==="d"?"on":"";
+ var pe=$("pen"),fdt=function(x){return x.getDate()+"/"+(x.getMonth()+1)+"/"+x.getFullYear()},ph="";
+ if(d.st){[["Paga de junio (1 dic – 31 may)",d.st.j],["Paga de diciembre (1 jun – 30 nov)",d.st.d]].forEach(function(z){if(z[1].ls.length){var tot=0;z[1].ls.forEach(function(l){tot+=l.amt});ph+="<br>• <b>"+z[0]+"</b>: ajuste de trienios "+(tot>=0?"+":"")+f.format(tot)+"<br>"+z[1].ls.map(function(l){return "&nbsp;&nbsp;"+l.k+"º trienio (efectos desde el "+fdt(l.e)+"): cuenta "+l.days+" de "+l.D+" meses → "+(l.amt>=0?"+":"")+f.format(l.amt)}).join("<br>")}})}
+ pe.style.display="";pe.innerHTML="<b>Cómo se calculan las pagas extra:</b> cada mes del semestre vale 1/6 de la paga y se paga a la tarifa de ese mes (art. 25 del Acuerdo). La de junio (dic–may) incluye diciembre de 2026 a tarifas de 2026 (con el 0,5 %), por eso sale algo menos que la de diciembre."+(ph?"<br><b>Trienios que empiezan dentro del semestre:</b>"+ph:"")
+ niPaint();save();futuro();if(window.diasLibres)diasLibres();var en=$("exn");if(d.add>0){en.style.display="";en.innerHTML="<b>Paga extra / productividad:</b> a estos importes solo se les descuenta el IRPF. Sus cotizaciones ya van repartidas en la base de cada mes (la productividad, en «Prorrata otros» de «Ajustar importes»)."}else{en.style.display="none"}
+ $("ta").innerHTML="<tr class=\"sec\"><td></td><td class=\"cb\">Bruto</td><td class=\"cn\">Neto</td></tr>"+r3("12 mensualidades",12*d0.bruto,12*d0.neto)+((d.bruto-d0.bruto)>0.004?r3("Servicios y otros (solo ese mes)",d.bruto-d0.bruto,d.neto-d0.neto):"")+r3("Paga extra de junio",d.exJ,d.exJ*(1-d.ir/100))+r3("Paga extra de diciembre",d.exD,d.exD*(1-d.ir/100))+r3("2 productividades",2*pp[2],2*d.prodN)+r3("TOTAL ANUAL",12*d0.bruto+(d.bruto-d0.bruto)+d.exJ+d.exD+2*pp[2],12*d0.neto+(d.neto-d0.neto)+(d.exJ+d.exD)*(1-d.ir/100)+2*d.prodN,"net an");
+}
+var KEY="nomina2027";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cat:CAT,n1:$("n1").value,n2:$("n2").value,n3:$("n3").value,n4:$("n4").value,ya:$("ya").value,fa:$("fa").value,cs:$("cs").value,i0:$("i0").value}))}catch(e){}}
+function load(){try{var x=localStorage.getItem(KEY);return x?JSON.parse(x):null}catch(e){return null}}
+var REF=new Date(2027,0,1),CUT=new Date(2023,3,1);
+function applyDate(){var v=$("fa").value;if(!v){$("fn").innerHTML="";return}var q=v.split("-"),d0=new Date(+q[0],+q[1]-1,+q[2]);if(isNaN(d0.getTime())){return}var y=REF.getFullYear()-d0.getFullYear();if(REF<new Date(REF.getFullYear(),d0.getMonth(),d0.getDate())){y--}y=Math.max(0,Math.min(45,y));var ty=(d0.getMonth()===0&&d0.getDate()===1&&y>0)?y-1:y,t=Math.floor(ty/3),c2=0;for(var k=1;k<=t;k++){if(new Date(d0.getFullYear()+3*k,d0.getMonth(),d0.getDate())<CUT){c2++}}var c1=t-c2;$("ya").value=y;$("n2").value=Math.min(c2,15);$("n1").value=Math.min(c1,15);$("fn").innerHTML="<div class=\"fnb\"><span><b>"+y+" años</b> de antigüedad</span><span><b>"+t+" trienios</b> ("+c2+" C2 · "+c1+" C1)</span></div><small>Cuenta a 1 de enero de 2027. A todos los compañeros de Leganés se les aplicó el C1 desde la nómina de abril de 2023: los trienios cumplidos desde esa fecha son C1 y los anteriores, C2. Ajústalos con los botones si no coincide (también los A2 y A1, si tienes).</small>"}
+function setCat(k){CAT=k;var c=C[k];["pol","ofi","sub","ins","com","cpr"].forEach(function(z){$("b_"+z).className=k===z?"on":""});$("sb").value=r2(c.sb*UP).toFixed(2);$("sbx").value=r2(c.sbx*UP).toFixed(2);$("cd").value=r2(c.cd*UP).toFixed(2);$("ce").value=(r2(r2(c.ce*1.005)*1.045)+c.ci).toFixed(2);render()}
+$("b_pol").addEventListener("click",function(){setCat("pol")});$("b_ofi").addEventListener("click",function(){setCat("ofi")});$("b_sub").addEventListener("click",function(){setCat("sub")});$("b_ins").addEventListener("click",function(){setCat("ins")});$("b_com").addEventListener("click",function(){setCat("com")});$("b_cpr").addEventListener("click",function(){setCat("cpr")});
+$("irs").addEventListener("input",function(){$("i0").value=parseFloat($("irs").value).toFixed(2)});
+$("i0").addEventListener("input",function(){$("irs").value=$("i0").value});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#tgd");if(t){OPEN=!OPEN;render();return}var b=e.target.closest&&e.target.closest("button[data-t]");if(!b)return;var i=$(b.getAttribute("data-t")),v=n(b.getAttribute("data-t"))+parseInt(b.getAttribute("data-d"),10);v=Math.max(parseInt(i.min,10),Math.min(parseInt(i.max,10),v));i.value=v;render()});
+$("v3").value=T.v3.toFixed(2);$("x3").value=T.x3.toFixed(2);$("v4").value=T.v4.toFixed(2);$("x4").value=T.x4.toFixed(2);$("v1").value=T.v1.toFixed(2);$("x1").value=T.x1.toFixed(2);$("v2").value=T.v2.toFixed(2);$("x2").value=T.x2.toFixed(2);
+$("fa").addEventListener("change",applyDate);
+$("rst").addEventListener("click",function(){NI=[];try{localStorage.removeItem(KEY)}catch(e){}["n1","n2","n3","n4","ya","se","od","po"].forEach(function(k){$(k).value=0});$("fa").value="";$("fn").innerHTML="";$("ckx").checked=false;$("ckp").checked=false;$("cs").value="12";$("i0").value="20.00";$("irs").value="20";$("bm").value="5340.90";$("v1").value=T.v1.toFixed(2);$("x1").value=T.x1.toFixed(2);$("v2").value=T.v2.toFixed(2);$("x2").value=T.x2.toFixed(2);$("v3").value=T.v3.toFixed(2);$("x3").value=T.x3.toFixed(2);$("v4").value=T.v4.toFixed(2);$("x4").value=T.x4.toFixed(2);setCat("pol")});
+document.addEventListener("input",render);document.addEventListener("change",render);
+var sv=load();if(sv){["n1","n2","n3","n4","ya","fa","cs","i0"].forEach(function(k){if(sv[k]!==undefined&&sv[k]!==""){$(k).value=sv[k]}});$("irs").value=$("i0").value}
+setCat(sv&&C[sv.cat]?sv.cat:"pol");
+
+(function(){var b=$("tema"),mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null,root=document.documentElement;
+function cur(){var t=root.getAttribute("data-theme");if(t==="light"||t==="dark")return t;return mq&&mq.matches?"dark":"light"}
+function paint(){var d=cur()==="dark";b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.title=d?"Cambiar a modo día":"Cambiar a modo noche";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0a1020":"#1d4ed8")}
+b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("tema",n)}catch(e){}paint()});
+paint()})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+var KH="historial_resultados";
+function eur(v){return v.toFixed(2).replace(".",",")+" €"}
+function hm(m){return Math.floor(m/60)+"h "+(m%60)+"min"}
+function setv(id,t){g(id).lastElementChild.textContent=t}
+var R=null;
+var RATES={C1:{trab:[20.60,25.75],lib:[32.34,40.38]},A2:{trab:[23.23,29.04],lib:[36.47,45.54]},A1:{trab:[29.47,36.84],lib:[46.27,57.76]}};
+var MINH={trab:[105,130],lib:[165,190]},modo="lib";
+function grp(){return CAT==="com"||CAT==="cpr"?"A1":(CAT==="sub"||CAT==="ins"?"A2":"C1")}
+function fm(m){var h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r+" min":"")}
+function tarifas(){var r=RATES[grp()][modo],m=MINH[modo];g("hx-rd").value=r[0].toFixed(2);g("hx-rn").value=r[1].toFixed(2);
+ g("hx-grp").textContent="Tarifas del grupo "+grp()+" (según tu categoría), "+(modo==="lib"?"modificación de descanso":"prolongación de jornada")+". Puedes cambiarlas en «Ajustar tarifas».";
+ g("hx-nt").textContent="Tiempo libre: "+fm(m[0])+" por hora diurna y "+fm(m[1])+" por hora nocturna (jornada de 8 h 15 min). Cálculo orientativo.";calcular()}
+function lee(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v.filter(function(x){return typeof x==="string"}):[]}catch(e){return[]}}
+function escribe(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function msg(t){window.toast(t,{kind:"warn"})}
+function calcular(){
+ var e=new Date(g("hx-e").value),s=new Date(g("hx-s").value),ir=parseFloat(g("hx-i").value);if(!isFinite(ir))ir=0;
+ var rd=parseFloat(g("hx-rd").value),rn=parseFloat(g("hx-rn").value);if(!isFinite(rd))rd=0;if(!isFinite(rn))rn=0;
+ g("hx-ne").firstElementChild.innerHTML='<i class="ic">💶</i> TOTAL NETO (-'+ir+'%)';
+ var nt=g("hx-nota");nt.style.display="none";
+ if(isNaN(e)||isNaN(s)){R=null;zero();return}
+ var sig=false;if(s<e){s.setDate(s.getDate()+1);sig=true}
+ if(s<=e){R=null;zero();nt.textContent="La salida debe ser posterior a la entrada. Revisa las fechas.";nt.className="note jb-w";nt.style.display="";return}
+ var tot=Math.floor((s-e)/60000),dm=0,nm=0;
+ if(sig){nt.textContent="La salida es anterior a la entrada: se cuenta como del día siguiente ("+hm(tot)+").";nt.className="note";nt.style.display=""}else if(tot>16*60){nt.textContent="Son más de 16 horas seguidas. Revisa las fechas.";nt.className="note jb-w";nt.style.display=""}
+ for(var t=e.getTime();t<s.getTime();t+=60000){var h=new Date(t).getHours();if(h>=6&&h<22){dm++}else{nm++}}
+ var imd=dm/60*rd,imn=nm/60*rn,br=imd+imn,ne=br*(1-ir/100);
+ var comp=Math.floor(dm*MINH[modo][0]/60+nm*MINH[modo][1]/60),jor=8*60+15,dias=Math.floor(comp/jor),resto=comp%jor,rh=Math.floor(resto/60),rm=resto%60;
+ var tr="";if(rh>0)tr+=rh+"h ";if(rm>0)tr+=rm+"min";tr=tr.trim();
+ var td=dias>0?"("+dias+" día"+(dias>1?"s":"")+(tr?" y "+tr:"")+")":(tr?"("+tr+")":"(0 días)");
+ setv("hx-th",hm(tot));setv("hx-hd",hm(dm));setv("hx-hn",hm(nm));setv("hx-id",eur(imd));setv("hx-in",eur(imn));setv("hx-br",eur(br));setv("hx-ne",eur(ne));
+ g("hx-tlh").textContent=hm(comp);g("hx-tld").textContent=td;
+ R={e:e,s:s,br:br,ne:ne,comp:comp,tot:tot,modo:modo}
+}
+function fecha(d){var p=function(x){return(x<10?"0":"")+x};return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes())}
+function zero(){["hx-th","hx-hd","hx-hn"].forEach(function(i){setv(i,hm(0))});["hx-id","hx-in","hx-br","hx-ne"].forEach(function(i){setv(i,eur(0))});g("hx-tlh").textContent=hm(0);g("hx-tld").textContent="(0 días)"}
+function ev(id,fn){g(id).addEventListener("click",fn)}
+var KR="reg_extras";
+function mot(){return(g("hx-mot").value||"").trim()}
+function desc(x){return x.ent+" → "+x.sal+" · "+(x.mo==="lib"?"librando":"trabajando")+" · "+hm(x.h)}
+function etiq(){var a=g("hx-hisw").style.display==="block",n=RG.rd(KR).length;g("hx-th2").textContent=(a?"Ocultar horas extras guardadas ▲":"Mostrar horas extras guardadas ▼")+(n?" ("+n+")":"")}
+function pinta(){RG.paint(g("hx-reg"),KR,desc);etiq()}
+function guardar(tipo){
+ if(!R){msg("Indica primero la hora de entrada y la de salida.");return}
+ var o={t:tipo,f:RG.iso(R.e),ent:fecha(R.e),sal:fecha(R.s),h:R.tot,mo:R.modo,br:R.br,ne:R.ne,tl:R.comp,mot:mot()};
+ if(RG.rd(KR).some(function(x){return x.t===o.t&&x.ent===o.ent&&x.sal===o.sal&&(x.mot||"")===(o.mot||"")})){window.toast("Ya lo tenías guardado",{kind:"warn",sub:"Mismas fechas, mismo tipo y mismo motivo"});return}
+ if(RG.add(KR,o))window.toast("Guardado",{kind:"ok",sub:"Horas extras · "+(tipo==="d"?"dinero":"tiempo libre")+(o.mot?" · "+o.mot:"")});else window.toast("No se ha podido guardar en este navegador.",{kind:"warn"});pinta()
+}
+function muestra(){var l=lee(KH);g("hx-his").textContent=l.join("");g("hx-old").style.display=l.length?"":"none"}
+ev("hx-tg",function(){var x=g("hx-ex"),a=x.style.display==="block";x.style.display=a?"none":"block";this.textContent=a?"Ampliar datos ▼":"Ocultar datos ampliados ▲"});
+ev("hx-gd",function(){guardar("d")});ev("hx-gt",function(){guardar("t")});
+ev("hx-th2",function(){var w=g("hx-hisw");w.style.display=w.style.display==="block"?"none":"block";pinta()});
+var tmr=null;
+ev("hx-lim",function(){var b=this;if(tmr){clearTimeout(tmr);tmr=null;try{localStorage.removeItem(KH)}catch(e){}muestra();b.textContent="🗑️ Borrar historial antiguo";return}b.textContent="¿Seguro? Pulsa de nuevo para borrar";tmr=setTimeout(function(){tmr=null;b.textContent="🗑️ Borrar historial antiguo"},4000)});
+ev("hx-nom",function(){
+ if(!R){msg("Indica primero la hora de entrada y la de salida.");return}
+ var m=mot(),lab="Horas extras ("+(m||RG.fd(RG.iso(R.e)))+")";
+ window.niAdd(lab,R.br,"hx");
+ window.toast("Añadido a la nómina",{kind:"ok",sub:lab+" · "+eur(R.br)+" brutos",action:"Ver nómina",fn:function(){g("t-cobro").click()}})
+});
+["hx-e","hx-s","hx-i","hx-rd","hx-rn"].forEach(function(i){g(i).addEventListener("change",calcular);g(i).addEventListener("input",calcular)});
+function paso(id,d){var i=g(id),v=parseFloat(i.value);if(!isFinite(v))v=0;v=Math.max(0,Math.min(50,Math.round((v+d)*100)/100));i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}))}
+g("hx-modo").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-v]");if(!b)return;Array.prototype.forEach.call(g("hx-modo").children,function(x){if(x.tagName==="BUTTON")x.className=""});b.className="on";modo=b.getAttribute("data-v");tarifas()});
+document.querySelector(".seg").addEventListener("click",function(){setTimeout(tarifas,0)});
+tarifas();muestra();pinta();document.addEventListener("regdel",function(){muestra();pinta()})
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+var N=["datos","cobro","extras","festivos","juicios","dias","jubilacion"];
+function show(n){if(N.indexOf(n)<0)n="datos";N.forEach(function(x){g("p-"+x).className="pn"+(x===n?" on":"");g("t-"+x).className=x===n?"on":"";g("t-"+x).setAttribute("aria-selected",x===n?"true":"false")});try{history.replaceState(null,"","#"+n)}catch(e){}}
+N.forEach(function(x){g("t-"+x).addEventListener("click",function(){show(x);if(window.matchMedia&&window.matchMedia("(max-width:639px)").matches){window.scrollTo(0,0);return}var h=document.querySelector(".hd"),y=h.offsetTop+h.offsetHeight;if(window.scrollY>y)window.scrollTo(0,y)})});
+g("go-cobro").addEventListener("click",function(){show("cobro");window.scrollTo(0,0)});
+window.addEventListener("hashchange",function(){show((location.hash||"").slice(1))});
+var h="";try{h=(location.hash||"").slice(1)}catch(e){}
+show(h||"datos");
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#futtg");if(!t)return;var o=false;try{o=localStorage.getItem("futOculto")==="1"}catch(x){}try{localStorage.setItem("futOculto",o?"0":"1")}catch(x){}futuro()});
+g("rst").addEventListener("click",function(){window.SEADD={}});
+g("sm-j").addEventListener("click",function(){EXS="j";render()});g("sm-d").addEventListener("click",function(){EXS="d";render()});
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+var TU={m:["☀️","Mañana","Alfa"],t:["🌇","Tarde","Beta"],n:["🌙","Noche","Gamma"]};
+var DIAS=[
+{id:"d23",t:"23 diciembre",s:"",x:{n:[102.20,562]}},
+{id:"d24",t:"24 diciembre",s:"Nochebuena",x:{m:[167.93,948],t:[262.80,1485],n:[459.90,2598]}},
+{id:"d25",t:"25 diciembre",s:"Navidad",x:{m:[233.60,1320],t:[156.98,885],n:[21.90,120]}},
+{id:"d30",t:"30 diciembre",s:"",x:{n:[102.20,562]}},
+{id:"d31",t:"31 diciembre",s:"Nochevieja",x:{m:[167.93,948],t:[262.80,1485],n:[459.90,2598]}},
+{id:"d01",t:"1 enero",s:"Año Nuevo",x:{m:[233.60,1320],t:[156.98,885],n:[21.90,120]}}
+];
+var SEL={},TOT=0;
+function eur(v){return v.toFixed(2).replace(".",",")+" €"}
+function hm(m){return Math.floor(m/60)+"h "+(m%60)+"min"}
+function dibuja(){var h="";DIAS.forEach(function(d){h+='<div class="fsd"><h3>'+d.t+(d.s?' <span>· '+d.s+'</span>':'')+'</h3><div class="fst">';["m","t","n"].forEach(function(k){var x=d.x[k],u=TU[k];if(x){h+='<button type="button" data-d="'+d.id+'" data-k="'+k+'"'+(SEL[d.id]===k?' class="on"':'')+'><span>'+u[0]+' '+u[1]+' <small>('+u[2]+')</small></span><b>💶 '+eur(x[0])+'</b><b>⏳ '+hm(x[1])+'</b></button>'}else{h+='<button type="button" disabled><span>'+u[0]+' '+u[1]+' <small>('+u[2]+')</small></span><b>—</b><b>—</b></button>'}});h+='</div></div>'});g("fs-days").innerHTML=h}
+function suma(){var b=0,m=0,c=0;DIAS.forEach(function(d){var k=SEL[d.id];if(k&&d.x[k]){b+=d.x[k][0];m+=d.x[k][1];c++}});var ir=parseFloat(g("fs-i").value);if(!isFinite(ir))ir=0;TOT=b;
+g("fs-br").lastElementChild.textContent=eur(b);g("fs-ne").firstElementChild.innerHTML='<i class="ic">💶</i> TOTAL NETO (-'+ir+'%)';g("fs-ne").lastElementChild.textContent=eur(b*(1-ir/100));g("fs-tl").lastElementChild.textContent=hm(m);g("fs-n").textContent=c+(c===1?" turno elegido":" turnos elegidos")}
+g("fs-days").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-d]");if(!b)return;var d=b.getAttribute("data-d"),k=b.getAttribute("data-k");if(SEL[d]===k){delete SEL[d]}else{SEL[d]=k}dibuja();suma()});
+function paso(id,d){var i=g(id),v=parseFloat(i.value);if(!isFinite(v))v=0;v=Math.max(0,Math.min(50,Math.round((v+d)*100)/100));i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}))}
+function sl(v){var x=parseFloat(v);if(!isFinite(x))return;g("hx-r").value=x;g("fs-r").value=x}
+g("fs-i").addEventListener("input",function(){var h=g("hx-i");if(h.value!==this.value){h.value=this.value;h.dispatchEvent(new Event("input",{bubbles:true}))}sl(this.value);suma()});
+g("hx-i").addEventListener("input",function(){if(g("fs-i").value!==this.value){g("fs-i").value=this.value}sl(this.value);suma()});
+g("hx-r").addEventListener("input",function(){var h=g("hx-i");h.value=parseFloat(this.value).toFixed(2);h.dispatchEvent(new Event("input",{bubbles:true}))});
+g("fs-r").addEventListener("input",function(){var h=g("fs-i");h.value=parseFloat(this.value).toFixed(2);h.dispatchEvent(new Event("input",{bubbles:true}))});
+function desdeDatos(){var h=g("hx-i");h.value=g("i0").value;h.dispatchEvent(new Event("input",{bubbles:true}))}
+g("i0").addEventListener("input",desdeDatos);g("irs").addEventListener("input",desdeDatos);g("rst").addEventListener("click",desdeDatos);
+desdeDatos();
+g("fs-clr").addEventListener("click",function(){SEL={};dibuja();suma()});
+var SH={d23:"23 dic",d24:"24 dic",d25:"25 dic",d30:"30 dic",d31:"31 dic",d01:"1 ene"};
+g("fs-nom").addEventListener("click",function(){
+ var arr=[];DIAS.forEach(function(d){var k=SEL[d.id];if(k&&d.x[k]){arr.push(["Festivos especiales Navidad ("+SH[d.id]+", "+TU[k][1].toLowerCase()+")",d.x[k][0]])}});
+ if(!arr.length){window.toast("Elige primero algún turno.",{kind:"warn"});return}
+ window.niSet("fs",arr);
+ window.toast("Añadido a la nómina",{kind:"ok",sub:arr.length+(arr.length===1?" turno":" turnos")+" · "+eur(TOT)+" brutos",action:"Ver nómina",fn:function(){g("t-cobro").click()}})});
+dibuja();suma()
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+var RT={C1:[20.60,32.34],A2:[23.23,36.47],A1:[29.47,46.27]},HR=[3,4,5,3];
+var SEDE=["Leganés","Getafe/Móst./Sur","Madrid","Telemático"],DIA={lab:"Laboral",lib:"Libranza",vac:"Vacacional"};
+var sede=0,dia="lab",nn=1,xx=0,TOT=0,NET=0,TLM=0;
+function eur(v){return v.toFixed(2).replace(".",",")+" €"}
+function hm(m){return Math.floor(m/60)+"h "+(m%60)+"min"}
+function hc(m){var r=m%60;return Math.floor(m/60)+"h"+(r?r+"'":"")}
+function grp(){return CAT==="com"||CAT==="cpr"?"A1":(CAT==="sub"||CAT==="ins"?"A2":"C1")}
+function unit(k,i){var r=RT[grp()];return{m:HR[i]*(k==="lib"?r[1]:r[0]),t:HR[i]*(k==="lib"?165:105)}}
+function irpf(){var v=parseFloat(g("i0").value);return isFinite(v)?v:0}
+function tabla(){
+ function t(tit,fn){var h="<h3>"+tit+"</h3><table><tbody><tr><td class=\"h\"></td>"+SEDE.map(function(x){return "<td class=\"h\">"+x+"</td>"}).join("")+"</tr>";
+  ["lab","lib","vac"].forEach(function(k){h+="<tr><td class=\"h\">"+DIA[k]+"</td>"+[0,1,2,3].map(function(i){return "<td"+(k===dia&&i===sede?" class=\"sel\"":"")+">"+fn(unit(k,i))+"</td>"}).join("")+"</tr>"});
+  return h+"</tbody></table>"}
+ g("ju-tab").innerHTML=t("💶 Compensación económica (grupo "+grp()+")",function(u){return eur(u.m)})+t("⏳ Compensación en tiempo libre",function(u){return hc(u.t)})
+}
+function calc(){
+ var u=unit(dia,sede),f=nn+0.5*xx,b=u.m*f,m=Math.round(u.t*f),ir=irpf(),r=RT[grp()];TOT=b;NET=b*(1-ir/100);TLM=m;
+ g("ju-br").lastElementChild.textContent=eur(b);
+ g("ju-ne").firstElementChild.innerHTML='<i class="ic">💶</i> TOTAL NETO (-'+ir+'%)';g("ju-ne").lastElementChild.textContent=eur(b*(1-ir/100));
+ g("ju-tl").lastElementChild.textContent=hm(m);
+ var v=g("ju-vac");if(dia==="vac"){v.style.display="";v.innerHTML="➕ Día vacacional: además, <b>"+nn+" jornada"+(nn>1?"s":"")+" libre"+(nn>1?"s":"")+"</b>. Ojo: el convenio (art. 31) lo liga a desplazamientos de más de 200 km; los carteles sindicales no lo mencionan."}else{v.style.display="none"}
+ g("ju-grp").textContent="Grupo "+grp()+" (según tu categoría): "+HR[sede]+" horas extraordinarias por juicio a "+eur(dia==="lib"?r[1]:r[0])+" la hora"+(dia==="lib"?" (modificación de descanso)":"")+". La segunda comparecencia y siguientes de la misma jornada cobran el 50 %. Si la comparecencia empieza en tu jornada y se alarga fuera de tu horario, se compensa además ese tiempo (art. 31).";
+ g("ju-n").value=nn;g("ju-x").value=xx;tabla()
+}
+function seg(id,fn){g(id).addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-v]");if(!b)return;Array.prototype.forEach.call(g(id).children,function(x){x.className=""});b.className="on";fn(b.getAttribute("data-v"));calc()})}
+seg("ju-sede",function(v){sede=+v});seg("ju-dia",function(v){dia=v});
+g("ju-m").addEventListener("click",function(){if(nn>1){nn--;calc()}});g("ju-p").addEventListener("click",function(){if(nn<30){nn++;calc()}});
+g("ju-xm").addEventListener("click",function(){if(xx>0){xx--;calc()}});g("ju-xp").addEventListener("click",function(){if(xx<30){xx++;calc()}});
+["i0","irs"].forEach(function(i){g(i).addEventListener("input",calc)});
+document.querySelector(".seg").addEventListener("click",function(){setTimeout(calc,0)});
+var KJ="reg_juicios";
+function jf(){return g("ju-f").value||RG.iso(new Date())}
+function jm(){return(g("ju-mot").value||"").trim()}
+function desc(x){return x.lug+" · "+x.dia+" · "+x.nn+(x.nn===1?" jornada":" jornadas")+(x.xx?" + "+x.xx+(x.xx===1?" comparecencia":" comparecencias")+" al 50 %":"")}
+function pinta(){RG.paint(g("ju-reg"),KJ,desc);var n=RG.rd(KJ).length;g("ju-regs").textContent="Mis juicios guardados"+(n?" ("+n+")":"")}
+function guardar(t){var o={t:t,f:jf(),lug:SEDE[sede],dia:DIA[dia],nn:nn,xx:xx,br:TOT,ne:NET,tl:TLM,mot:jm()};if(RG.add(KJ,o))window.toast("Guardado",{kind:"ok",sub:"Juicio · "+(t==="d"?"dinero":"tiempo libre")+(o.mot?" · "+o.mot:"")});else window.toast("No se ha podido guardar en este navegador.",{kind:"warn"});pinta()}
+g("ju-sd").addEventListener("click",function(){guardar("d")});g("ju-st").addEventListener("click",function(){guardar("t")});
+g("ju-nom").addEventListener("click",function(){
+ var lab="Asistencia a juicio ("+RG.fd(jf())+")";window.niAdd(lab,TOT,"ju");
+ window.toast("Añadido a la nómina",{kind:"ok",sub:lab+" · "+eur(TOT)+" brutos",action:"Ver nómina",fn:function(){g("t-cobro").click()}})});
+g("ju-f").value=RG.iso(new Date());pinta();document.addEventListener("regdel",pinta);
+calc()
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)};
+var VT=[[15,23],[20,24],[25,25],[30,26]],AT=[[18,2],[24,3],[27,4],[30,5],[33,6],[36,7],[39,8]],APB=6,VB=22;
+var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function vac(y){var v=22;VT.forEach(function(t){if(y>=t[0])v=t[1]});return v}
+function ap(y){var v=0;AT.forEach(function(t){if(y>=t[0])v=t[1]});return v}
+function y0(){var v=parseFloat(g("ya").value);return isFinite(v)?Math.max(0,v):0}
+function yrs(Y){return Math.max(0,y0()+(Y-2027))}
+function pl(n,a,b){return n+" "+(n===1?a:b)}
+function fecha(T){var v=g("fa").value;if(!v)return"";var q=v.split("-"),y=+q[0],m=+q[1]-1,d=+q[2];if(!y||isNaN(new Date(y,m,d).getTime()))return"";return "; los cumples el "+d+" de "+MES[m]+" de "+(y+T)}
+function prox(list,y,lab,fmt){for(var i=0;i<list.length;i++){var T=list[i][0];if(T>y){return lab+": a 1 de enero de <b>"+(2027+(T-y0()))+"</b> → <b>"+fmt(list[i][1])+"</b> ("+T+" años"+fecha(T)+")."}}return lab+": ya tienes el máximo de la escala."}
+window.diasLibres=function(){
+ var a=yrs(2027);
+ g("dl-a").lastElementChild.textContent=pl(a,"año","años");
+ g("dl-v").lastElementChild.innerHTML=pl(vac(a),"día","días")+"<small>"+VB+" + "+(vac(a)-VB)+" por antigüedad</small>";
+ g("dl-p").lastElementChild.innerHTML=pl(APB+ap(a),"día","días")+"<small>"+APB+" + "+ap(a)+" por antigüedad</small>";
+ g("dl-prox").innerHTML="🏖️ "+prox(VT,a,"Próximo aumento de vacaciones",function(v){return v+" días"})+"<br>🎯 "+prox(AT,a,"Próximo aumento de asuntos propios",function(v){return pl(APB+v,"día","días")});
+ var h="<table><tbody><tr><td class=\"h\">A 1 de enero</td><td class=\"h\">Antigüedad</td><td class=\"h\">🏖️ Vacaciones</td><td class=\"h\">🎯 Canosos</td></tr>";
+ for(var Y=2027;Y<=2038;Y++){var y=yrs(Y),pv=vac(yrs(Y-1)),pa=ap(yrs(Y-1)),v=vac(y),p=ap(y);
+  h+="<tr><td class=\"h"+(Y===2027?" sel":"")+"\">"+Y+"</td><td>"+y+" años</td><td"+(v>pv?" class=\"up\"":"")+">"+(v>pv?"▲ ":"")+v+" días</td><td"+(p>pa?" class=\"up\"":"")+">"+(p>pa?"▲ ":"")+(APB+p)+" días</td></tr>"}
+ g("dl-tab").innerHTML=h+"</tbody></table>"
+};
+var e="<table><tbody><tr><td class=\"h\">Años de antigüedad</td><td class=\"h\">Vacaciones al año</td></tr>"+VT.map(function(t){return "<tr><td class=\"h\">"+t[0]+" años</td><td>"+t[1]+" días</td></tr>"}).join("")+"</tbody></table><p class=\"note\" style=\"margin:4px 0 12px\">Hasta un límite de 30 años de antigüedad. Base: 22 días.</p>"+
+ "<table><tbody><tr><td class=\"h\">Años de antigüedad</td><td class=\"h\">Asuntos propios (6 + canosos)</td></tr>"+AT.map(function(t){return "<tr><td class=\"h\">"+t[0]+" años</td><td>"+pl(APB+t[1],"día","días")+" (6 + "+t[1]+")</td></tr>"}).join("")+"</tbody></table><p class=\"note\" style=\"margin:4px 0 0\">Sin límite de antigüedad.</p>";
+g("dl-esc").innerHTML=e;
+window.diasLibres()
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)},KEYS=["nomina2027","tema","futOculto","reg_extras","reg_juicios","historial_resultados","tamLetra"],ok=false;
+try{localStorage.setItem("_pll","1");localStorage.removeItem("_pll");ok=true}catch(e){}
+var st=g("sv-st");
+if(ok){st.textContent="✅ Este navegador está guardando tus datos automáticamente."+(location.protocol==="file:"?" (Calculadora abierta desde un archivo del dispositivo.)":"");st.style.color="var(--grt)"}
+else{st.textContent="⚠️ Este navegador NO está guardando tus datos (pestaña privada o visor sin permiso). Usa la copia de seguridad de más abajo o abre la calculadora en Safari o Chrome de forma normal.";st.style.color="var(--red)";g("sv").open=true;var w=g("sv-warn");w.style.display="";w.textContent="⚠️ Este navegador no está guardando tus datos. Mira «Cómo se guardan tus datos» al final de esta pestaña."}
+function msg(t){g("sv-msg").textContent=t}
+function enc(o){return "PLL1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function dec(c){c=c.replace(/\s+/g,"");if(c.indexOf("PLL1:")!==0)throw 0;return JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))))}
+g("sv-gen").addEventListener("click",function(){
+ var o={v:1,d:{}},n=0;KEYS.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null){o.d[k]=v;n++}}catch(e){}});
+ if(!n){msg("Todavía no hay datos guardados en este navegador. Cambia algo (por ejemplo tu categoría) y vuelve a pulsar.");return}
+ var c=enc(o),t=g("sv-code");t.value=c;t.focus();t.select();
+ function fin(d){msg(d?"Código copiado. Pégalo en Notas o en un mensaje a ti mismo.":"Código generado: mantén pulsado el texto, selecciónalo todo y cópialo a mano.")}
+ function fb(){var d=false;try{t.focus();t.select();d=document.execCommand("copy")}catch(e){}fin(d)}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(function(){fin(true)},fb);return}}catch(e){}
+ fb()});
+g("sv-res").addEventListener("click",function(){
+ try{var o=dec(g("sv-code").value),n=0;if(!ok){msg("Este navegador no permite guardar datos, así que no se pueden restaurar aquí.");return}
+  KEYS.forEach(function(k){if(o.d&&typeof o.d[k]==="string"){localStorage.setItem(k,o.d[k]);n++}});if(!n)throw 0;
+  msg("Datos restaurados. Recargando…");setTimeout(function(){location.reload()},600)}
+ catch(e){msg("El código no es válido. Cópialo completo, empezando por PLL1:")}});
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i)},DAY=864e5,MODO="u";
+function P(s){if(!s)return null;var q=s.split("-"),y=+q[0],m=+q[1],d=+q[2];return(y&&m&&d)?new Date(y,m-1,d):null}
+function tn(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function dim(y,m){return new Date(y,m+1,0).getDate()}
+function addM(a,m){var t=new Date(a.getFullYear(),a.getMonth()+m,1);t.setDate(Math.min(a.getDate(),dim(t.getFullYear(),t.getMonth())));return t}
+function cal(a,b){if(b<=a)return[0,0];var m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(),t=addM(a,m);if(t>b){m--;t=addM(a,m)}return[m,Math.min(29,Math.round((tn(b)-tn(t))/DAY))]}
+function ge(a,b){return a[0]>b[0]||(a[0]===b[0]&&a[1]>=b[1])}
+function hoy(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function fmt(d){return d.toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function ym(m){m=Math.floor(m+1e-9);var a=Math.floor(m/12),r=m%12,t=[];if(a)t.push(a+(a===1?" año":" años"));if(r||!a)t.push(r+(r===1?" mes":" meses"));return t.join(" y ")}
+function ymd(m){var t=Math.round(m*30),mm=Math.floor(t/30),d=t%30,a=Math.floor(mm/12),r=mm%12,x=[];if(a)x.push(a+(a===1?" año":" años"));if(r)x.push(r+(r===1?" mes":" meses"));if(d)x.push(d+(d===1?" día":" días"));if(!x.length)return"0 meses";return x.length>1?x.slice(0,-1).join(", ")+" y "+x[x.length-1]:x[0]}
+function thr(y){return y>=2027?444:(y>=2023?438:(y>=2020?432:426))}
+function unir(ps){var a=ps.map(function(p){return{s:p.s,e:p.e?addD(p.e,1):null}}).sort(function(x,y){return x.s-y.s}),o=[];a.forEach(function(p){var l=o[o.length-1];if(l&&(l.e===null||p.s<=l.e)){if(l.e!==null&&(p.e===null||p.e>l.e))l.e=p.e}else o.push({s:p.s,e:p.e})});return o}
+function pol(c,D){var X=addD(D,1),m=0,d=0;c.M.forEach(function(p){var en=p.e?(p.e<X?p.e:X):X;if(!p.e&&!c.alta&&c.h1<en)en=c.h1;if(en>p.s){var r=cal(p.s,en);m+=r[0];d+=r[1]}});m+=Math.floor(d/30);d%=30;return[m,d]}
+function evalua(c,D,sinRed){
+ var p=pol(c,D),tot=[p[0]+c.otros,p[1]],y=D.getFullYear(),row=y>=2027?[462,804]:[459,802],
+ ord=ge(tot,[row[0],0])?780:row[1],yrs=Math.floor(p[0]/12),red=0,cap=5,
+ ap=!sinRed&&c.alta&&p[0]>=180&&tot[0]>=180;
+ if(ap){cap=ge(p,[thr(y),0])?6:5;red=Math.min(yrs*2.4,cap*12)}
+ var ed=cal(c.nac,D),need=ord-red;
+ return{ok:tot[0]>=180&&ed[0]+ed[1]/30>=need-1e-9,D:D,p:p,tot:tot,ord:ord,red:red,cap:cap,yrs:yrs,ed:ed,ap:ap,th:row[0]}}
+function buscar(c,sinRed){var lim=addM(c.nac,900),D=c.h,r;for(;D<=lim;D=addD(D,1)){r=evalua(c,D,sinRed);if(r.ok)return r}return null}
+function hito(c,fn){var lim=addM(c.nac,900),D=c.M[0].s,r;for(;D<=lim;D=addD(D,1)){var p=pol(c,D);if(fn(p,[p[0]+c.otros,p[1]],D.getFullYear()))return D}return null}
+function leer(){
+ var ps=[],err="";
+ if(MODO==="u"){var s=P(g("jb-ing").value);if(s)ps.push({s:s,e:null})}
+ else{[].forEach.call(document.querySelectorAll("#jb-list .jb-row"),function(r){var s=P(r.querySelector(".jb-s").value),e=P(r.querySelector(".jb-e").value);if(!s)return;if(e&&e<s){err="Hay un periodo con la fecha final anterior a la inicial.";return}ps.push({s:s,e:e})})}
+ return{ps:ps,err:err}}
+function num(id,mx){var v=parseInt(g(id).value,10);return isFinite(v)?Math.max(0,Math.min(mx,v)):0}
+function fila(a,b){return"<tr><td>"+a+"</td><td>"+b+"</td></tr>"}
+function calc(){
+ var out=g("jb-out"),nac=P(g("jb-nac").value),L=leer();
+ if(L.err){out.innerHTML='<p class="jb-w">'+L.err+'</p>';return}
+ if(!nac||!L.ps.length){out.innerHTML='<p class="gnote">Rellena tu fecha de nacimiento y tu carrera como policía local, y te digo la fecha.</p>';return}
+ var h=hoy();if(nac>=h){out.innerHTML='<p class="jb-w">La fecha de nacimiento no es válida.</p>';return}
+ var c={nac:nac,h:h,h1:addD(h,1),alta:g("jb-alta").checked,otros:num("jb-oa",50)*12+num("jb-om",11),M:unir(L.ps)};
+ var r=buscar(c,false),s=buscar(c,true);
+ if(!r){out.innerHTML='<p class="jb-w">Con estos datos no se llega a cumplir los requisitos. Revisa las fechas y la casilla de alta.</p>';return}
+ var ya=r.D<=h,html='<div class="hx2 hx3"><div class="hxr c-fe"><span><i class="ic">📅</i> FECHA DE JUBILACIÓN</span><span>'+fmt(r.D)+(ya?'<small>Ya cumples los requisitos hoy</small>':'')+'</span></div>'
+  +'<div class="hxr c-ed"><span><i class="ic">🎂</i> EDAD ENTONCES</span><span>'+ym(r.ed[0])+'</span></div>'
+  +'<div class="hxr tl"><span><i class="ic">⏪</i> REDUCCIÓN</span><span>'+(r.red?ymd(r.red):"Sin reducción")+'</span></div></div><table><tbody>';
+ html+=fila("Te quedan",ya?"Ya puedes jubilarte":ym(cal(h,r.D)[0]));
+ html+=fila("Edad ordinaria ese día",ym(r.ord));
+ if(r.ap)html+=fila("Tope de reducción","<b>"+r.cap+" años</b>"+(r.yrs*2.4>=r.cap*12?" (alcanzado)":""));
+ html+=fila("Tiempo como policía ese día",ym(r.p[0]))+fila("Total cotizado ese día",ym(r.tot[0]));
+ if(s&&r.red)html+=fila("Sin reducción",fmt(s.D)+" · te adelantas "+ym(Math.round((tn(s.D)-tn(r.D))/DAY/30.4375)));
+ html+='</tbody></table><table><tbody>'
+  +fila(r.tot[0]>=180?"✅":"❌","15 años cotizados (carencia)")
+  +fila(r.p[0]>=180?"✅":"❌","15 años como policía local"+(r.p[0]>=180?"":" · llevas "+ym(r.p[0])))
+  +fila(c.alta?"✅":"❌","De alta como policía hasta la jubilación")+'</tbody></table>';
+ if(!r.ap)html+='<p class="note jb-w">Con estos datos no se aplica la reducción, por eso sale la fecha ordinaria.</p>';
+ if(r.ap&&r.yrs*2.4>r.cap*12+1e-9)html+='<p class="note jb-w">⚠️ Tu 0,20 daba '+ymd(r.yrs*2.4)+', pero el art. 2.2 lo limita a '+r.cap+' años.</p>';
+ if(r.ap&&r.cap===6)html+='<p class="note">🏅 Cumples la DT 1.ª: puedes anticipar hasta 6 años.</p>';
+ var y=r.D.getFullYear(),L=[];
+ L.push(c.alta?"Hoy llevas "+ym(pol(c,h)[0])+" como policía local; el "+fmt(r.D)+" llevarás "+ym(r.p[0])+".":"Llevas "+ym(pol(c,h)[0])+" como policía local y no se suma más tiempo porque no sigues de alta.");
+ if(r.ap)L.push(r.yrs+" años completos × 0,20 = "+ymd(r.yrs*2.4)+" de reducción (art. 2.1).");
+ else L.push("No se aplica reducción: hacen falta 15 años cotizados, 15 como policía local y seguir de alta (art. 2.3 y 5).");
+ L.push("Edad ordinaria ese día: con "+ym(r.tot[0])+" cotizados "+(r.ord===780?"llegas":"no llegas")+" a "+ym(r.th)+", así que es de "+ym(r.ord)+" (DT 7.ª LGSS).");
+ L.push("Se mira lo cotizado el día de la jubilación, no lo que tendrías a los 65 años.");
+ if(r.ap)L.push("Tope: "+r.cap+" años. "+(r.cap===6?"Cumples":"No llegas a")+" "+ym(thr(y))+" como policía local para anticipar 6 años (DT 1.ª).");
+ L.push("Edad mínima: "+ym(r.ord)+" − "+(r.red?ymd(r.red):"0 meses")+" = "+ymd(r.ord-r.red)+".");
+ L.push("Ese es el primer día en que cumples a la vez la edad mínima y los requisitos.");
+ if(c.alta)L.push("Se supone que sigues de alta como policía local, sin interrupciones, desde hoy hasta la jubilación.");
+ L.push("Comunícalo a tu Ayuntamiento antes del 31 de enero (DT 2.ª). Confirma con RR. HH. si debe ser antes del 31/01/"+y+".");
+ html+='<details><summary>¿Cómo lo he calculado?</summary>'+L.map(function(x){return'<p class="note">'+x+'</p>'}).join("")+'</details>';
+ var hs=[["15 años como policía local",function(p){return p[0]>=180}],["25 años como policía (tope de 5 años)",function(p){return p[0]>=300}],["Tope de 6 años de reducción",function(p,t,y){return ge(p,[thr(y),0])}],["Cotización para edad ordinaria de 65",function(p,t,y){return ge(t,[y>=2027?462:459,0])}]];
+ html+='<details><summary>Hitos de tu carrera</summary><table><tbody>';
+ hs.forEach(function(x){var d=hito(c,x[1]);html+=fila(x[0],d?(d<=h?"✅ ":"")+fmt(d):"—")});
+ out.innerHTML=html+'</tbody></table></details>'}
+function addRow(){var d=document.createElement("div");d.className="jb-row";d.innerHTML='<div><label>Desde</label><input class="jb-s" type="date"></div><div><label>Hasta</label><input class="jb-e" type="date"></div><button type="button" class="jb-x" aria-label="Quitar periodo">✕</button>';g("jb-list").appendChild(d)}
+g("jb").addEventListener("click",function(e){
+ var t=e.target,b=t.closest&&t.closest("button");if(!b)return;
+ if(b.hasAttribute("data-jb")){var id="jb-"+b.getAttribute("data-jb"),i=g(id),mx=id==="jb-om"?11:50,v=(parseInt(i.value,10)||0)+parseInt(b.getAttribute("data-jd"),10);i.value=Math.max(0,Math.min(mx,v));calc();return}
+ if(b.parentNode&&b.parentNode.id==="jb-modo"){MODO=b.getAttribute("data-v");[].forEach.call(b.parentNode.children,function(x){x.className=x===b?"on":""});g("jb-u").style.display=MODO==="u"?"":"none";g("jb-i").style.display=MODO==="i"?"":"none";if(MODO==="i"&&!g("jb-list").children.length){addRow();var f=P(g("jb-ing").value);if(f)g("jb-list").querySelector(".jb-s").value=g("jb-ing").value}calc();return}
+ if(b.id==="jb-add"){addRow();return}
+ if(b.classList.contains("jb-x")){b.parentNode.parentNode.removeChild(b.parentNode);calc();return}
+ if(b.id==="jb-fa"){var a=g("fa"),v2=a&&a.value;if(v2){g("jb-ing").value=v2;calc()}else{g("jb-out").innerHTML='<p class="gnote">Primero pon la fecha de antigüedad en la pestaña «Datos».</p>'}}});
+g("jb").addEventListener("input",calc);g("jb").addEventListener("change",calc);
+calc();
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById("tam"),root=document.documentElement,NM=["Normal","Grande","Muy grande"];
+function cur(){return root.classList.contains("fs2")?2:(root.classList.contains("fs1")?1:0)}
+function set(n,save){root.classList.remove("fs1","fs2");if(n)root.classList.add("fs"+n);b.title="Tamaño de letra: "+NM[n];b.setAttribute("aria-label","Cambiar tamaño de letra. Ahora: "+NM[n]);if(save){try{localStorage.setItem("tamLetra",String(n))}catch(e){}}}
+b.addEventListener("click",function(){var n=(cur()+1)%3;set(n,true);window.toast("Tamaño de letra: "+NM[n],{kind:"info",ms:1500});if(window.hdMeasure)window.hdMeasure()});
+set(cur(),false);
+var tp={text:1,number:1,date:1,"datetime-local":1,tel:1,email:1,search:1};
+function esc(x){return x&&((x.tagName==="INPUT"&&tp[x.type]&&!x.readOnly)||x.tagName==="TEXTAREA")}
+document.addEventListener("focusin",function(e){if(esc(e.target))root.classList.add("kb")});
+document.addEventListener("focusout",function(){setTimeout(function(){if(!esc(document.activeElement))root.classList.remove("kb")},120)});
+})();
+</script>
+<script>
+(function(){
+var root=document.documentElement;
+/* ---- avisos flotantes ---- */
+var el,tm;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hide(){if(el)el.className=""}
+window.toast=function(msg,o){o=o||{};
+ if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el);
+  el.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("button[data-ta]");var f=a&&el._fn;hide();if(f)f()})}
+ var k=o.kind||"ok";
+ el.className="on "+k;
+ el.innerHTML='<span class="ti">'+(k==="ok"?"✅":(k==="warn"?"⚠️":"ℹ️"))+'</span><div class="tt"><b>'+esc(msg)+'</b>'+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+'</div>'+(o.action?'<button type="button" data-ta>'+esc(o.action)+'</button>':'');
+ el._fn=o.fn||null;clearTimeout(tm);tm=setTimeout(hide,o.ms||(o.action?5200:3200))};
+/* ---- iconos propios en lugar de emojis ---- */
+var MAP={"💶":"money","⏳":"hourglass","📅":"calendar","🗓":"calendar","📆":"calendar","💾":"save","☀":"sun","🌙":"moon","✅":"ok","➕":"plus","⏱":"timer","🏆":"trophy","🗑":"trash","🏖":"beach","🌴":"beach","🎯":"target","⚠":"warn","❌":"no","👮":"shield","🎄":"tree","⚖":"scale","🎖":"medal","🏅":"medal","📱":"phone","🍎":"apple","💻":"laptop","🌐":"globe","🔐":"lock","📋":"clip","♻":"refresh","🕙":"clock","🕓":"clock","⌚":"clock","📝":"pencil","🌇":"sunset","🎂":"cake","⏪":"rewind","ℹ":"info"},RE=new RegExp("(💶|⏳|📅|🗓|📆|💾|☀|🌙|✅|➕|⏱|🏆|🗑|🏖|🌴|🎯|⚠|❌|👮|🎄|⚖|🎖|🏅|📱|🍎|💻|🌐|🔐|📋|♻|🕙|🕓|⌚|📝|🌇|🎂|⏪|ℹ)\uFE0F?","g"),RT=new RegExp("(💶|⏳|📅|🗓|📆|💾|☀|🌙|✅|➕|⏱|🏆|🗑|🏖|🌴|🎯|⚠|❌|👮|🎄|⚖|🎖|🏅|📱|🍎|💻|🌐|🔐|📋|♻|🕙|🕓|⌚|📝|🌇|🎂|⏪|ℹ)\uFE0F?"),NS="http://www.w3.org/2000/svg";
+function icon(id){var s=document.createElementNS(NS,"svg");s.setAttribute("class","i i-"+id);s.setAttribute("aria-hidden","true");s.setAttribute("viewBox","0 0 24 24");var u=document.createElementNS(NS,"use");u.setAttribute("href","#i-"+id);s.appendChild(u);return s}
+function conv(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode,t=p&&p.nodeName;if(!t||t==="SCRIPT"||t==="STYLE"||t==="TEXTAREA"||t==="OPTION"||t==="TITLE")return 2;return RT.test(n.nodeValue)?1:2}}),list=[],n;
+ while((n=w.nextNode()))list.push(n);
+ list.forEach(function(n){var str=n.nodeValue,fr=document.createDocumentFragment(),last=0,m;RE.lastIndex=0;
+  while((m=RE.exec(str))){if(m.index>last)fr.appendChild(document.createTextNode(str.slice(last,m.index)));fr.appendChild(icon(MAP[m[1]]));last=m.index+m[0].length}
+  if(last<str.length)fr.appendChild(document.createTextNode(str.slice(last)));
+  n.parentNode.replaceChild(fr,n)})}
+var pend=0;function sched(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;conv()})}
+conv();
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* ---- cabecera compacta (móvil) ---- */
+var hd=document.querySelector(".hd"),cmp=false,tick=0;
+window.hdMeasure=function(){var was=hd.classList.contains("cmp");hd.style.transition="none";var ps=hd.querySelector("p");if(ps)ps.style.transition="none";hd.classList.remove("cmp");void hd.offsetHeight;var v=hd.offsetHeight;if(was)hd.classList.add("cmp");void hd.offsetHeight;hd.style.transition="";if(ps)ps.style.transition="";root.style.setProperty("--hdh",v+"px")};
+function upd(){var y=window.scrollY||0;if(!cmp&&y>70){cmp=true;hd.classList.add("cmp")}else if(cmp&&y<24){cmp=false;hd.classList.remove("cmp")}}
+window.addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;upd()})}},{passive:true});
+window.addEventListener("resize",window.hdMeasure);
+window.hdMeasure();window.addEventListener("load",window.hdMeasure);
+/* ---- deslizar para cambiar de pestaña ---- */
+var N=["datos","cobro","extras","festivos","juicios","dias","jubilacion"],main=document.querySelector(".main"),sx=0,sy=0,st=0,go=false,swt;
+function cur(){for(var i=0;i<N.length;i++){if(document.getElementById("p-"+N[i]).classList.contains("on"))return i}return 0}
+function hscroll(e){while(e&&e!==main&&e.nodeType===1){var o=getComputedStyle(e).overflowX;if((o==="auto"||o==="scroll")&&e.scrollWidth>e.clientWidth+2)return true;e=e.parentNode}return false}
+main.addEventListener("touchstart",function(e){go=false;if(e.touches.length!==1)return;var t=e.target;if(t.closest&&t.closest("input,select,textarea,[data-noswipe]"))return;if(hscroll(t))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();go=true},{passive:true});
+main.addEventListener("touchend",function(e){if(!go)return;go=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ if(Date.now()-st>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+ var i=cur()+(dx<0?1:-1);if(i<0||i>=N.length)return;
+ main.setAttribute("data-sw",dx<0?"l":"r");clearTimeout(swt);swt=setTimeout(function(){main.removeAttribute("data-sw")},320);
+ document.getElementById("t-"+N[i]).click()},{passive:true});
+})();
+</script>
+<script>
+(function(){
+/* accesibilidad: nombres para los botones − y +, y relación pestaña-panel */
+document.querySelectorAll(".st").forEach(function(st){var row=st.parentNode,lb=row&&row.querySelector("label"),nm=lb?lb.textContent.replace(/\s+/g," ").trim():"valor",bs=st.querySelectorAll("button");
+ if(bs[0])bs[0].setAttribute("aria-label","Disminuir: "+nm);if(bs[1])bs[1].setAttribute("aria-label","Aumentar: "+nm)});
+["datos","cobro","extras","festivos","juicios","dias","jubilacion"].forEach(function(x){var t=document.getElementById("t-"+x),p=document.getElementById("p-"+x);if(t&&p){t.setAttribute("aria-controls","p-"+x);p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby","t-"+x)}});
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById("rg-del"),tm=null,lab=b.innerHTML;
+function cnt(){var e=RG.rd("reg_extras").length,j=RG.rd("reg_juicios").length,h=0;try{var l=JSON.parse(localStorage.getItem("historial_resultados")||"[]");h=Array.isArray(l)?l.length:0}catch(x){}return{e:e,j:j,h:h}}
+function back(){tm=null;b.innerHTML=lab}
+b.addEventListener("click",function(){
+ var c=cnt();
+ if(!c.e&&!c.j&&!c.h){window.toast("No hay nada guardado que borrar",{kind:"info"});return}
+ if(tm){clearTimeout(tm);back();
+  try{localStorage.removeItem("reg_extras");localStorage.removeItem("reg_juicios");localStorage.removeItem("historial_resultados")}catch(x){}
+  document.dispatchEvent(new Event("regdel"));
+  window.toast("Registros borrados",{kind:"ok",sub:c.e+(c.e===1?" hora extra":" horas extras")+" y "+c.j+(c.j===1?" juicio":" juicios")});return}
+ b.textContent="¿Seguro? Se borrarán "+c.e+(c.e===1?" hora extra":" horas extras")+" y "+c.j+(c.j===1?" juicio":" juicios")+". Pulsa de nuevo";
+ tm=setTimeout(back,5000)});
+})();
+</script>
+<script>
+(function(){
+var q=document.getElementById("faq-q"),items=[].slice.call(document.querySelectorAll("#faq .fq")),heads=[].slice.call(document.querySelectorAll("#faq .fqh")),none=document.getElementById("faq-none");
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+var idx=items.map(function(d){return norm(d.textContent)});
+function filt(){var v=norm(q.value.trim()),ws=v?v.split(/\s+/):[],shown=0;
+ items.forEach(function(d,i){var ok=ws.every(function(w){return idx[i].indexOf(w)>-1});d.style.display=ok?"":"none";if(ok)shown++});
+ var cnt=0;items.forEach(function(d){if(d.style.display!=="none")cnt++});
+ items.forEach(function(d){d.open=ws.length>0&&cnt<=4&&d.style.display!=="none"});
+ heads.forEach(function(h){var n=h.nextElementSibling,vis=false;while(n&&n.classList.contains("fq")){if(n.style.display!=="none")vis=true;n=n.nextElementSibling}h.style.display=vis?"":"none"});
+ none.style.display=(ws.length&&!shown)?"":"none"}
+q.addEventListener("input",filt);
+document.getElementById("faq-go").addEventListener("click",function(){document.getElementById("faq").scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
+})();
+</script>
+<script>
+(function(){
+var inst=null,btn=document.getElementById("pwa-btn"),ok=document.getElementById("pwa-ok");
+var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+if(standalone){ok.style.display="";if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();inst=e;if(!standalone)btn.style.display=""});
+btn.addEventListener("click",function(){if(!inst)return;inst.prompt();inst.userChoice.then(function(){inst=null;btn.style.display="none"})});
+window.addEventListener("appinstalled",function(){btn.style.display="none";ok.style.display="";if(window.toast)window.toast("Aplicación instalada",{kind:"ok"})});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+ var had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&window.toast)window.toast("Hay una versión nueva",{kind:"info",sub:"Se ha actualizado la calculadora.",action:"Recargar",fn:function(){location.reload()},ms:8000});had=true});
+ window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
+})();
+</script>
+</body>
+</html>
